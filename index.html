@@ -224,6 +224,9 @@ body.sok{padding-bottom:calc(66px + env(safe-area-inset-bottom,0px))}
 .npt{display:grid;grid-template-columns:96px minmax(0,1fr);gap:13px;align-items:center;padding:13px 0;border-bottom:1px solid #b9a67c}.npi{background:#2b2318;border-radius:4px;display:grid;place-items:center;aspect-ratio:1;overflow:hidden}
 .npd,.npn{padding:12px 0;border-bottom:1px solid #b9a67c}.npl{display:block;font:600 calc(13px*var(--fs,1))/1.3 'IBM Plex Sans',system-ui,sans-serif;color:#7a3a22;margin-bottom:4px}.card.np .npd p+p{margin-top:5px}.card.np .npn p+p{margin-top:6px}
 .card.np .btn{margin-top:12px;font-family:'IBM Plex Sans',Inter,system-ui,sans-serif}.card.np .btn:not(.pri){background:#2a2116;color:#f4ead6;border-color:#2a2116}
+/* Stats bredvid figuren */
+.figw{position:relative;container-type:inline-size}.fst{position:absolute;right:3.2%;top:15px;display:grid;gap:max(3px,1.5cqw);text-align:right;pointer-events:none;text-shadow:0 1px 3px rgba(0,0,0,.55);color:#eadfc8}.fst>div{line-height:1.12}.fst b{display:block;font:600 max(12px,4.4cqw)/1.12 var(--f-mono);color:#f4e6c4}.fst small{display:block;font:400 max(9.5px,3.35cqw)/1.15 var(--f-body)}.fst .z{opacity:.5}
+.fst i{font-style:normal;color:#8dffd2;margin-right:.5em;opacity:0}.fst.go .nw i{animation:fsi 2.6s ease-out both}.fst.go .nw span{animation:fsn 2.6s ease-out both}@keyframes fsi{0%{opacity:0;transform:translateX(8px)}15%,70%{opacity:1;transform:none}100%{opacity:0}}@keyframes fsn{15%,70%{color:#8dffd2}}
 /* Skapa din skattletare */
 .ptabs{display:grid;grid-template-columns:repeat(5,auto);gap:5px;width:100%}.ptabs .tb{padding:0 4px;min-height:44px;font-size:calc(13px*var(--fs,1));min-width:0}
 #ptab{width:100%;display:grid;gap:8px;align-content:start}@media(min-height:740px){#ptab{min-height:246px}}.pskap .figc{margin-top:0}
@@ -2045,7 +2048,7 @@ const gIdx=sc=>GLAB.findIndex(g=>sc<g[0]);
 const gMult=sc=>0.35+Math.pow(sc/70,1.6)*2.6;
 const GRADE_COST=150,GRADE_SEC=90,GRADE_LVL=2;
 const gradeCost=()=>hasPerk('pincett')?75:150;
-const BATH=8*60000,batHeat=()=>Math.max(0,(S.batH||0)-(Date.now()-(S.batT||0))/BATH),batPrice=()=>Math.round((230+Math.min(lvSum(),30)*15)*Math.pow(1.35,batHeat())/10)*10,VER='75';
+const BATH=8*60000,batHeat=()=>Math.max(0,(S.batH||0)-(Date.now()-(S.batT||0))/BATH),batPrice=()=>Math.round((230+Math.min(lvSum(),30)*15)*Math.pow(1.35,batHeat())/10)*10,VER='76';
 const STF={dirty:0.15,clean:0.35,lab:0.35,ident:1};
 const DET=[
   {n:_L[12],cost:0,depth:14,disc:false,meter:false,lvl:1,gb:0},
@@ -3621,7 +3624,7 @@ const wearOf=(k,i)=>(S.wear&&S.wear[k]&&S.wear[k][i])||0;
 function addWear(k,i,n){if(!wearOn())return;if(!S.wear)S.wear={s:{},c:{}};const a=wearOf(k,i),b=Math.min(100,a+n);S.wear[k][i]=b;[60,100].forEach(t=>{if(a<t&&b>=t)setTimeout(()=>toast((k==='s'?SPADES[i].n:COILS[i].n)+(t===60?_L[405]:_L[406])),1800);});}
 const hackOf=()=>{const w=wearOf('s',S.spade);return SP().h+(w>=100?0.2:w>=60?0.08:0);};
 function effDepth(){let d=DET[S.det].depth*COILS[S.coil].dm;{const w=wearOf('c',S.coil);if(w>=100)d*=0.75;else if(w>=60)d*=0.92;}const ev=S.event;if(ev){if(ev.type==='rain')d*=1.2;if(ev.type==='storm')d*=0.75;}return d;}
-function drainMult(){let m=1;const ev=S.event;if(ev){if(ev.type==='rain'&&!S.gear.rain)m*=1.4;if(ev.type==='storm'&&!S.gear.scarf)m*=2.2;if(ev.type==='blow'&&!S.gear.jacket)m*=1.4;}if(S.night)m*=1+nightX(upn('lampa'))/100;if((S.loc==='eg'||S.loc==='an')&&!S.gear.hat)m*=1.35;if(hasPerk('runshoes'))m*=0.96;m*=1-0.001*upn('jacka');return m*dogDrain();}
+function drainMult(){let m=1;const ev=S.event;if(ev){if(ev.type==='rain'&&!S.gear.rain)m*=1.4;if(ev.type==='storm'&&!S.gear.scarf)m*=2.2;if(ev.type==='blow'&&!S.gear.jacket)m*=1.4;}if(S.night)m*=1+nightX(upn('lampa'))/100;if((S.loc==='eg'||S.loc==='an')&&!S.gear.hat)m*=1.35;if(hasPerk('runshoes'))m*=0.96;m*=1-0.003*upn('jacka');return m*dogDrain();}
 function weight(it){return it.w!==undefined?it.w:BASEW[it.r];}
 let genKind=null,genLuck=1;
 const CONT={de:_L[407],se:_L[407],rm:_L[407],eg:_L[408],an:_L[409]};
@@ -5746,7 +5749,7 @@ function addXp(n){n=dogXp(n);
 const p1=x=>dec(x,1);
 const UPT=[
  {id:'lampa',n:bi("Lampa","Lamp"),st:bi("Värmeljus","Tealight"),m:[bi("Fackla","Torch"),bi("Fotogenlykta","Paraffin lantern"),bi("Pannlampa","Headlamp"),bi("Proffslampa","Pro lamp"),bi("Strålkastare","Spotlight"),bi("Ljustorn","Light tower")],e:n=>bi("På natten: ","At night: ")+'+'+p1(n*0.6)+bi(" % chans på sällsynta fynd, "," % chance of rare finds, ")+(nightX(n)?'+'+nightX(n)+bi(" % energi"," % energy"):bi("ingen extra energi","no extra energy"))},
- {id:'jacka',n:bi("Jacka","Jacket"),st:bi("Flanell\u00adskjorta","Flannel shirt"),m:[bi("Vinterjacka","Winter jacket"),bi("Skaljacka","Shell jacket"),bi("Fältjacka","Field jacket"),bi("Expeditionsjacka","Expedition jacket"),bi("Polarjacka","Polar jacket"),bi("Fältmästarens rock","The field master's coat")],e:n=>bi("Svepet drar ","Sweeping uses ")+p1(n*0.1)+bi(" % mindre energi"," % less energy")+(n?bi(", oväder kostar inget extra",", storms cost nothing extra"):'')},
+ {id:'jacka',n:bi("Jacka","Jacket"),st:bi("Flanell\u00adskjorta","Flannel shirt"),m:[bi("Vinterjacka","Winter jacket"),bi("Skaljacka","Shell jacket"),bi("Fältjacka","Field jacket"),bi("Expeditionsjacka","Expedition jacket"),bi("Polarjacka","Polar jacket"),bi("Fältmästarens rock","The field master's coat")],e:n=>bi("Svepet drar ","Sweeping uses ")+p1(n*0.3)+bi(" % mindre energi"," % less energy")+(n?bi(", oväder kostar inget extra",", storms cost nothing extra"):'')},
  {id:'stovlar',n:bi("Stövlar","Boots"),st:bi("Gymnastikskor","Gym shoes"),m:[bi("Gummistövlar","Rubber boots"),bi("Vandringskängor","Hiking boots"),bi("Vadarstövlar","Waders"),bi("Fältkängor","Field boots"),bi("Expeditionskängor","Expedition boots"),bi("Sjumilastövlar","Seven-league boots")],e:n=>'+'+p1(n*0.3)+bi(" % chans att hitta gamla platser"," % chance of finding old places")+bi(", strandremsan är öppen",", the tidal strip is open")},
  {id:'handskar',n:bi("Handskar","Gloves"),st:bi("Bara händer","Bare hands"),m:[bi("Arbetshandskar","Work gloves"),bi("Läderhandskar","Leather gloves"),bi("Nitrilhandskar","Nitrile gloves"),bi("Konservatorns handskar","Conservator's gloves"),bi("Sidenhandskar","Silk gloves"),bi("Museihandskar","Museum gloves")],e:n=>p1(n*0.3)+bi(" % chans att fyndet är i bättre skick"," % chance that a find is in better condition")+(n?bi(", större borste",", bigger brush"):'')},
  {id:'vaska',n:bi("Väska","Bag"),st:bi("Plastpåse","Plastic bag"),m:[bi("Tygkasse","Tote bag"),bi("Ryggsäck","Backpack"),bi("Fältväska","Field bag"),bi("Läderportfölj","Leather briefcase"),bi("Vadderad låda","Padded case"),bi("Kurirväska","Courier case")],e:n=>'+'+p1(n*0.3)+bi(" % när du säljer"," % when you sell")},
@@ -6291,10 +6294,10 @@ const svgK=(k,f)=>BLB[k]||(BLB[k]=svgB(f()));
 const DSC={spets:1.2,bland:1.35,tax:1.12,lab:1.42,schafer:1.5,husky:1.42};
 function figEq(ov){return Object.assign({p:pers(),lampa:eqV('lampa'),jacka:eqV('jacka'),handskar:eqV('handskar'),vaska:eqV('vaska'),stovlar:eqV('stovlar'),det:eqV('det'),dog:skUse('dog'),acc:dogAcc(),coil:skUse('coil'),spade:skUse('spade'),smy:smyOn(),ring:ov&&'coil' in ov||!dv().p?0:DVP[dv().p][2]},ov||{});}
 function figDraw(c,ov){
-  if(!c)return;const E=figEq(ov),w=c.width,h=c.height,H=E.vis?1010:1040,W=H*w/h,dg=!E.vis&&E.dog,x0=dg?625-W:265-W/2,k=DSC[dg]||1;
+  if(!c)return;const E=figEq(ov),w=c.width,h=c.height,H=E.vis?1010:E.st?1190:1040,W=H*w/h,dg=!E.vis&&E.dog,x0=E.st?dg?838-W:385-W/2:dg?625-W:265-W/2,k=(DSC[dg]||1)*(E.st?0.88:1);
   MO.ljus(E.vis?'dag':'inne');
   const sh=(x,rx)=>'<ellipse cx="'+x+'" cy="1880" rx="'+rx+'" ry="15" fill="#000" opacity=".36" filter="url(#b8)"/>';
-  const s=svgH(w,h,x0+' '+(E.vis?912:890)+' '+W+' '+H,sh(225,170)+(dg?sh(x0+20+205*k,130*k)+'<g transform="translate('+(x0+20)+' '+(1882-332*k)+') scale('+k+')">'+MO.hund(dg,'sta',0,E.acc||[])+'</g>':'')+MO.figur(MO.utrusta(pOpt(E.p),E)));
+  const s=svgH(w,h,x0+' '+(E.vis?912:E.st?745:890)+' '+W+' '+H,sh(225,170)+(dg?sh(x0+20+205*k,130*k)+'<g transform="translate('+(x0+20)+' '+(1882-332*k)+') scale('+k+')">'+MO.hund(dg,'sta',0,E.acc||[])+'</g>':'')+MO.figur(MO.utrusta(pOpt(E.p),E)));
   const n=c._n=(c._n||0)+1,u=svgB(s),i=new Image(),slut=()=>URL.revokeObjectURL(u);i.onerror=slut;
   i.onload=()=>{if(c._n===n){const x=c.getContext('2d');x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,w,h);x.drawImage(i,0,0,w,h);}slut();};i.src=u;
 }
@@ -6312,10 +6315,25 @@ function dogArk(id,acc){
   nx(0);return a;
 }
 const figCan=(id,lo)=>'<canvas id="'+id+'" class="figc" width="960" height="'+(lo||909)+'"></canvas>';
+/* Stats bredvid figuren: bara information. En rad som har ökat blinkar till när man ser den nästa gång */
+let fsLast=null;
+const DGST={bland:[8,'+',bi("erfarenhet","experience")],tax:[30,'−',bi("grävtid","digging time")],lab:[12,'+',bi("chans till finare fynd","chance of finer finds")],schafer:[20,'−',bi("energi i Rom","energy in Rome")],husky:[20,'−',bi("energi i norr","energy up north")],spets:[20,'−',bi("restid","trip time")]};
+function figStat(){
+  const pc=EN?'%':' %',n=x=>dec(Math.round(x*10)/10,Math.round(x*10)%10?1:0),R=[['d',Math.round(DET[S.det].depth*COILS[S.coil].dm),'',' cm',bi("djup","depth")],['e',upn('jacka')*0.3,'−',pc,bi("energi när du sveper","sweep energy")],['c',upn('handskar')*0.3,'+',pc,bi("bättre skick","better condition")],['p',upn('vaska')*0.3,'+',pc,bi("säljpris","sale price")],['o',upn('stovlar')*0.3,'+',pc,bi("gamla platser","old places")],['r',upn('lampa')*0.6,'+',pc,bi("sällsynt på natten","rare at night")]],g=skUse('dog');
+  if(g&&DGST[g])R.push(['h',DGST[g][0],DGST[g][1],pc,DGST[g][2]]);
+  const now={};R.forEach(x=>{now[x[0]]=x[1];});if(!fsLast)fsLast=now;
+  setTimeout(()=>fsGlow(now),60);
+  return '<div class="fst">'+R.map(x=>{const d=x[0]==='h'||fsLast[x[0]]===undefined?0:x[1]-fsLast[x[0]];return '<div class="'+(x[1]?'':'z')+(d>0.04?' nw':'')+'"><b>'+(d>0.04?'<i>'+(x[2]||'+')+n(d)+x[3]+'</i>':'')+'<span>'+(x[1]?x[2]:'')+n(x[1])+x[3]+'</span></b><small>'+x[4]+'</small></div>';}).join('')+'</div>';
+}
+function fsGlow(now){
+  const e=$('#view .fst');if(!e)return;if(!e.querySelector('.nw')){fsLast=now;return;}if(e.dataset.w)return;e.dataset.w=1;
+  const see=()=>{if(!e.isConnected){removeEventListener('scroll',see,true);return;}const r=e.getBoundingClientRect();if(!$('#sheet').hidden||r.bottom<150||r.top>innerHeight-150)return;removeEventListener('scroll',see,true);e.classList.add('go');fsLast=now;};
+  addEventListener('scroll',see,{capture:true,passive:true});see();
+}
 function figSec(){
-  setTimeout(()=>figDraw($('#figc')),0);
+  setTimeout(()=>figDraw($('#figc'),{st:1}),0);
   const tile=(id,ic,n,sub)=>'<button class="ftl" data-act="figslot" data-u="'+id+'"><span class="fti">'+ic+'</span><b>'+n+'</b><small lang="'+(EN?'en':'sv')+'">'+sub+'</small></button>',up=id=>{const v=eqV(id),t=UPT.filter(x=>x.id===id)[0];return tile(id,upIcon(id,v-1,30),t.n,eqName(id,v));};
-  return '<section class="box"><span class="lbl">'+bi("Din figur","Your character")+'</span>'+figCan('figc')+'<div class="ftg">'+tile('ch',face(myEq()),bi("Utseende","Look"),bi("Ändra","Change"))+tile('det','<img src="'+styImg('coil',skUse('coil')||'std')+'" alt="">',bi("Detektor","Detector"),eqName('det',eqV('det')))+FSL.map(up).join('')+tile('dog',skUse('dog')?dogPic(skUse('dog'),[]):'<b>+</b>',bi("Hund","Dog"),skUse('dog')?styOf('dog',skUse('dog')).n:bi("Ingen än","None yet"))+'</div>'+landRow()+'</section>';
+  return '<section class="box"><span class="lbl">'+bi("Din figur","Your character")+'</span>'+'<div class="figw">'+figCan('figc')+figStat()+'</div><div class="ftg">'+tile('ch',face(myEq()),bi("Utseende","Look"),bi("Ändra","Change"))+tile('det','<img src="'+styImg('coil',skUse('coil')||'std')+'" alt="">',bi("Detektor","Detector"),eqName('det',eqV('det')))+FSL.map(up).join('')+tile('dog',skUse('dog')?dogPic(skUse('dog'),[]):'<b>+</b>',bi("Hund","Dog"),skUse('dog')?styOf('dog',skUse('dog')).n:bi("Ingen än","None yet"))+'</div>'+landRow()+'</section>';
 }
 function figSlot(id){
   if(id==='dog'){goStil('hund');return;}if(id==='ch'){persSheet();return;}
