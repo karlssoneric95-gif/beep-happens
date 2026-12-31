@@ -23,6 +23,8 @@
 [data-th=ljus] :is(.cvwrap,.mcase,#boom,.meter,.vdi,.stage,.kslot.on:not(.site),#toast.fld){--soil:#16130e;--soil2:#211c14;--soil3:#2e2619;--line:#3b3324;--bone:#eadfc8;--verd:#58b9a0;--brass:#d6a948;--rust:#c9694a;--mint:#a9e6d6;--vsoft:#1b2f29;--ink:#0b1814;--onb:#1a1408;--vdk:#2d7a69;--rsoft:#3a2019;--rtxt:#f2cdbf;color:var(--bone)}[data-th=ljus] :is(.cvwrap,#boom,.stage,.mt-std,.kslot.on:not(.site)),[data-th=ljus] .mcase:not([class*="mt-"] *){--dust:#a99d84}[data-th=ljus] #boom.on,[data-th=ljus] .sheet{background:rgba(40,30,16,.6)}[data-th=ljus] .kslot:not(.on){background:rgba(120,95,50,.12)}[data-th=ljus] .dark .row{border-top-color:#e2b9a8}
 .row .rn,.row .rs{overflow-wrap:break-word}:is(.hud,.tabs,.shoptabs,.locbar,.hustabs){--fs:var(--fh,1)}.tprev{box-sizing:border-box;display:grid;gap:5px;width:100%;padding:10px;background:var(--soil);border-radius:4px;border:1px solid var(--line);text-align:left;color:var(--bone)}.tprev b{font:italic 500 16px/1.1 var(--f-disp)}.tprev small{font:500 11px var(--f-mono);color:var(--dust)}.tprev i{display:block;height:8px;border-radius:3px;background:var(--soil3);overflow:hidden}.tprev u{display:block;width:62%;height:100%;background:linear-gradient(90deg,var(--vdk),var(--verd))}.tprev em{justify-self:start;font:600 12px var(--f-body);padding:4px 12px;border-radius:4px;background:var(--verd);color:var(--ink)}.oseg{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.oseg .tb{flex:1 1 auto;min-height:40px;padding-inline:8px}.osec{margin-top:12px}.osw{display:grid;place-items:center}.osw i{display:block;width:28px;height:28px;border-radius:50%;border:1px solid var(--line)}.dvp{position:sticky;top:0;z-index:2;border-radius:8px;overflow:hidden;border:1px solid var(--line);width:100%}.dvp canvas{display:block;width:100%;height:auto}
 html,body{background:var(--soil)}
+/* iPhone från hemskärmen: är sidan kortare än skärmen gör iOS ytan 59 punkter för låg och menyn hamnar för högt. En sida som alltid fyller hela skärmen hindrar det */
+@supports (-webkit-touch-callout:none){@media (display-mode:standalone){html{min-height:calc(100% + env(safe-area-inset-top,0px))}}}
 body{color:var(--bone);font:calc(15px*var(--fs,1))/1.45 var(--f-body);padding-bottom:calc(84px + env(safe-area-inset-bottom,0px));-webkit-tap-highlight-color:transparent}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--soil2)}
 .g{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
@@ -2033,7 +2035,7 @@ const gIdx=sc=>GLAB.findIndex(g=>sc<g[0]);
 const gMult=sc=>0.35+Math.pow(sc/70,1.6)*2.6;
 const GRADE_COST=150,GRADE_SEC=90,GRADE_LVL=2;
 const gradeCost=()=>hasPerk('pincett')?75:150;
-const BATH=8*60000,batHeat=()=>Math.max(0,(S.batH||0)-(Date.now()-(S.batT||0))/BATH),batPrice=()=>Math.round((230+Math.min(lvSum(),30)*15)*Math.pow(1.35,batHeat())/10)*10,VER='63';
+const BATH=8*60000,batHeat=()=>Math.max(0,(S.batH||0)-(Date.now()-(S.batT||0))/BATH),batPrice=()=>Math.round((230+Math.min(lvSum(),30)*15)*Math.pow(1.35,batHeat())/10)*10,VER='64';
 const STF={dirty:0.15,clean:0.35,lab:0.35,ident:1};
 const DET=[
   {n:_L[12],cost:0,depth:14,disc:false,meter:false,lvl:1,gb:0},
@@ -4598,7 +4600,7 @@ function fitFirst(){document.body.classList.add('sok');$('#sokv').hidden=false;r
 function updateSokLite(){$('#terr').innerHTML='<button class="tb">A</button>';$('#locs').innerHTML='<b>A</b>A';$('#nightbtn').innerHTML=ico('sun');$('#digbtn').innerHTML=_L[528];ppUi();}
 function sizeCv(){cv.width=W*DPR;cv.height=H*DPR;ctx=cv.getContext('2d');ctx.setTransform(DPR,0,0,DPR,0,0);}
 function refit(){if(digging||drag||S.tab!=='sok'||!fitH())return;sizeCv();if(S.field&&S.field.items){ySafe();(S.field.ft||[]).forEach(f=>{if(f.x!==undefined)f.y=Math.min(f.y,H-60);else{f.y0=Math.min(f.y0,H-40);f.y1=Math.min(f.y1,H-40);}});}coil.on=false;pp=null;pingClear();buildLayers();}
-window.addEventListener('resize',()=>setTimeout(refit,120));
+window.addEventListener('resize',()=>setTimeout(refit,120));setTimeout(refit,700);
 let dtp=null;
 function initCanvas(){
   sizeCv();
