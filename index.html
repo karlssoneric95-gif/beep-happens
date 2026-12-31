@@ -2035,7 +2035,7 @@ const gIdx=sc=>GLAB.findIndex(g=>sc<g[0]);
 const gMult=sc=>0.35+Math.pow(sc/70,1.6)*2.6;
 const GRADE_COST=150,GRADE_SEC=90,GRADE_LVL=2;
 const gradeCost=()=>hasPerk('pincett')?75:150;
-const BATH=8*60000,batHeat=()=>Math.max(0,(S.batH||0)-(Date.now()-(S.batT||0))/BATH),batPrice=()=>Math.round((230+Math.min(lvSum(),30)*15)*Math.pow(1.35,batHeat())/10)*10,VER='64';
+const BATH=8*60000,batHeat=()=>Math.max(0,(S.batH||0)-(Date.now()-(S.batT||0))/BATH),batPrice=()=>Math.round((230+Math.min(lvSum(),30)*15)*Math.pow(1.35,batHeat())/10)*10,VER='65';
 const STF={dirty:0.15,clean:0.35,lab:0.35,ident:1};
 const DET=[
   {n:_L[12],cost:0,depth:14,disc:false,meter:false,lvl:1,gb:0},
@@ -5401,8 +5401,8 @@ const UPT=[
 const upE=t=>{const x=t.e(Math.max(1,upn(t.id)));return EN?x.replace(/ %/g,'%'):x;};
 const UPM=60,upn=id=>(S.up&&S.up[id])||0,upMi=n=>n?Math.min(5,Math.floor((n-1)/10)):-1,upTot=()=>UPT.reduce((a,t)=>a+upn(t.id),0),upName=t=>{const i=upMi(upn(t.id));return i<0?t.st:t.m[i];};
 function nightX(n){return [30,20,10,0,0,0,0][upMi(n)+1];}
-/* Samma pris vad man än väljer. Det stiger snabbare än inkomsten */
-const upCost=()=>{const N=upTot(),q=N/480,c=(0.17+3.83*q)*9000*(1+0.6*q)*1.6;return Math.round(c/50)*50;};
+/* Samma pris vad man än väljer. Från 2 450 till 641 050: dagens 480 räcker ungefär ett år med en timme om dagen (sim/vecka/lang.js) */
+const upCost=()=>{const N=upTot(),q=N/480,c=(0.17+3.83*q)*9000*(1+0.6*q)*1.6*(1+6*q*q);return Math.round(c/50)*50;};
 function upSync(){
   if(!S.up){S.up={};const g=S.gear||{};if(g.lamp)S.up.lampa=21;if(g.jacket)S.up.jacka=1;if(g.boots)S.up.stovlar=1;if(g.gloves)S.up.handskar=1;if(S.house)S.up.hus=[0,1,21,31][Math.min(3,S.house)];if(S.bench)S.up.verkstad=[0,1,11,21][Math.min(3,S.bench)];}
   S.gear.lamp=upn('lampa')>20?1:0;S.gear.jacket=upn('jacka')?1:0;S.gear.boots=upn('stovlar')?1:0;S.gear.gloves=upn('handskar')?1:0;
