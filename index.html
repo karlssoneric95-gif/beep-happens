@@ -2026,7 +2026,7 @@ const gIdx=sc=>GLAB.findIndex(g=>sc<g[0]);
 const gMult=sc=>0.35+Math.pow(sc/70,1.6)*2.6;
 const GRADE_COST=150,GRADE_SEC=90,GRADE_LVL=2;
 const gradeCost=()=>hasPerk('pincett')?75:150;
-const BATH=8*60000,batHeat=()=>Math.max(0,(S.batH||0)-(Date.now()-(S.batT||0))/BATH),batPrice=()=>Math.round((230+Math.min(lvSum(),30)*15)*Math.pow(1.35,batHeat())/10)*10,VER='58';
+const BATH=8*60000,batHeat=()=>Math.max(0,(S.batH||0)-(Date.now()-(S.batT||0))/BATH),batPrice=()=>Math.round((230+Math.min(lvSum(),30)*15)*Math.pow(1.35,batHeat())/10)*10,VER='59';
 const STF={dirty:0.15,clean:0.35,lab:0.35,ident:1};
 const DET=[
   {n:_L[12],cost:0,depth:14,disc:false,meter:false,lvl:1,gb:0},
@@ -3621,7 +3621,7 @@ const zoneOf=()=>{const a=ZONES[S.loc]||ZONES.se;return a.filter(z=>z.id===S.zon
 const EPO=[{n:_L[433],a:-99999,b:99999},{n:_L[434],cost:9000,lvl:6,a:-99999,b:499},{n:_L[435],cost:14000,lvl:8,a:500,b:1500},{n:_L[436],cost:6000,lvl:4,a:1501,b:1899}];
 const epoMul=y=>{const e=EPO[S.epoch||0];return !S.epoch||y===9999?1:y>=e.a&&y<=e.b?4:1;};
 function rollTier(){
-  const z=zoneOf(),lk=(S.night?1.12:1)*(z.risk?1.6:1)*(hasPerk('kompass')?1.2:1)*(genKind?2.2:1)*genLuck*(1+0.05*S.det)*(1+0.002*lvC(S.loc))*(S.night?1+0.006*upn('lampa'):1)*(genFt?FTR[genFt].lk*0.85:0.6)*(genSite?genSite.big?2.2:1.4:1),p1=0.13*(1+0.05*S.det)*(S.night?1.12:1)*(genKind?1.8:1)*(genFt?FTR[genFt].lk:1)*(genSite?genSite.big?1.5:1.2:1),p2=0.022*lk,p3=0.0025*lk,r=Math.random();
+  const z=zoneOf(),lk=(S.night?1.12:1)*(z.risk?1.6:1)*(hasPerk('kompass')?1.2:1)*(genKind?2.2:1)*genLuck*(1+0.05*S.det)*(1+0.002*lvC(S.loc))*(S.night?1+0.006*upn('lampa'):1)*(genFt?FTR[genFt].lk*0.85:genUt?0.95:0.6)*(genSite?genSite.big?2.2:1.4:1),p1=0.13*(1+0.05*S.det)*(S.night?1.12:1)*(genKind?1.8:1)*(genFt?FTR[genFt].lk:genUt?1.33:1)*(genSite?genSite.big?1.5:1.2:1),p2=0.022*lk,p3=0.0025*lk,r=Math.random();
   return r<p3?3:r<p3+p2?2:r<p3+p2+p1?1:0;
 }
 function elig(loc,terr,tier){
@@ -3895,10 +3895,12 @@ function drawFeature(x,f){
   }
   x.restore();
 }
+/* På ett fält med en stig, tångrand eller husgrund ligger en del av fynden där. Resten sprids över hela fältet, en bit därifrån och från varandra */
+let genUt=null;
 function newItem(band,shallow,items,forceId,ft){
   for(let t=0;t<80;t++){
     const fp=ft?ftPoint(ft):null,x=fp?fp[0]:rr(30,W-30),y=fp?fp[1]:band?rr(H-BAND+12,H-BOT-2):rr(30,H-BOT-4);
-    if(items.some(i=>Math.hypot(i.x-x,i.y-y)<(ft?t>40?26:36:55)))continue;
+    if(items.some(i=>Math.hypot(i.x-x,i.y-y)<(ft?t>40?26:36:genUt&&t<50?92:55))||(genUt&&t<60&&genUt.some(f=>ftDist(f,x,y)<30)))continue;
     const id=forceId||pickItem(S.loc),d=ITEMS[id].d;let depth=rr(d[0],d[1]);
     if(ft&&FTR[ft.k].dp)depth*=FTR[ft.k].dp;
     if(shallow)depth=Math.min(depth,rr(3,10));
@@ -3953,7 +3955,7 @@ function newField(kind,site){
   genKind=kind||null;
   const items=[],n=kind==='x'?7+(S.gear.sieve?1:0):kind==='wreck'?7:site?(genSite.big?7:6):4+rnd(2)+(season()===1&&S.terr==='aker'&&COLD(S.loc)?1:0),base=DET[S.det].depth*COILS[S.coil].dm;
   const fts=kind?[]:site?siteFt(site):mkFeatures(),big=fts.length>1?1:0;
-  while(items.length<n+big){const ft=fts.length&&Math.random()<(site?0.8:0.68)?fts[rnd(fts.length)]:null;genFt=ft?ft.k:null;const it=newItem(false,false,items,null,ft);genFt=null;if(!it)break;if(!items.length)it.depth=Math.min(it.depth,Math.max(3,base*0.85));items.push(it);}
+  while(items.length<n+big){const ft=fts.length&&Math.random()<(site?0.55:0.42)?fts[rnd(fts.length)]:null;genFt=ft?ft.k:null;genUt=!ft&&fts.length?fts:null;const it=newItem(false,false,items,null,ft);genFt=null;genUt=null;if(!it)break;if(!items.length)it.depth=Math.min(it.depth,Math.max(3,base*0.85));items.push(it);}
   if(!kind){const q=Math.random(),h=q<0.003?'chest':q<0.015?'pot':q<0.055?'spill':null,lk=items[items.length-1];
     if(h&&items.length>1){lk.h=h;lk.id=h==='chest'?'kista':h==='pot'?'kruka':pickCoin();lk.depth=Math.min(rr(4,h==='spill'?9:16),Math.max(3,base*0.95));}
     if(S.mis&&S.mis.a&&S.mis.a.loc===S.loc&&S.mis.a.terr===S.terr){const a=S.mis.a;a.n=(a.n||0)+1;if(a.n>=5||Math.random()<0.3){const m=items[0];m.id=a.id;m.mis=1;m.h=null;m.depth=Math.min(rr(3,9),Math.max(3,base*0.85));}}
