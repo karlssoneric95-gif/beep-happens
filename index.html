@@ -2033,7 +2033,7 @@ const gIdx=sc=>GLAB.findIndex(g=>sc<g[0]);
 const gMult=sc=>0.35+Math.pow(sc/70,1.6)*2.6;
 const GRADE_COST=150,GRADE_SEC=90,GRADE_LVL=2;
 const gradeCost=()=>hasPerk('pincett')?75:150;
-const BATH=8*60000,batHeat=()=>Math.max(0,(S.batH||0)-(Date.now()-(S.batT||0))/BATH),batPrice=()=>Math.round((230+Math.min(lvSum(),30)*15)*Math.pow(1.35,batHeat())/10)*10,VER='62';
+const BATH=8*60000,batHeat=()=>Math.max(0,(S.batH||0)-(Date.now()-(S.batT||0))/BATH),batPrice=()=>Math.round((230+Math.min(lvSum(),30)*15)*Math.pow(1.35,batHeat())/10)*10,VER='63';
 const STF={dirty:0.15,clean:0.35,lab:0.35,ident:1};
 const DET=[
   {n:_L[12],cost:0,depth:14,disc:false,meter:false,lvl:1,gb:0},
@@ -6135,10 +6135,13 @@ function npSheet(){
    '<div class="npn"><span class="npl">'+bi("Notiser","In brief")+'</span>'+nt.map(q=>'<p>'+bi(q[0],q[1])+'</p>').join('')+'</div>'+
    (at?'':'<button class="btn pri wide" data-act="dpgo"'+(S.trip?' disabled':'')+'>'+bi("Åk till dagens plats · 5 energi","Go to today's place · 5 energy")+'</button>')+'<button class="btn wide" data-focus data-act="closesheet">'+bi("Rulla ihop tidningen","Roll up the paper")+'</button></div>');npAnim(1);
 }
-/* Kommer en gång per dag, aldrig första dagen och aldrig mitt i något */
+/* Kommer när man öppnar spelet: första gången för dagen, och varje gång man har varit borta i minst fyra timmar.
+   Aldrig mitt i ett spelpass, och först när man har hittat tre saker */
+let npDue=false,npLast=0;
+function npStart(){const a=S.sist?Date.now()-S.sist:1/0;npDue=!!S.home&&((S.stat&&S.stat.find)||0)>=3&&(S.np!==nKey()||a>=4*36e5);npLast=Date.now();}
 function npTick(){
-  if(!S.home||S.np===nKey())return;if(!S.np&&((S.stat&&S.stat.find)||0)<15){S.np=nKey();return;}
-  if(!$('#sheet').hidden||digging||reveal||drag||pp||S.trip||document.hidden)return;S.np=nKey();st('tidn');save();npSheet();
+  if(document.hidden)return;const n=Date.now();if(!npLast||n-npLast>3e5)npStart();npLast=S.sist=n;
+  if(!npDue||!S.home||!$('#sheet').hidden||digging||reveal||drag||pp||S.trip)return;npDue=false;S.np=nKey();st('tidn');save();npSheet();
 }
 /* Tidningen kommer inkastad som en rulle, rullas ut, och rullas ihop igen när man är klar */
 let npA=null;
