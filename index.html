@@ -2045,7 +2045,7 @@ const gIdx=sc=>GLAB.findIndex(g=>sc<g[0]);
 const gMult=sc=>0.35+Math.pow(sc/70,1.6)*2.6;
 const GRADE_COST=150,GRADE_SEC=90,GRADE_LVL=2;
 const gradeCost=()=>hasPerk('pincett')?75:150;
-const BATH=8*60000,batHeat=()=>Math.max(0,(S.batH||0)-(Date.now()-(S.batT||0))/BATH),batPrice=()=>Math.round((230+Math.min(lvSum(),30)*15)*Math.pow(1.35,batHeat())/10)*10,VER='74';
+const BATH=8*60000,batHeat=()=>Math.max(0,(S.batH||0)-(Date.now()-(S.batT||0))/BATH),batPrice=()=>Math.round((230+Math.min(lvSum(),30)*15)*Math.pow(1.35,batHeat())/10)*10,VER='75';
 const STF={dirty:0.15,clean:0.35,lab:0.35,ident:1};
 const DET=[
   {n:_L[12],cost:0,depth:14,disc:false,meter:false,lvl:1,gb:0},
@@ -6044,7 +6044,7 @@ const STY=[
   {id:'lab',n:bi("Labrador","Labrador"),c:400,kr:79,b:bi("12 % chans att fyndet blir finare när du rengör","12% chance of better condition when you clean"),t:bi("Trygg, glad och alltid hungrig.","Steady, happy and always hungry.")},
   {id:'schafer',n:bi("Schäfer","German shepherd"),c:500,kr:99,b:bi("20 % mindre energi i Rom, Egypten och Anatolien","20% less energy used in Rome, Egypt and Anatolia"),t:bi("Vaksam och lojal. Håller koll på hela fältet.","Alert and loyal. Keeps an eye on the whole field.")},
   {id:'husky',n:bi("Husky","Husky"),c:600,kr:119,b:bi("20 % mindre energi i Sverige och Tyskland","20% less energy used in Sweden and Germany"),t:bi("Blå ögon, tjock päls och svansen i topp.","Blue eyes, thick coat and tail held high.")},
-  {id:'spets',n:bi("Spets","Spitz"),c:500,kr:99,b:bi("Resor går 20 % snabbare","Trips are 20% faster"),t:bi("Vit, snabb och nyfiken. Alltid först på stigen.","White, quick and curious. Always first on the trail.")}]},
+  {id:'spets',n:"Diva",c:500,kr:99,b:bi("Resor går 20 % snabbare","Trips are 20% faster"),t:bi("Vit spets, snabb och nyfiken. Diva finns på riktigt och är alltid först på stigen.","A white spitz, quick and curious. Diva is a real dog, and always first on the trail.")}]},
  {k:'acc',f:'hund',n:bi("Till hunden","For the dog"),d:bi("Passar alla hundar. Du kan ha något på huvudet, halsen och ryggen samtidigt.","Fits every dog. Head, neck and back can be worn at the same time."),l:[
   {id:'scarf',s:'neck',n:bi("Snusnäsduk","Bandana"),c:40},{id:'glow',s:'neck',n:bi("Lyshalsband","Glow collar"),c:50,t:bi("Lyser upp marken kring hunden på natten.","Lights up the ground around the dog at night.")},{id:'hat',s:'head',n:bi("Toppluva","Bobble hat"),c:60},{id:'coat',s:'back',n:bi("Rutigt täcke","Tartan coat"),c:70},{id:'bags',s:'back',n:bi("Klövjeväska","Side bags"),c:80},{id:'nit',s:'neck',n:bi("Nithalsband","Studded collar"),mat:{fe:30,al:10}},{id:'bell',s:'neck',n:bi("Kopparklocka","Copper bell"),mat:{cu:25}}]},
  {k:'sig',f:'sig',n:bi("Till dig själv","For yourself"),d:bi("Smids av metall och syns på din figur, även för andra. Huvud, bröst och bälte går att bära samtidigt.","Forged from metal and shown on your character, to others too. Head, chest and belt can be worn at the same time."),l:[
