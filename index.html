@@ -2026,7 +2026,7 @@ const gIdx=sc=>GLAB.findIndex(g=>sc<g[0]);
 const gMult=sc=>0.35+Math.pow(sc/70,1.6)*2.6;
 const GRADE_COST=150,GRADE_SEC=90,GRADE_LVL=2;
 const gradeCost=()=>hasPerk('pincett')?75:150;
-const BATH=8*60000,batHeat=()=>Math.max(0,(S.batH||0)-(Date.now()-(S.batT||0))/BATH),batPrice=()=>Math.round((230+Math.min(lvSum(),30)*15)*Math.pow(1.35,batHeat())/10)*10,VER='59';
+const BATH=8*60000,batHeat=()=>Math.max(0,(S.batH||0)-(Date.now()-(S.batT||0))/BATH),batPrice=()=>Math.round((230+Math.min(lvSum(),30)*15)*Math.pow(1.35,batHeat())/10)*10,VER='60';
 const STF={dirty:0.15,clean:0.35,lab:0.35,ident:1};
 const DET=[
   {n:_L[12],cost:0,depth:14,disc:false,meter:false,lvl:1,gb:0},
@@ -4010,10 +4010,10 @@ function pingSnd(v,s,it,k){
   try{
     if(ac.state==='suspended')ac.resume();
     const t=ac.currentTime,vol=0.045+0.13*s,sp=SPEC[it.id]||{},lg=it.h||(sp.d||0)>=90?1.7:1,fin=S.det>=3;
-    if(v<40){note(98+v*1.6,t,0.09*lg,vol*0.8,'sawtooth',dG);note(90+v*1.4,t+0.075*lg,0.07*lg,vol*0.55,'sawtooth',dG);if(hash2(k,Math.round(dirX*2),9)<0.24*(1-S.det/9))note(1120,t+0.05,0.04,vol*0.35,'sine',dG);}
-    else if(v<60)note(fin?380+(v-40)*8:460,t,0.15*lg,vol,'triangle',dG);
-    else if(v<76)note(fin?580+(v-60)*13:680,t,0.17*lg,vol,'triangle',dG);
-    else{const f=fin?1040+(v-76)*14:1180;note(f,t,0.42*lg,vol,'sine',dG);note(f*2.01,t,0.26,vol*0.35,'sine',dG);note(f*3.02,t,0.12,vol*0.14,'sine',dG);}
+    /* som på en riktig detektor: tonen glider upp när spolen är rakt över, järn grymtar nedåt */
+    if(v<40){const q=vol*0.8;ton(150,t,0.16*lg,q*1.1,{type:'square',to:88,gl:0.13,lp:900,a:0.02,h:0.08,d:dG});ton(152,t,0.16*lg,q*0.6,{type:'sawtooth',to:86,gl:0.13,lp:700,a:0.02,h:0.08,d:dG});if(hash2(k,Math.round(dirX*2),9)<0.24*(1-S.det/9))ton(1120,t+0.06,0.05,vol*0.3,{d:dG});}
+    else{const f=v<60?(fin?360+(v-40)*7.5:430):v<76?(fin?550+(v-60)*12:640):(fin?900+(v-76)*12:1010),d=(v<76?0.24:0.34)*lg,q=vol*0.62;
+      ton(f*0.9,t,d,q*0.75,{type:'square',to:f*1.04,gl:d*0.45,lp:f*2.6,a:0.035,h:d*0.55,d:dG});ton(f*0.9,t,d,q*0.6,{to:f*1.04,gl:d*0.45,a:0.035,h:d*0.55,d:dG});if(v>=76)ton(f*2.02,t+0.04,d,q*0.16,{a:0.04,d:dG});}
   }catch(e){}
 }
 function ping(it,s,x,y,dx,dy){
@@ -4114,13 +4114,13 @@ function rollSt(r){return r===0?'ident':Math.random()<[0,0.3,0.75,1][r]?'dirty':
 function identify(inst){st('ident');inst.st='ident';delete inst.end;addXp(5+ITEMS[inst.id].r*8);uqPay(inst);return markSeen(inst.id);}
 
 /* ================= Ljud och vibration ================= */
-let ac=null,osc=null,gn=null,bpo=null,dG=null,fG=null;
+let wet=null,nb2=null,ac=null,osc=null,gn=null,bpo=null,dG=null,fG=null;
 /* Reglagen går 0-100 och 70 är grundläget: d detektor, f grävljud och fynd, m musik, v vibration */
 const VD=VD0,lvl9=k=>(S.vol&&S.vol[k]!==undefined?S.vol[k]:VD[k])/70;
 function volSet(){if(!ac)return;try{dG.gain.setTargetAtTime(lvl9('d'),ac.currentTime,0.03);fG.gain.setTargetAtTime(lvl9('f'),ac.currentTime,0.03);}catch(e){}}
 function audioInit(){
   if(ac)return;
-  try{ac=new(window.AudioContext||window.webkitAudioContext)();dG=ac.createGain();dG.gain.value=lvl9('d');dG.connect(ac.destination);fG=ac.createGain();fG.gain.value=lvl9('f');fG.connect(ac.destination);osc=ac.createOscillator();gn=ac.createGain();gn.gain.value=0;osc.type='sine';osc.connect(gn);gn.connect(dG);osc.start();}catch(e){ac=null;}
+  try{ac=new(window.AudioContext||window.webkitAudioContext)();{const L=Math.floor(ac.sampleRate*1.1),b=ac.createBuffer(2,L,ac.sampleRate);for(let c=0;c<2;c++){const d=b.getChannelData(c);let y=0;for(let i=0;i<L;i++){const t=i/L;y+=((Math.random()*2-1)-y)*(0.55-0.42*t);d[i]=y*Math.pow(1-t,3.2);}}wet=ac.createGain();wet.gain.value=0.9;const cv=ac.createConvolver();cv.buffer=b;wet.connect(cv);wet.out=cv;}dG=ac.createGain();dG.gain.value=lvl9('d');dG.connect(ac.destination);fG=ac.createGain();fG.gain.value=lvl9('f');fG.connect(ac.destination);wet.out.connect(fG);osc=ac.createOscillator();gn=ac.createGain();gn.gain.value=0;osc.type='sine';osc.connect(gn);gn.connect(dG);osc.start();}catch(e){ac=null;}
 }
 function tone(freq,vol,type){
   if(!ac||!lvl9('d'))return;
@@ -4147,9 +4147,41 @@ function note(f,t0,dur,vol,type,dest){
   g.gain.setValueAtTime(0.0001,t0);g.gain.linearRampToValueAtTime(vol,t0+0.012);g.gain.exponentialRampToValueAtTime(0.0001,t0+dur);
   o.connect(g);g.connect(dest||fG);o.start(t0);o.stop(t0+dur+0.05);
 }
+/* En ton med eget filter och lite rum. to/gl: glider till en ny höjd, h: hålls så länge innan den klingar av */
+function ton(f,t0,dur,vol,o){
+  o=o||{};const s=ac.createOscillator(),g=ac.createGain();s.type=o.type||'sine';s.frequency.setValueAtTime(f,t0);if(o.to)s.frequency.exponentialRampToValueAtTime(o.to,t0+(o.gl||dur));
+  g.gain.setValueAtTime(0.0001,t0);g.gain.linearRampToValueAtTime(vol,t0+(o.a||0.004));if(o.h)g.gain.setValueAtTime(vol,t0+o.h);g.gain.exponentialRampToValueAtTime(0.0001,t0+dur);
+  let e=s;if(o.lp){const l=ac.createBiquadFilter();l.type='lowpass';l.frequency.value=o.lp;l.Q.value=0.4;e.connect(l);e=l;}e.connect(g);g.connect(o.d||fG);if(o.w&&wet){const w=ac.createGain();w.gain.value=o.w;g.connect(w);w.connect(wet);}s.start(t0);s.stop(t0+dur+0.05);
+  /* avbryts bara om den inte hunnit börja, annars får den klinga ut */
+  return{stop:()=>{if(ac.currentTime<t0)s.stop();}};
+}
+function brus(t0,dur,vol,f0,f1,q,ty,w,at){
+  if(!nb2){nb2=ac.createBuffer(1,ac.sampleRate*2,ac.sampleRate);const d=nb2.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;}
+  const s=ac.createBufferSource(),l=ac.createBiquadFilter(),g=ac.createGain();s.buffer=nb2;s.loop=true;l.type=ty||'bandpass';l.Q.value=q||0.8;l.frequency.setValueAtTime(f0,t0);l.frequency.exponentialRampToValueAtTime(f1||f0,t0+dur);
+  g.gain.setValueAtTime(0.0001,t0);g.gain.linearRampToValueAtTime(vol,t0+(at||Math.min(0.012,dur*0.25)));g.gain.exponentialRampToValueAtTime(0.0001,t0+dur);s.connect(l);l.connect(g);g.connect(fG);if(w&&wet){const z=ac.createGain();z.gain.value=w;g.connect(z);z.connect(wet);}s.start(t0,Math.random()*1.5);s.stop(t0+dur+0.03);return{stop:()=>s.stop()};
+}
+/* Spadtag: lätt och krispigt, med smulor som faller efteråt */
+function sfxDig(){
+  if(!sfxOk())return;try{const t=ac.currentTime,j=0.93+Math.random()*0.14,R=Math.random;
+    brus(t,0.09,0.24,5200*j,1700*j);ton(150*j,t+0.008,0.09,0.14,{to:70,gl:0.07});brus(t+0.10,0.16,0.10,2200,4200,0.7,'bandpass',0,0.05);for(let k=0;k<10;k++)brus(t+0.11+R()*0.22,0.010+R()*0.014,0.03+R()*0.05,2200+R()*4200,0,2);}catch(e){}
+}
+/* Klangen när fyndet landar i handen: guld är varmt, silver ringer, järn är dovt */
+const KLANG={gold:[1240,[1,2.31,4.07],0.95,0.045],electrum:[1420,[1,2.4,4.2],1,0.042],silver:[2280,[1,2.74,5.1],1.35,0.036],bronze:[930,[1,2.42,3.9],0.5,0.05],brass:[1120,[1,2.5,4.1],0.6,0.05],iron:[410,[1,1.57,2.83],0.2,0.09],lead:[290,[1,1.9],0.11,0.10],clay:[340,[1,2.1],0.10,0.09],faience:[720,[1,2.2],0.16,0.06]};
+function klang(m,t,v){const K=KLANG[m]||KLANG.iron;[[0,1],[0.115,0.42],[0.185,0.18]].forEach(b=>K[1].forEach((p,i)=>ton(K[0]*p*(1+b[0]*0.06),t+b[0],K[2]*(1-b[0])/(1+i*0.7),K[3]*(v||1)*b[1]/(1+i*1.3),{w:0.35,a:0.002})));}
+/* Fina fynd: en harpa som klättrar medan fyndet är på väg upp */
+function harpa(t,dur,r){const N=[196,220,261.6,329.6,392,440,523.2,659.3,784,880,1046.5,1318.5],n=r>2?12:9,o=[],v=r>2?1.6:1.3;for(let i=0;i<n;i++){const x=dur*(1-Math.pow(1-(i+0.3)/n,1.5));o.push(ton(N[i],t+x,0.9,(0.020+0.022*i/n)*v,{w:0.9,a:0.003}),ton(N[i]*2,t+x,0.4,0.007*v,{w:0.9}));}o.push(brus(t,dur,0.028*v,1200,7000,0.8,'bandpass',0.5,dur*0.9));return o;}
+/* Landningen: dunk och blås för vanliga fynd, klang och harpa för sällsynta och legendariska */
+function landa(r,m){
+  const t=ac.currentTime;
+  if(r<2){klang(m,t+0.02,1);if(!r){ton(160,t,0.12,0.16,{to:90,gl:0.08});return;}
+    ton(72,t,0.7,0.26,{to:36,gl:0.3});brus(t,0.8,0.04,5200,2600,0.5,'highpass',0.4);[261.6,329.6,392].forEach(f=>[0.997,1.003].forEach(k=>ton(f*k,t+0.02,0.7,0.024,{type:'sawtooth',lp:f*3.4,a:0.03,h:0.31,w:0.5})));return;}
+  klang(m,t+0.01,1.25);(r>2?[392,493.9,587.3,784,987.8,1174.7]:[392,493.9,587.3,784]).forEach((f,i)=>{ton(f,t+0.05+i*0.075,1.7,r>2?0.092:0.080,{w:0.9,a:0.003});ton(f*3.98,t+0.05+i*0.075,0.09,0.012,{a:0.002});});
+  if(r>2){ton(98,t,2.2,0.20,{a:0.01,w:0.3});for(let k=0;k<14;k++)ton(1568*Math.pow(2,[0,4,7,11,12,16][k%6]/12),t+0.45+k*0.075+Math.random()*0.03,0.7,0.011,{w:1});}
+}
 function sfxRise(r,dur){
   if(r<1||!sfxOk())return;
   try{
+    if(r>1){reveal.snd=harpa(ac.currentTime,dur,r);return;}
     const t=ac.currentTime,f0=[0,200,230,260][r],f1=[0,330,520,700][r],vol=[0,0.018,0.026,0.034][r];
     [1,2,r>=2?3:0].forEach((m,i)=>{if(!m)return;const o=ac.createOscillator(),g=ac.createGain();o.type='sine';
       o.frequency.setValueAtTime(f0*m,t);o.frequency.exponentialRampToValueAtTime(f1*m,t+dur);
@@ -4157,9 +4189,10 @@ function sfxRise(r,dur){
       o.connect(g);g.connect(fG);o.start(t);o.stop(t+dur+0.1);reveal&&(reveal.snd=reveal.snd||[]).push(o);});
   }catch(e){}
 }
-function sfxLand(r){
+function sfxLand(r,m){
   if(!sfxOk())return;
   try{
+    if(m){landa(r,m);return;}
     const t=ac.currentTime;
     if(r===0){note(520,t,0.16,0.05,'square');note(786,t+0.01,0.11,0.03,'square');crunch(0.12,900);}
     else if(r===1){[261.6,329.6,392].forEach((f,i)=>note(f,t+i*0.06,1.1,0.06,'sine'));note(523.2,t+0.18,0.9,0.025,'triangle');}
@@ -4336,7 +4369,7 @@ function drawDig(ts){
   const el=ts-digAnim.t0,idx=Math.min(digAnim.n-1,Math.floor(el/digAnim.sm)),ph=clamp((el-idx*digAnim.sm)/digAnim.sm,0,1),sz=digAnim.sp.sz,x=coil.x,y=coil.y;
   let lift;if(ph<0.45)lift=1-ph/0.45;else if(ph<0.6)lift=0;else lift=(ph-0.6)/0.4;
   lift=lift*lift*(3-2*lift);
-  if(ph>0.5&&digAnim.cs!==idx){digAnim.cs=idx;crunch(0.1,380+60*idx);vibrate(16);}
+  if(ph>0.5&&digAnim.cs!==idx){digAnim.cs=idx;sfxDig();vibrate(16);}
   const prog=(idx+Math.min(1,ph/0.6))/digAnim.n,hr=5+prog*15;
   ctx.fillStyle='rgba(12,8,4,.92)';ctx.beginPath();ctx.ellipse(x,y+2,hr*1.25,hr*0.8,0,0,7);ctx.fill();
   ctx.strokeStyle='rgba(120,92,62,.9)';ctx.lineWidth=2.5;ctx.beginPath();ctx.ellipse(x,y+3,hr*1.25,hr*0.8,0,0.2,Math.PI-0.2);ctx.stroke();
@@ -4370,7 +4403,7 @@ function endReveal(){
   (rv.snd||[]).forEach(o=>{try{o.stop();}catch(e){}});
   reveal=null;digging=false;$('#digbtn').disabled=false;
   if(rv.r>=1)dogHappy(rv.r>=2?3600:1800,rv.r>=2?2:0);
-  sfxLand(rv.r);vibrate(rv.r>=3?[40,30,90,30,60]:rv.r>=2?[30,30,60]:[20,30,20]);
+  sfxLand(rv.r,rv.it.h?null:ITEMS[rv.it.id].m);vibrate(rv.r>=3?[40,30,90,30,60]:rv.r>=2?[30,30,60]:[20,30,20]);
   finishDig(rv.it,rv.inst);
   if(rv.hit&&rv.dmg)setTimeout(()=>toast(_L[504]),600);
 }
