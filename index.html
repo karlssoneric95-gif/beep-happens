@@ -215,6 +215,13 @@ body.sok{padding-bottom:calc(66px + env(safe-area-inset-bottom,0px))}
 .gscale i.on{background:var(--brass)}
 .gl{display:flex;justify-content:space-between;font:500 calc(10.5px*var(--fs,1)) var(--f-mono);color:var(--dust);width:100%}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.dpb{width:100%;box-sizing:border-box;margin:0;border-color:var(--brass)}.dpn{display:block;font:italic 600 calc(20px*var(--fs,1))/1.2 Newsreader,Georgia,serif;margin-top:3px}
+.card.np{background:#efe4c8;color:#2a2116;border-color:#cdbb92;gap:0;justify-items:stretch;font-family:Newsreader,Georgia,serif;font-size:calc(17px*var(--fs,1));line-height:1.4}.card.np p{margin:0}
+.nph{text-align:center;border-bottom:3px double #2a2116;padding-bottom:7px}.card.np .nph h2{margin:0;font:700 calc(38px*var(--fs,1))/1.05 Newsreader,Georgia,serif;color:#2a2116}.nph div{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 12px;font-size:calc(14px*var(--fs,1));margin-top:5px;color:#5d4d34}
+.card.np h3{margin:0 0 3px;font:700 calc(23px*var(--fs,1))/1.12 Newsreader,Georgia,serif;text-wrap:balance;color:#2a2116}
+.npt{display:grid;grid-template-columns:96px minmax(0,1fr);gap:13px;align-items:center;padding:13px 0;border-bottom:1px solid #b9a67c}.npi{background:#2b2318;border-radius:4px;display:grid;place-items:center;aspect-ratio:1;overflow:hidden}
+.npd,.npn{padding:12px 0;border-bottom:1px solid #b9a67c}.npl{display:block;font:600 calc(13px*var(--fs,1))/1.3 'IBM Plex Sans',system-ui,sans-serif;color:#7a3a22;margin-bottom:4px}.card.np .npd p+p{margin-top:5px}.card.np .npn p+p{margin-top:6px}
+.card.np .btn{margin-top:12px;font-family:'IBM Plex Sans',Inter,system-ui,sans-serif}.card.np .btn:not(.pri){background:#2a2116;color:#f4ead6;border-color:#2a2116}
 </style></head><body>
 
 
@@ -1500,7 +1507,7 @@ const _L=[
 ["Kanoner, silver och guld från förlista skepp. ","Cannons, silver and gold from lost ships. "],
 [" energi. Kräver vattentät utrustning och att du är i Sverige."," energy. Needs waterproof gear, and you must be in Sweden."],
 ["Nivå 9","Level 9"],
-["\u003c/p>\u003cp class=\"note\">Varje byte ger ett nytt fält och kostar 5 energi.\u003c/p>","\u003c/p>\u003cp class=\"note\">Every change gives a new field and costs 5 energy.\u003c/p>"],
+["\u003cp class=\"note\">Varje byte ger ett nytt fält och kostar 5 energi.\u003c/p>","\u003cp class=\"note\">Every change gives a new field and costs 5 energy.\u003c/p>"],
 ["\u003cspan class=\"lbl\">Del av landet\u003c/span>","\u003cspan class=\"lbl\">Part of the country\u003c/span>"],
 [" Riskzon: 60 % bättre chans på sällsynta fynd, men 14 % risk att ovanliga fynd beslagtas."," Risk zone: 60% better chance of rare finds, but a 14% risk that uncommon finds are seized."],
 ["\u003cspan class=\"lbl\">Tidsperiod\u003c/span>","\u003cspan class=\"lbl\">Period\u003c/span>"],
@@ -2026,7 +2033,7 @@ const gIdx=sc=>GLAB.findIndex(g=>sc<g[0]);
 const gMult=sc=>0.35+Math.pow(sc/70,1.6)*2.6;
 const GRADE_COST=150,GRADE_SEC=90,GRADE_LVL=2;
 const gradeCost=()=>hasPerk('pincett')?75:150;
-const BATH=8*60000,batHeat=()=>Math.max(0,(S.batH||0)-(Date.now()-(S.batT||0))/BATH),batPrice=()=>Math.round((230+Math.min(lvSum(),30)*15)*Math.pow(1.35,batHeat())/10)*10,VER='60';
+const BATH=8*60000,batHeat=()=>Math.max(0,(S.batH||0)-(Date.now()-(S.batT||0))/BATH),batPrice=()=>Math.round((230+Math.min(lvSum(),30)*15)*Math.pow(1.35,batHeat())/10)*10,VER='61';
 const STF={dirty:0.15,clean:0.35,lab:0.35,ident:1};
 const DET=[
   {n:_L[12],cost:0,depth:14,disc:false,meter:false,lvl:1,gb:0},
@@ -3621,7 +3628,7 @@ const zoneOf=()=>{const a=ZONES[S.loc]||ZONES.se;return a.filter(z=>z.id===S.zon
 const EPO=[{n:_L[433],a:-99999,b:99999},{n:_L[434],cost:9000,lvl:6,a:-99999,b:499},{n:_L[435],cost:14000,lvl:8,a:500,b:1500},{n:_L[436],cost:6000,lvl:4,a:1501,b:1899}];
 const epoMul=y=>{const e=EPO[S.epoch||0];return !S.epoch||y===9999?1:y>=e.a&&y<=e.b?4:1;};
 function rollTier(){
-  const z=zoneOf(),lk=(S.night?1.12:1)*(z.risk?1.6:1)*(hasPerk('kompass')?1.2:1)*(genKind?2.2:1)*genLuck*(1+0.05*S.det)*(1+0.002*lvC(S.loc))*(S.night?1+0.006*upn('lampa'):1)*(genFt?FTR[genFt].lk*0.85:genUt?0.95:0.6)*(genSite?genSite.big?2.2:1.4:1),p1=0.13*(1+0.05*S.det)*(S.night?1.12:1)*(genKind?1.8:1)*(genFt?FTR[genFt].lk:genUt?1.33:1)*(genSite?genSite.big?1.5:1.2:1),p2=0.022*lk,p3=0.0025*lk,r=Math.random();
+  const z=zoneOf(),lk=(S.night?1.12:1)*(z.risk?1.6:1)*(hasPerk('kompass')?1.2:1)*(genKind?2.2:1)*genLuck*(1+0.05*S.det)*(1+0.002*lvC(S.loc))*(S.night?1+0.006*upn('lampa'):1)*(genFt?FTR[genFt].lk*0.85:genUt?0.95:0.6)*(genSite&&!genSite.dp?genSite.big?2.2:1.4:1),p1=0.13*(1+0.05*S.det)*(S.night?1.12:1)*(genKind?1.8:1)*(genFt?FTR[genFt].lk:genUt?1.33:1)*(genSite&&!genSite.dp?genSite.big?1.5:1.2:1),p2=0.022*lk,p3=0.0025*lk,r=Math.random();
   return r<p3?3:r<p3+p2?2:r<p3+p2+p1?1:0;
 }
 function elig(loc,terr,tier){
@@ -3679,11 +3686,12 @@ const sitesOn=()=>SITES.filter(q=>!soon(q.loc)),bigSite=()=>{const c=S.field&&S.
 let genSite=null,forceSite=null;
 /* Ren tur: ungefär vart fyrtionde byte är en stor plats, vart sjätte en liten */
 function rollSite(){
+  if(dpAt())return dpNew();
   const c=bigSite();if(c&&c.p<2&&SITE[c.id].loc===S.loc)return{id:c.id,p:c.p+1,w:c.w,u:c.u,up:c.up};
   const q=Math.random(),f=forceSite,bo=1+0.003*upn('stovlar');forceSite=null;const big=f?f==='B':q<bo/40;if(!f&&q>bo*(1/40+1/6))return null;
   const l=SITES.filter(o=>o.loc===S.loc&&!!o.big===big&&(big||o.terr===S.terr));if(!l.length)return null;const o={id:l[rnd(l.length)].id,p:0};return big?uqRumour(o):o;
 }
-const siteFt=c=>SITE[c.id].p[c.p][1].map((q,i)=>FTL.indexOf(q[0])>=0?{k:q[0],y0:q[1]*H,y1:q[2]*H,b:q[3],s:i*7+c.p*3+11}:{k:q[0],x:q[1],y:clamp(q[2]*H,q[3]*0.72+8,H-q[3]*0.6-8),r:Math.min(q[3],H*0.4),a:q[4],s:i*7+c.p*3+11});
+const siteFt=c=>SITE[c.id].dp?dpFt(c):SITE[c.id].p[c.p][1].map((q,i)=>FTL.indexOf(q[0])>=0?{k:q[0],y0:q[1]*H,y1:q[2]*H,b:q[3],s:i*7+c.p*3+11}:{k:q[0],x:q[1],y:clamp(q[2]*H,q[3]*0.72+8,H-q[3]*0.6-8),r:Math.min(q[3],H*0.4),a:q[4],s:i*7+c.p*3+11});
 function siteFound(c){
   S.sites=S.sites||{};const o=S.sites[c.id]=S.sites[c.id]||{n:0,p:0},nw=!o.n;if(c.p===0)o.n++;o.p|=1<<c.p;if(nw)addXp(SITE[c.id].big?60:15);return nw;
 }
@@ -3694,6 +3702,7 @@ function splace(a,b,c,big){const e=$('#splace');if(!e)return;clearTimeout(plT);e
 /* Kallas efter varje betalt byte av fält */
 function announce(){
   const c=S.field.site;if(!c){splace(bi(terrName(S.loc,S.terr)+" vid ",terrName(S.loc,S.terr)+" near ")+plcName(),'','',0);return;}
+  if(SITE[c.id].dp){const o=SITE[c.id];splace(o.n,o.d,bi("Dagens plats","Today's place"),1);if(sfxOk())sfxLand(1);vibrate([18,40,26]);return;}
   const o=SITE[c.id],nw=siteFound(c),sub=o.big?bi("Del ","Part ")+(c.p+1)+bi(" av "," of ")+"3 · "+o.p[c.p][0]:o.d,show=()=>splace(o.n,sub,nw?bi("Ny plats i kartboken","New place in the map book"):'',1);
   if(o.big&&c.p===0)siteIntro(o,show);else{show();if(sfxOk())sfxLand(o.big?2:1);vibrate([18,40,26]);}
 }
@@ -3953,9 +3962,9 @@ function newField(kind,site){
   const dugN=S.field&&S.field.items?S.field.items.filter(i=>i.found).length:0;
   if(S.trk&&S.inv.some(i=>i.id===S.trk.id))S.trk=null;
   genKind=kind||null;
-  const items=[],n=kind==='x'?7+(S.gear.sieve?1:0):kind==='wreck'?7:site?(genSite.big?7:6):4+rnd(2)+(season()===1&&S.terr==='aker'&&COLD(S.loc)?1:0),base=DET[S.det].depth*COILS[S.coil].dm;
+  const items=[],n=kind==='x'?7+(S.gear.sieve?1:0):kind==='wreck'?7:site&&!genSite.dp?(genSite.big?7:6):4+rnd(2)+(season()===1&&S.terr==='aker'&&COLD(S.loc)?1:0),base=DET[S.det].depth*COILS[S.coil].dm;
   const fts=kind?[]:site?siteFt(site):mkFeatures(),big=fts.length>1?1:0;
-  while(items.length<n+big){const ft=fts.length&&Math.random()<(site?0.55:0.42)?fts[rnd(fts.length)]:null;genFt=ft?ft.k:null;genUt=!ft&&fts.length?fts:null;const it=newItem(false,false,items,null,ft);genFt=null;genUt=null;if(!it)break;if(!items.length)it.depth=Math.min(it.depth,Math.max(3,base*0.85));items.push(it);}
+  while(items.length<n+big){const ft=fts.length&&Math.random()<(site&&!genSite.dp?0.55:0.42)?fts[rnd(fts.length)]:null;genFt=ft?ft.k:null;genUt=!ft&&fts.length?fts:null;const it=newItem(false,false,items,null,ft);genFt=null;genUt=null;if(!it)break;if(!items.length)it.depth=Math.min(it.depth,Math.max(3,base*0.85));items.push(it);}
   if(!kind){const q=Math.random(),h=q<0.003?'chest':q<0.015?'pot':q<0.055?'spill':null,lk=items[items.length-1];
     if(h&&items.length>1){lk.h=h;lk.id=h==='chest'?'kista':h==='pot'?'kruka':pickCoin();lk.depth=Math.min(rr(4,h==='spill'?9:16),Math.max(3,base*0.95));}
     if(S.mis&&S.mis.a&&S.mis.a.loc===S.loc&&S.mis.a.terr===S.terr){const a=S.mis.a;a.n=(a.n||0)+1;if(a.n>=5||Math.random()<0.3){const m=items[0];m.id=a.id;m.mis=1;m.h=null;m.depth=Math.min(rr(3,9),Math.max(3,base*0.85));}}
@@ -4769,7 +4778,7 @@ const lvOk=n=>lvSum()>=n||(S.stat&&S.stat.sell>40);
 function updateSok(){
   const L=LOC[S.loc],m=S.mis&&S.mis.a;
   {const n=$('#nightbtn');n.innerHTML=ico(S.night?'moon':'sun');n.className='icon-btn'+(S.night?' on':'');n.setAttribute('aria-label',S.night?_L[575]:_L[576]);}
-  $('#locbtn').classList.toggle('new',!S.plc);
+  $('#locbtn').classList.toggle('new',!S.plc||(S.dpn!==nKey()&&(S.stat&&S.stat.find||0)>=8));
   $('#locs').innerHTML='<b>'+L.n+'</b>'+zoneOf().n+(S.epoch?' · '+EPO[S.epoch].n:'')+(S.field.kind==='x'?_L[577]:S.field.kind==='wreck'?_L[578]:'');
   $('#terr').innerHTML=(TERR[S.loc]||[]).map(t=>'<button class="tb" data-act="terr" data-t="'+t[0]+'" aria-pressed="'+(S.terr===t[0])+'">'+t[1]+'</button>').join('')+'';
   {const c=bigSite();$('[data-act="newfield"]').innerHTML=c&&c.p<2?bi("Nästa del · 5","Next part · 5"):bi("Byt fält · 5","New field · 5");}
@@ -6015,6 +6024,123 @@ function startOffer(){
 }
 const mkIco='<span class="soi"><svg viewBox="0 0 40 40" width="40" height="40" aria-hidden="true"><circle cx="20" cy="20" r="15" fill="#d6a948"/><circle cx="20" cy="20" r="11.500" fill="none" stroke="#8a6414" stroke-width="1.600"/><path d="M14 26V15l6 6 6-6v11" fill="none" stroke="#5e430c" stroke-width="2.600" stroke-linejoin="round" stroke-linecap="round"/></svg></span>';
 
+/* ================= Dagens plats och Fyndposten ================= */
+/* Dygnet byter klockan fem på morgonen, så att ingen plats försvinner mitt i natten. Samma plats för alla den dagen.
+   Platsen ändrar bara vilken sorts fynd som är vanligast. Chansen på fina fynd är densamma som på andra fält */
+const nDay=()=>new Date(Date.now()-5*36e5),nKey=()=>dKey(nDay()),nNr=()=>{const d=nDay();return Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5);};
+const DPT={f:{se:'aker',de:'aker',rm:'vag',eg:'oken',an:'kull'},s:{se:'skog',de:'skog',rm:'ruin',eg:'oken',an:'kull'},v:{se:'strand',de:'flod',rm:'vag',eg:'flod',an:'ruin'}};
+const DPJ=ty(JEW,4),DPC=ty(['coin'],4),DPA=it=>isArm(it)?5:1;
+/* [id, mark, namn, historia, tidningens rad, sorts fynd, vikt, lämningar] */
+const DPL=[
+["marknad","f",["Den övergivna marknaden","The abandoned market"],["Stånden stod uppradade när regnet kom. Alla sprang, och ingen räknade växeln.","The stalls stood in rows when the rain came. Everyone ran, and nobody counted the change."],["mynt","coins"],DPC,[["stig",.26,.34,14],["mork",120,.62,44,0],["grund",270,.68,38,.1]]],
+["trolovning","s",["Trolovningseken","The betrothal oak"],["Här lovade man varandra evig kärlek. Inte alla löften höll, och ringarna flög långt.","Here people promised each other eternal love. Not every promise held, and the rings flew far."],["ringar och smycken","rings and jewellery"],DPJ,[["mork",185,.44,56,0]]],
+["lagret","f",["Det glömda lägret","The forgotten camp"],["En hel här sov här en natt och bröt upp i mörkret. Mycket blev kvar i leran.","A whole army slept here one night and broke camp in the dark. Much was left in the mud."],["vapen","weapons"],DPA,[["lager",182,.44,88,0]]],
+["farjan","v",["Färjkarlens brygga","The ferryman's jetty"],["Betala först, sa färjkarlen. Många tappade slanten mellan plankorna och fick betala igen.","Pay first, said the ferryman. Many dropped the coin between the planks and had to pay again."],["mynt","coins"],DPC,[["brygga",180,.4,52,.1],["stig",.76,.7,8]]],
+["tvatt","v",["Tvätterskornas sten","The washerwomen's stone"],["Såpa och kallt vatten gör fingrar smala. Ringarna gled av, en efter en.","Soap and cold water make fingers thin. The rings slipped off, one by one."],["ringar och smycken","rings and jewellery"],DPJ,[["palis",.36,.42,6],["mur",250,.68,38,.2]]],
+["smeden","f",["Den stumma smedens gård","The silent smith's yard"],["Han talade aldrig, men smidde bättre än någon annan. Varför han lämnade allt vet ingen.","He never spoke, but he forged better than anyone. Why he left everything, nobody knows."],["vapen och järn","weapons and iron"],it=>isArm(it)?4:it.m==='iron'?1.6:1,[["smed",150,.4,50,0],["grund",268,.68,38,-.1]]],
+["kapellet","s",["Kapellet utan väg","The chapel without a road"],["Ingen väg leder hit och ingen karta nämner det. Ändå är kollektbössan sliten.","No road leads here and no map mentions it. Yet the collection box is worn."],["mynt och smycken","coins and jewellery"],ty(['coin'].concat(JEW),2.6),[["borg",182,.42,72,.06],["hog",262,.74,34,0]]],
+["galgbacken","f",["Utsikten vid korsvägen","The lookout at the crossroads"],["Fyra vägar möts. Här väntade spanare, handelsmän och en och annan rövare.","Four roads meet. Scouts, traders and the odd robber waited here."],["knappar, mynt och vapen","buttons, coins and weapons"],it=>it.t==='coin'||isArm(it)?2.5:1,[["sten",.3,.66,-10],["stig",.7,.3,12]]],
+["damm","v",["Den uttorkade dammen","The dried-up pond"],["Vattnet sjönk undan i somras. Botten har inte sett solen på flera hundra år.","The water sank away last summer. The bottom has not seen the sun for hundreds of years."],["allt som någon kastat i vattnet","anything someone threw in the water"],ty(['coin','ring','band','sword','pendant'],3),[["vall",.44,.5,26]]],
+["tradgard","f",["Trädgården bakom muren","The garden behind the wall"],["Herrskapet dansade här om somrarna. Örhängen, brosch och nycklar försvann i gräset.","The gentry danced here in summer. Earrings, a brooch and keys vanished in the grass."],["smycken och nycklar","jewellery and keys"],ty(JEW.concat(['key']),3.6),[["mur",110,.3,48,0],["brunn",250,.5,26,0],["stig",.76,.7,-10]]],
+["vakttorn","s",["Vakttornets fot","The foot of the watchtower"],["Den som somnade på vakten fick springa fort. Det märks på vad de tappade.","Whoever fell asleep on watch had to run fast. You can tell from what they dropped."],["vapen","weapons"],DPA,[["borg",182,.4,58,.12],["palis",.78,.74,4]]],
+["myntgomma","s",["Den nervöse köpmannens stig","The nervous merchant's path"],["Han hörde rövare i varje buske och tömde fickorna i farten. Rövare fanns det inga.","He heard robbers in every bush and emptied his pockets as he went. There were no robbers."],["mynt","coins"],DPC,[["stig",.24,.72,26]]],
+["gravhog","f",["De tre kullarna","The three mounds"],["Bönderna plöjer runt dem och vet inte varför. Farfar gjorde likadant.","The farmers plough around them and do not know why. Grandfather did the same."],["gamla föremål","ancient objects"],ys(-3000,1100,4),[["hog",95,.32,42,0],["hog",262,.42,46,0],["hog",165,.76,36,0]]],
+["badet","v",["Morgonbadet","The morning bathing place"],["Doppa huvudet, sa läkaren. Han sa inget om halsbandet.","Dip your head, said the doctor. He said nothing about the necklace."],["ringar och smycken","rings and jewellery"],DPJ,[["tang",.66,.6,12],["brygga",240,.34,42,-.1]]],
+["krogen","f",["Krogen Tredje Tuppen","The Third Rooster tavern"],["Öppet tills siste man föll. Golvet var av jord och fickorna fulla av hål.","Open until the last man fell. The floor was earth and the pockets full of holes."],["mynt","coins"],DPC,[["grund",178,.4,62,.05],["brunn",285,.72,22,0]]],
+["stenbron","v",["Den rasade stenbron","The collapsed stone bridge"],["Den höll i trehundra år och en eftermiddag. Vagnen som råkade vara på den hade bråttom.","It stood for three hundred years and one afternoon. The cart that happened to be on it was in a hurry."],["mynt och vapen","coins and weapons"],it=>it.t==='coin'||isArm(it)?2.8:1,[["sten",.34,.4,-6],["vall",.68,.62,10]]],
+["skola","s",["Skolan i gläntan","The school in the clearing"],["Barnen gömde sina skatter under stenarna och glömde var. Fröken hittade bara grodor.","The children hid their treasures under stones and forgot where. The teacher only found frogs."],["små saker i alla former","small things of every kind"],ty(['coin','knapp','key','ring','cap','tab'],2.6),[["grund",150,.36,50,-.08],["stig",.7,.64,12]]],
+["slagfalt","f",["Dimmans slagfält","The battlefield in the fog"],["Ingen såg något den morgonen. Båda sidor påstod att de vann.","Nobody saw a thing that morning. Both sides claimed they won."],["vapen","weapons"],DPA,[["skans",.32,.42,14],["mork",240,.7,46,0]]],
+["brollopsvag","s",["Brudföljets väg","The wedding procession's road"],["Tre dagars fest och en smal stig hem. Bruden räknade sina smycken först på måndagen.","Three days of feasting and a narrow path home. The bride did not count her jewellery until Monday."],["smycken och mynt","jewellery and coins"],ty(['coin'].concat(JEW),2.6),[["stig",.34,.6,-24],["brunn",80,.7,22,0]]],
+["offerkalla","s",["Önskekällan","The wishing spring"],["En slant för en önskan. Källan är full av önskningar som ingen har hämtat.","A coin for a wish. The spring is full of wishes nobody has collected."],["mynt","coins"],DPC,[["brunn",182,.44,34,0],["mork",182,.46,60,0]]],
+["skeppsvarv","v",["Det gamla varvet","The old shipyard"],["Här byggdes skepp som aldrig kom tillbaka. Verktygen ligger där de släpptes.","Ships were built here that never came back. The tools lie where they were dropped."],["järn, brons och mynt","iron, bronze and coins"],it=>it.m==='bronze'||it.t==='coin'?2.4:it.m==='iron'?1.4:1,[["brygga",110,.34,46,.1],["smed",258,.6,38,0]]],
+["spegel","f",["Spegeldammens slott","The palace of the mirror pool"],["Byggt för en drottning som aldrig kom. Allt stod framdukat i elva år.","Built for a queen who never came. The table was laid for eleven years."],["silver och guld","silver and gold"],it=>it.m==='silver'||it.m==='gold'?1.9:1,[["golv",182,.42,66,.05],["pelare",182,.44,92,.05]]],
+["kolmila","s",["Kolarens glänta","The charcoal burner's clearing"],["Han vaktade milan i femton nätter i sträck. En av dem fick han besök.","He watched the kiln for fifteen nights in a row. On one of them he had a visitor."],["järn och gamla knappar","iron and old buttons"],it=>it.m==='iron'?1.5:it.id==='knapp'?3:1,[["kol",135,.38,42,0],["grund",262,.7,38,.2]]],
+["pilgrim","s",["Pilgrimernas vila","The pilgrims' rest"],["Trötta fötter och tunga pungar. Man lättade gärna på båda.","Tired feet and heavy purses. People were glad to ease both."],["mynt och hängen","coins and pendants"],ty(['coin','pendant'],3.4),[["stig",.3,.36,10],["mur",190,.68,50,0]]],
+["fyren","v",["Fyrvaktarens udde","The lighthouse keeper's point"],["Lyktan brann varje natt i fyrtio år. Vad havet gav tillbaka behöll han inte alltid för sig själv.","The lamp burned every night for forty years. He did not always keep what the sea gave back."],["allt som flutit i land","whatever washed ashore"],ty(['coin','ring','pendant','earring','key'],2.6),[["tang",.72,.8,-10],["borg",110,.3,40,0]]],
+["teater","f",["Den resande teaterns äng","The travelling theatre's meadow"],["Kungen hade krona av bleck, men publiken kastade riktiga mynt.","The king wore a tin crown, but the audience threw real coins."],["mynt och smycken","coins and jewellery"],ty(['coin'].concat(JEW),2.6),[["lager",150,.4,66,.2],["mork",268,.7,38,0]]],
+["klosterdamm","s",["Munkarnas fiskdammar","The monks' fish ponds"],["Karp på fredagen, tystnad resten av veckan. En av munkarna kunde inte simma.","Carp on Fridays, silence the rest of the week. One of the monks could not swim."],["medeltida föremål","medieval objects"],ys(900,1550,4),[["vall",.3,.32,8],["mur",190,.68,54,.05]]],
+["hastmarknad","f",["Hästhandlarens inhägnad","The horse trader's paddock"],["En handslagning och affären var klar. Att hästen var blind stod inte i avtalet.","A handshake and the deal was done. That the horse was blind was not in the agreement."],["mynt och hästskor","coins and horseshoes"],it=>it.t==='coin'?3.2:it.id==='shoe'?2:1,[["palis",.3,.28,4],["palis",.74,.78,4]]],
+["kurir","f",["Den försvunne kuriren","The missing courier"],["Han red ut med brevet i gryningen. Hästen kom hem till kvällen.","He rode out with the letter at dawn. The horse came home by evening."],["vapen, spännen och mynt","weapons, brooches and coins"],it=>isArm(it)||['fibula','coin','band'].indexOf(it.t)>=0?2.5:1,[["sten",.7,.32,18],["mork",110,.36,36,0]]],
+["bibliotek","s",["Den lärdes hus","The scholar's house"],["Tusen böcker blev aska på en natt. Det som inte kunde brinna ligger kvar.","A thousand books turned to ash in one night. What could not burn is still here."],["gamla föremål","ancient objects"],ys(-3000,1500,2.6),[["grund",182,.4,64,0],["kol",182,.42,40,0]]]
+];
+DPL.forEach(q=>{SITE['dp_'+q[0]]={id:'dp_'+q[0],dp:1,n:bi(q[2][0],q[2][1]),d:bi(q[3][0],q[3][1]),x:bi(q[4][0],q[4][1]),m:q[5],p:[['',q[6]]],get loc(){return S.loc;},get terr(){return DPT[q[1]][S.loc]||TERR[S.loc][0][0];}};});
+const dpId=()=>'dp_'+DPL[(nNr()*7+4)%DPL.length][0],dpNow=()=>SITE[dpId()],dpAt=()=>!!(S.field&&S.field.site&&S.field.site.id===dpId());
+/* Samma plats, men en ny del av den: lämningarna ligger spegelvänt eller längre ned */
+const dpNew=()=>({id:dpId(),p:0,v:rnd(4)});
+function dpFt(c){const v=c.v||0;return SITE[c.id].p[0][1].map((q,i)=>{const fy=y=>v&2?1-y:y,j=(hash2(v,i,91)-0.5)*0.05;return FTL.indexOf(q[0])>=0?{k:q[0],y0:fy(v&1?q[2]:q[1])*H,y1:fy(v&1?q[1]:q[2])*H,b:v&2?-q[3]:q[3],s:i*7+v*5+3}:{k:q[0],x:v&1?W-q[1]:q[1],y:clamp((fy(q[2])+j)*H,q[3]*0.72+8,H-q[3]*0.6-8),r:Math.min(q[3],H*0.4),a:v&1?-q[4]:q[4],s:i*7+v*5+3};});}
+function dpGo(){
+  if(S.trip||digging)return;if(S.en<5){energySheet();return;}if(!leaveOk())return;
+  if(S.field.kind&&S.field.items.some(i=>!i.found)){toast(bi("Gör klart det du håller på med först.","Finish what you are doing first."));return;}
+  spend(5);st('flt');if(S.dpv!==nKey()){S.dpv=nKey();st('dpl');}newField(null,dpNew());save();if(!$('#sheet').hidden)closeSheet();showTab('sok');updateSok();updateHud();announce();
+}
+function dpLeave(){if(S.trip||digging)return;if(S.en<5){energySheet();return;}spend(5);st('flt');S.field.site=null;newField(null,rollSite());save();closeSheet();updateSok();updateHud();announce();}
+const dpBox=()=>{const o=dpNow(),at=dpAt();return '<section class="box dpb"><span class="lbl">'+bi("Dagens plats","Today's place")+'</span><b class="dpn">'+o.n+'</b><p class="note" style="margin:2px 0 8px">'+o.d+'</p><p class="note" style="margin:0 0 10px">'+bi("Mer av här: ","More of these here: ")+'<b style="color:var(--bone)">'+o.x+'</b>. '+bi("Finns bara i dag.","Only here today.")+'</p><div class="btnrow">'+(at?'<button class="btn" data-act="dpleave">'+bi("Lämna platsen · 5","Leave the place · 5")+'</button>':'<button class="btn pri" data-act="dpgo"'+(S.trip?' disabled':'')+'>'+bi("Åk dit · 5 energi","Go there · 5 energy")+'</button>')+'<button class="btn" data-act="npopen">'+bi("Läs Fyndposten","Read the paper")+'</button></div></section>';};
+
+/* ---- Fyndposten: en sida om ditt eget spel, första gången varje dag ---- */
+const NOT=[
+["Bonde hittade hjälm under potatislandet. Den passar, säger han.","Farmer finds helmet under his potatoes. It fits, he says."],
+["Grävling misstänks för olovlig arkeologi.","Badger suspected of unlicensed archaeology."],
+["Pip i skogen skrämde slag på svampplockare.","Beeping in the forest gives mushroom picker a fright."],
+["Hund bar hem vikingaring. Vill ha den tillbaka.","Dog brings home Viking ring. Wants it back."],
+["Museichef: ”Sluta skicka kapsyler.”","Museum director: “Please stop sending bottle caps.”"],
+["Man grävde i sex timmar. Hittade sin egen spade från i fjol.","Man digs for six hours. Finds his own spade from last year."],
+["Skata greps med tre örhängen i boet.","Magpie caught with three earrings in its nest."],
+["Kyrkklockan stannade 1911. Ingen har klagat förrän nu.","The church clock stopped in 1911. Nobody has complained until now."],
+["Efterlyses: ägare till nittiofyra hästskor.","Wanted: owner of ninety-four horseshoes."],
+["Ny rapport: marken är full av saker.","New report: the ground is full of things."],
+["Farmor, 91, slog barnbarnen i gropgrävning.","Grandmother, 91, beats grandchildren at digging holes."],
+["Skattkarta visade sig vara recept på fisksoppa.","Treasure map turns out to be a recipe for fish soup."],
+["Får vägrar lämna kulle. Forskare nyfikna.","Sheep refuse to leave mound. Researchers curious."],
+["Borttappad vigselring hittad på en morot.","Lost wedding ring found on a carrot."],
+["Smeden om natten: ”Kistor öppnar man inte med våld.”","The smith on his night shift: “You don't open chests by force.”"],
+["Statyns näsa åter efter 140 år. Satt på fel staty.","Statue's nose returned after 140 years. It was on the wrong statue."],
+["Kommunen: ”Vi vet inte heller vad muren är till för.”","Council: “We don't know what the wall is for either.”"],
+["Rekordmånga spikar hittade förra veckan. Ingen är förvånad.","Record number of nails found last week. Nobody is surprised."],
+["Pojke bytte bort romerskt mynt mot en glass. Ångrar inget.","Boy trades Roman coin for an ice cream. Regrets nothing."],
+["Mullvad ledde forskare rätt. Får medalj.","Mole leads researchers to the spot. Gets a medal."],
+["Spöket på herrgården var en dåligt stängd lucka.","The manor ghost was a badly shut hatch."],
+["Fiskare fick svärd på kroken. ”Kämpade bra”, säger han.","Fisherman hooks a sword. “Put up a good fight,” he says."],
+["Brevduva kom fram med femtio års försening.","Carrier pigeon arrives fifty years late."],
+["Guldmynt i kakan. Bagaren vet ingenting.","Gold coin in the cake. The baker knows nothing."],
+["Två grannar grävde samma grop från var sitt håll.","Two neighbours dug the same hole from opposite sides."],
+["Läsare undrar: hur djupt är för djupt?","A reader asks: how deep is too deep?"],
+["Katt satt på fyndet i fyra timmar. Arbetet pausat.","Cat sat on the find for four hours. Work paused."],
+["Gammal nyckel passade i dörr tre mil bort.","Old key fits a door twenty miles away."],
+["Regnet spolade fram en väg som ingen mindes.","Rain washes out a road nobody remembered."],
+["Knapp från 1700-talet återförenad med sin rock.","Eighteenth-century button reunited with its coat."],
+["Lantmätare gick vilse på egen karta.","Surveyor gets lost on his own map."]
+];
+function npBest(){/* finaste fyndet det senaste dygnet eller så */
+  const t=Date.now()-40*36e5,l=S.inv.filter(i=>i.at>t&&i.st==='ident'&&ITEMS[i.id].r>=1).sort((a,b)=>ITEMS[b.id].r-ITEMS[a.id].r||valOf(b)-valOf(a));return l[0]||null;
+}
+function npNews(){/* sant om just ditt spel */
+  const o=[],a=muAcc();
+  if(a>0)o.push([bi("Museet","The museum"),bi("Besökarna har lämnat ","Visitors have left ")+usd(a)+bi(" i kassan."," in the till.")]);
+  if(kstN())o.push([bi("Smedjan","The smithy"),kstRdy()?bi("Låset är uppe. Kistan väntar på dig.","The lock is open. The chest is waiting for you."):bi("Smeden arbetar vidare. Klar om ","The smith is still at it. Done in ")+hmTxt(kstLeft())+'.']);
+  const lb=S.inv.filter(i=>i.st==='lab').length,dt=S.inv.filter(i=>i.st==='dirty').length;
+  if(lb)o.push([bi("Labbet","The lab"),lb+bi(lb>1?" fynd är under analys.":" fynd är under analys.",lb>1?" finds are being analysed.":" find is being analysed.")]);
+  if(dt)o.push([bi("Väskan","The bag"),dt+bi(dt>1?" jordiga fynd väntar på att bli rena.":" jordigt fynd väntar på att bli rent.",dt>1?" muddy finds are waiting to be cleaned.":" muddy find is waiting to be cleaned.")]);
+  if(trDot())o.push([bi("Byten","Trades"),bi("En letare har svarat dig.","A hunter has replied to you.")]);
+  if(S.hire&&Date.now()>=S.hire.end)o.push([bi("Hjälpredan","The helper"),bi("Är tillbaka med vad som hittades.","Is back with whatever was found.")]);
+  if(S.en>=MAX)o.push([bi("Energin","Energy"),bi("Full efter vilan.","Full after a rest.")]);
+  return o.slice(0,4);
+}
+function npSheet(){
+  const o=dpNow(),b=npBest(),n=npNews(),d=nDay(),k=nNr(),nt=[NOT[(k*5+2)%NOT.length],NOT[(k*5+15)%NOT.length]],at=dpAt(),nr=Math.max(1,Object.keys(S.pl||{}).length);
+  const dat=d.toLocaleDateString(EN?'en-GB':'sv-SE',{weekday:'long',day:'numeric',month:'long'}),it=b&&ITEMS[b.id],wh=S.tag?esc(S.tag):bi("Letare","Detectorist");
+  openSheet('<div class="card np" role="dialog" aria-modal="true" aria-labelledby="ft"><div class="nph"><h2 id="ft">'+bi("Fyndposten","The Daily Dig")+'</h2><div><span>'+dat+'</span><span>'+bi("Nummer ","Issue ")+nr+'</span></div></div>'+
+   (b?'<div class="npt"><div class="npi">'+iconT(b,92)+'</div><div><h3>'+wh+bi(it.r>2?" gjorde fyndet alla pratar om":it.r>1?" gjorde sällsynt fynd":" hade tur i går",it.r>2?" makes the find everyone is talking about":it.r>1?" makes a rare find":" got lucky yesterday")+'</h3><p>'+it.n+', '+lc(it.era)+'. '+bi("Skick: ","Condition: ")+lc(COND[b.c].n)+'.</p></div></div>':'')+
+   '<div class="npd"><span class="npl">'+bi("Dagens plats, bara i dag","Today's place, today only")+'</span><h3>'+o.n+'</h3><p>'+o.d+'</p><p>'+bi("Här finns mer av: ","You will find more of: ")+'<b>'+o.x+'</b>.</p></div>'+
+   (n.length?'<div class="npn"><span class="npl">'+bi("Medan du var borta","While you were away")+'</span>'+n.map(q=>'<p><b>'+q[0]+'.</b> '+q[1]+'</p>').join('')+'</div>':'')+
+   '<div class="npn"><span class="npl">'+bi("Notiser","In brief")+'</span>'+nt.map(q=>'<p>'+bi(q[0],q[1])+'</p>').join('')+'</div>'+
+   (at?'':'<button class="btn pri wide" data-act="dpgo"'+(S.trip?' disabled':'')+'>'+bi("Åk till dagens plats · 5 energi","Go to today's place · 5 energy")+'</button>')+'<button class="btn wide" data-focus data-act="closesheet">'+bi("Vik ihop tidningen","Fold the paper")+'</button></div>');
+}
+/* Kommer en gång per dag, aldrig första dagen och aldrig mitt i något */
+function npTick(){
+  if(!S.home||S.np===nKey())return;if(!S.np&&((S.stat&&S.stat.find)||0)<15){S.np=nKey();return;}
+  if(!$('#sheet').hidden||digging||reveal||drag||pp||S.trip||document.hidden)return;S.np=nKey();st('tidn');save();npSheet();
+}
+
 const SOON=['eg','an'],soon=l=>SOON.indexOf(l)>=0&&!S.locs[l],reach=id=>!ITEMS[id].bev&&!!ITEMS[id].hid||ITEMS[id].loc.some(l=>!soon(l));
 const reachN=()=>Object.keys(ITEMS).filter(reach).length;
 const regIds=lid=>Object.keys(ITEMS).filter(id=>ITEMS[id].loc[0]===lid);
@@ -6286,10 +6412,10 @@ function tipsHtml(){
    sRow(_L[1247],_L[1248]+SP_EN+_L[1249],lvSum()<9?chip(_L[1250],'rust'):abtn(usd(W_COST)+'','expo','data-k="wreck"',S.kr<W_COST||!S.gear.dive||S.loc!=='se',1))+'</section>';
 }
 function placeSheet(){
-  if(!S.plc){S.plc=1;$('#locbtn').classList.remove('new');save();}
+  if(!S.plc||S.dpn!==nKey()){S.plc=1;S.dpn=nKey();$('#locbtn').classList.remove('new');save();}
   const seg=(a,cur,act)=>'<div class="terr" style="margin-top:6px">'+a.map(o=>'<button class="tb" data-act="'+act+'" data-t="'+o[0]+'" aria-pressed="'+(cur===o[0])+'"'+(o[2]?' disabled style="opacity:.5"':'')+'>'+o[1]+'</button>').join('')+'</div>';
   const z=zoneOf(),L=lvSum();S.epochs=S.epochs||{0:1};
-  openSheet('<div class="card" role="dialog" aria-modal="true" aria-labelledby="ft"><span class="lbl">'+CONT[S.loc]+'</span><h2 id="ft" class="ftitle" style="margin-top:2px">'+LOC[S.loc].n+'</h2><p class="note"><b style="color:var(--bone)">'+bi("Nivå ","Level ")+lvTxt(S.loc)+bi(" av 100 här."," of 100 here.")+'</b> '+bi("Det ger +","It gives +")+dec(lvC(S.loc)*0.2,1)+bi(" % chans på sällsynta fynd i landet."," % chance of rare finds in this country.")+_L[1251]+(COLD(S.loc)||S.loc==='rm'?'<p class="note"><b style="color:var(--bone)">'+SEAN[season()]+'.</b> '+seaTxt()+'</p>':'')+
+  openSheet('<div class="card" role="dialog" aria-modal="true" aria-labelledby="ft"><span class="lbl">'+CONT[S.loc]+'</span><h2 id="ft" class="ftitle" style="margin-top:2px">'+LOC[S.loc].n+'</h2><p class="note"><b style="color:var(--bone)">'+bi("Nivå ","Level ")+lvTxt(S.loc)+bi(" av 100 här."," of 100 here.")+'</b> '+bi("Det ger +","It gives +")+dec(lvC(S.loc)*0.2,1)+bi(" % chans på sällsynta fynd i landet."," % chance of rare finds in this country.")+'</p>'+dpBox()+_L[1251]+(COLD(S.loc)||S.loc==='rm'?'<p class="note"><b style="color:var(--bone)">'+SEAN[season()]+'.</b> '+seaTxt()+'</p>':'')+
    _L[1252]+seg(ZONES[S.loc].map(o=>[o.id,o.n+(o.risk?' ⚠':'')]),z.id,'zone')+'<p class="note" style="margin:6px 0 14px">'+z.d+'.'+(z.risk?_L[1253]:'')+'</p>'+
    _L[1254]+seg(EPO.map((o,i)=>[String(i),o.n+(S.epochs[i]?'':L<o.lvl?_L[1255]+o.lvl:' · '+usd(o.cost)+''),!S.epochs[i]&&(L<o.lvl||S.kr<o.cost)]),String(S.epoch||0),'epoch')+_L[1256]+
    _L[1257]);
@@ -6313,7 +6439,7 @@ function arriveTrip(){
 function tickTrip(){if(S.trip&&Date.now()>=S.trip.end)arriveTrip();}
 function saveCode(){try{return 'FF1.'+btoa(unescape(encodeURIComponent(JSON.stringify(S))));}catch(e){return '';}}
 function readCode(t){try{t=String(t).trim();if(t.slice(0,4)!=='FF1.')return null;const o=JSON.parse(decodeURIComponent(escape(atob(t.slice(4)))));return o&&typeof o.kr==='number'&&Array.isArray(o.inv)?o:null;}catch(e){return null;}}
-function testStat(){const p=S.pl||{},q=S.stat||{},d=Object.keys(p);return 'Beep Happens v'+VER+(APP?window.__WEB?' webbtest':' app':'')+(S.dev?_L[1276]:'')+_L[1277]+lvSum()+' | '+usd(S.kr)+_L[1278]+(q.dig||0)+_L[1279]+(q.find||0)+_L[1280]+(q.sell||0)+bi(", smält ",", melted ")+(q.smelt||0)+bi(", smitt ",", forged ")+(q.forge||0)+bi(", i väskan ",", in bag ")+S.inv.filter(i=>!i.vlt&&!i.ex).length+bi(", i museet ",", in museum ")+S.inv.filter(i=>i.ex).length+bi(", kistor ",", chests ")+(q.kistor||0)+'/'+(q.kista||0)+_L[1281]+(q.leg||0)+_L[1282]+(q.miss||0)+bi(" | intjänat "," | earned ")+usd(q.inc||0)+bi(", fältbyten ",", field changes ")+(q.flt||0)+bi(", energi slut ",", out of energy ")+(q.eout||0)+bi(" ggr, annonser "," times, ads ")+(q.ads||0)+bi(", batterier ",", batteries ")+(q.bats||0)+_L[1283]+d.length+': '+d.map(k=>k.slice(5)+' '+Math.round(p[k]/60)+' min').join(', ');}
+function testStat(){const p=S.pl||{},q=S.stat||{},d=Object.keys(p);return 'Beep Happens v'+VER+(APP?window.__WEB?' webbtest':' app':'')+(S.dev?_L[1276]:'')+_L[1277]+lvSum()+' | '+usd(S.kr)+_L[1278]+(q.dig||0)+_L[1279]+(q.find||0)+_L[1280]+(q.sell||0)+bi(", smält ",", melted ")+(q.smelt||0)+bi(", smitt ",", forged ")+(q.forge||0)+bi(", i väskan ",", in bag ")+S.inv.filter(i=>!i.vlt&&!i.ex).length+bi(", i museet ",", in museum ")+S.inv.filter(i=>i.ex).length+bi(", dagens plats ",", daily place ")+(q.dpl||0)+bi(", kistor ",", chests ")+(q.kistor||0)+'/'+(q.kista||0)+_L[1281]+(q.leg||0)+_L[1282]+(q.miss||0)+bi(" | intjänat "," | earned ")+usd(q.inc||0)+bi(", fältbyten ",", field changes ")+(q.flt||0)+bi(", energi slut ",", out of energy ")+(q.eout||0)+bi(" ggr, annonser "," times, ads ")+(q.ads||0)+bi(", batterier ",", batteries ")+(q.bats||0)+_L[1283]+d.length+': '+d.map(k=>k.slice(5)+' '+Math.round(p[k]/60)+' min').join(', ');}
 const DEVB=[[_L[1284],[['kr4','+$10 000'],['kr6','+$1 000 000'],['kr0','$0'],['mk','+100 mk'],['mk0',_L[1285]],['en',_L[1286]]]],
   [_L[1287],[['l-','−1'],['l1','+1'],['l5','+5'],['l30',_L[1288]]]],
   [_L[1289],[['gear',_L[1290]],['locs',_L[1291]],['seen',_L[1292]],['rep',_L[1293]]]],
@@ -6938,6 +7064,9 @@ function act(a,b,e){
     case 'zout':v3(V=>{V.z/=1.35;});break;
     case 'zreset':v3(V=>{V.rx=V.home?V.home[0]:-14;V.ry=V.home?V.home[1]:20;V.z=1;V.tx=0;V.ty=0;});break;
     case 'flip':v3(V=>{V.ry=(Math.round((V.ry-90)/180)+1)*180+0;});break;
+    case 'dpgo':dpGo();break;
+    case 'dpleave':dpLeave();break;
+    case 'npopen':npSheet();break;
     case 'hintoff':S.hint=false;save();updateSok();break;
     case 'shop':S.shop=b.dataset.t;save();renderView();window.scrollTo(0,0);break;
     case 'tipgo':if(!S.tip||S.trip||S.en<5||S.tip.loc!==S.loc)break;spend(5);S.terr=S.tip.terr;newField();save();closeSheet();updateHud();showTab('sok');break;
@@ -7040,7 +7169,7 @@ tickEnergy();marketTick();labTick();
 renderHud();showTab(S.tab&&['sok','vaska','butik','samling','hus','mal'].indexOf(S.tab)>=0?S.tab:'sok');
 save();
 if(!S.home)homeSheet();
-setInterval(()=>{{const q=$('#hireleft');if(q&&S.hire){if(Date.now()>=S.hire.end)renderView();else q.textContent=hmTxt(S.hire.end-Date.now());}}tickTrip();tickEnergy();labTick();kstTick();startOffer();bkTick();checkAch();ensureQuests();ensureMis();if(!document.hidden){if($('#sheet').hidden||!S.home)burglary();if(!S.pl)S.pl={};S.pl[dKey()]=(S.pl[dKey()]||0)+1;}tickEvents();updateHud();if(S.tab==='sok')updateBanner();else updateLab();},1000);
+setInterval(()=>{{const q=$('#hireleft');if(q&&S.hire){if(Date.now()>=S.hire.end)renderView();else q.textContent=hmTxt(S.hire.end-Date.now());}}tickTrip();tickEnergy();labTick();kstTick();npTick();startOffer();bkTick();checkAch();ensureQuests();ensureMis();if(!document.hidden){if($('#sheet').hidden||!S.home)burglary();if(!S.pl)S.pl={};S.pl[dKey()]=(S.pl[dKey()]||0)+1;}tickEvents();updateHud();if(S.tab==='sok')updateBanner();else updateLab();},1000);
 setInterval(()=>{marketTick();updatePrices();{const a=trDot()||lgDot();lgTick();trTick();bestMine();if(!a&&(trDot()||lgDot())){renderTabs();if(trDot())toast(bi("En letare har svarat på ditt byte.","A hunter replied to your trade."));}}save();},15000);
 })();
 </script>
