@@ -2027,7 +2027,7 @@ const gIdx=sc=>GLAB.findIndex(g=>sc<g[0]);
 const gMult=sc=>0.35+Math.pow(sc/70,1.6)*2.6;
 const GRADE_COST=150,GRADE_SEC=90,GRADE_LVL=2;
 const gradeCost=()=>hasPerk('pincett')?75:150;
-const BATH=8*60000,batHeat=()=>Math.max(0,(S.batH||0)-(Date.now()-(S.batT||0))/BATH),batPrice=()=>Math.round((230+Math.min(lvSum(),30)*15)*Math.pow(1.35,batHeat())/10)*10,VER='52';
+const BATH=8*60000,batHeat=()=>Math.max(0,(S.batH||0)-(Date.now()-(S.batT||0))/BATH),batPrice=()=>Math.round((230+Math.min(lvSum(),30)*15)*Math.pow(1.35,batHeat())/10)*10,VER='53';
 const STF={dirty:0.15,clean:0.35,lab:0.35,ident:1};
 const DET=[
   {n:_L[12],cost:0,depth:14,disc:false,meter:false,lvl:1,gb:0},
@@ -6226,7 +6226,7 @@ function arriveTrip(){
 function tickTrip(){if(S.trip&&Date.now()>=S.trip.end)arriveTrip();}
 function saveCode(){try{return 'FF1.'+btoa(unescape(encodeURIComponent(JSON.stringify(S))));}catch(e){return '';}}
 function readCode(t){try{t=String(t).trim();if(t.slice(0,4)!=='FF1.')return null;const o=JSON.parse(decodeURIComponent(escape(atob(t.slice(4)))));return o&&typeof o.kr==='number'&&Array.isArray(o.inv)?o:null;}catch(e){return null;}}
-function testStat(){const p=S.pl||{},q=S.stat||{},d=Object.keys(p);return 'Beep Happens v'+VER+(APP?window.__WEB?' webbtest':' app':'')+(S.dev?_L[1277]:'')+_L[1278]+lvSum()+' | '+usd(S.kr)+_L[1279]+(q.dig||0)+_L[1280]+(q.find||0)+_L[1281]+(q.sell||0)+_L[1282]+(q.leg||0)+_L[1283]+(q.miss||0)+bi(" | intjänat "," | earned ")+usd(q.inc||0)+bi(", fältbyten ",", field changes ")+(q.flt||0)+bi(", energi slut ",", out of energy ")+(q.eout||0)+bi(" ggr, annonser "," times, ads ")+(q.ads||0)+bi(", batterier ",", batteries ")+(q.bats||0)+_L[1284]+d.length+': '+d.map(k=>k.slice(5)+' '+Math.round(p[k]/60)+' min').join(', ');}
+function testStat(){const p=S.pl||{},q=S.stat||{},d=Object.keys(p);return 'Beep Happens v'+VER+(APP?window.__WEB?' webbtest':' app':'')+(S.dev?_L[1277]:'')+_L[1278]+lvSum()+' | '+usd(S.kr)+_L[1279]+(q.dig||0)+_L[1280]+(q.find||0)+_L[1281]+(q.sell||0)+bi(", smält ",", melted ")+(q.smelt||0)+bi(", smitt ",", forged ")+(q.forge||0)+bi(", i väskan ",", in bag ")+S.inv.filter(i=>!i.vlt&&!i.ex).length+bi(", i museet ",", in museum ")+S.inv.filter(i=>i.ex).length+bi(", kistor ",", chests ")+(q.kistor||0)+'/'+(q.kista||0)+_L[1282]+(q.leg||0)+_L[1283]+(q.miss||0)+bi(" | intjänat "," | earned ")+usd(q.inc||0)+bi(", fältbyten ",", field changes ")+(q.flt||0)+bi(", energi slut ",", out of energy ")+(q.eout||0)+bi(" ggr, annonser "," times, ads ")+(q.ads||0)+bi(", batterier ",", batteries ")+(q.bats||0)+_L[1284]+d.length+': '+d.map(k=>k.slice(5)+' '+Math.round(p[k]/60)+' min').join(', ');}
 const DEVB=[[_L[1285],[['kr4','+$10 000'],['kr6','+$1 000 000'],['kr0','$0'],['mk','+100 mk'],['mk0',_L[1286]],['en',_L[1287]]]],
   [_L[1288],[['l-','−1'],['l1','+1'],['l5','+5'],['l30',_L[1289]]]],
   [_L[1290],[['gear',_L[1291]],['locs',_L[1292]],['seen',_L[1293]],['rep',_L[1294]]]],
