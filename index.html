@@ -2030,7 +2030,7 @@ const gIdx=sc=>GLAB.findIndex(g=>sc<g[0]);
 const gMult=sc=>0.35+Math.pow(sc/70,1.6)*2.6;
 const GRADE_COST=150,GRADE_SEC=90,GRADE_LVL=2;
 const gradeCost=()=>hasPerk('pincett')?75:150;
-const BATH=8*60000,batHeat=()=>Math.max(0,(S.batH||0)-(Date.now()-(S.batT||0))/BATH),batPrice=()=>Math.round((230+Math.min(lvSum(),30)*15)*Math.pow(1.35,batHeat())/10)*10,VER='68';
+const BATH=8*60000,batHeat=()=>Math.max(0,(S.batH||0)-(Date.now()-(S.batT||0))/BATH),batPrice=()=>Math.round((230+Math.min(lvSum(),30)*15)*Math.pow(1.35,batHeat())/10)*10,VER='69';
 const STF={dirty:0.15,clean:0.35,lab:0.35,ident:1};
 const DET=[
   {n:_L[12],cost:0,depth:14,disc:false,meter:false,lvl:1,gb:0},
@@ -4166,6 +4166,11 @@ function brus(t0,dur,vol,f0,f1,q,ty,w,at){
   const s=ac.createBufferSource(),l=ac.createBiquadFilter(),g=ac.createGain();s.buffer=nb2;s.loop=true;l.type=ty||'bandpass';l.Q.value=q||0.8;l.frequency.setValueAtTime(f0,t0);l.frequency.exponentialRampToValueAtTime(f1||f0,t0+dur);
   g.gain.setValueAtTime(0.0001,t0);g.gain.linearRampToValueAtTime(vol,t0+(at||Math.min(0.012,dur*0.25)));g.gain.exponentialRampToValueAtTime(0.0001,t0+dur);s.connect(l);l.connect(g);g.connect(fG);if(w&&wet){const z=ac.createGain();z.gain.value=w;g.connect(z);z.connect(wet);}s.start(t0,Math.random()*1.5);s.stop(t0+dur+0.03);return{stop:()=>s.stop()};
 }
+/* Spadtag: lätt och krispigt, med smulor som faller efteråt */
+function sfxDig(){
+  if(!sfxOk())return;try{const t=ac.currentTime,j=0.93+Math.random()*0.14,R=Math.random;
+    brus(t,0.09,0.24,5200*j,1700*j);ton(150*j,t+0.008,0.09,0.14,{to:70,gl:0.07});brus(t+0.10,0.16,0.10,2200,4200,0.7,'bandpass',0,0.05);for(let k=0;k<10;k++)brus(t+0.11+R()*0.22,0.010+R()*0.014,0.03+R()*0.05,2200+R()*4200,0,2);}catch(e){}
+}
 /* Klangen när fyndet landar i handen: guld är varmt, silver ringer, järn är dovt */
 const KLANG={gold:[1240,[1,2.31,4.07],0.95,0.045],electrum:[1420,[1,2.4,4.2],1,0.042],silver:[2280,[1,2.74,5.1],1.35,0.036],bronze:[930,[1,2.42,3.9],0.5,0.05],brass:[1120,[1,2.5,4.1],0.6,0.05],iron:[410,[1,1.57,2.83],0.2,0.09],lead:[290,[1,1.9],0.11,0.10],clay:[340,[1,2.1],0.10,0.09],faience:[720,[1,2.2],0.16,0.06]};
 function klang(m,t,v){const K=KLANG[m]||KLANG.iron;[[0,1],[0.115,0.42],[0.185,0.18]].forEach(b=>K[1].forEach((p,i)=>ton(K[0]*p*(1+b[0]*0.06),t+b[0],K[2]*(1-b[0])/(1+i*0.7),K[3]*(v||1)*b[1]/(1+i*1.3),{w:0.35,a:0.002})));}
@@ -4336,7 +4341,6 @@ function drawEnv(ts){
   }
 }
 function drawHole(x,y){
-  drawHeap(tx,x,y,0.62,smat());
   tx.save();
   const g=tx.createRadialGradient(x,y,3,x,y,19);g.addColorStop(0,'rgba(5,3,2,.97)');g.addColorStop(.5,'rgba(16,11,7,.94)');g.addColorStop(.72,'rgba(104,80,54,.92)');g.addColorStop(1,'rgba(104,80,54,0)');
   tx.fillStyle=g;tx.beginPath();tx.ellipse(x,y,19,14,0,0,7);tx.fill();
@@ -4366,66 +4370,23 @@ function drawWeather(ts){
     for(let i=0;i<90;i++){const px=(i*37.1+ts*0.5)%(W+30)-15,py=(i*61.7)%H;ctx.beginPath();ctx.moveTo(px,py);ctx.lineTo(px+14,py+1);ctx.stroke();}
   }
 }
-/* ================= Spadtaget: sätt i, trampa till, bryt loss, kasta. Allt ryms inom samma tid som förut ================= */
-const SMAT={jord:{c:['#6b4d2f','#4e3821','#8a6843'],s:0},skog:{c:['#4b3622','#35261a','#6d5236'],s:0},sand:{c:['#b7996a','#94784e','#d6bd8f'],s:1},frus:{c:['#6a5a4a','#4b4038','#a49a8c'],s:2}};
-const smat=()=>{const t=S.terr;if(frozen())return SMAT.frus;return t==='strand'||t==='oken'||t==='flod'?SMAT.sand:t==='skog'?SMAT.skog:SMAT.jord;};
-const heapX=x=>x>W/2?x-35:x+35; /* högen hamnar alltid inåt fältet */
-function drawHeap(k,x,y,g,m){ /* g 0-1: hur stor högen är */
-  if(g<=0)return;const hx=heapX(x),hy=y+9,w=6+11*g,h=3+9*g;k.save();
-  k.fillStyle='rgba(0,0,0,.28)';k.beginPath();k.ellipse(hx+2,hy+2,w+3,4+2*g,0,0,7);k.fill();
-  k.fillStyle=m.c[1];k.beginPath();k.moveTo(hx-w,hy+2);k.quadraticCurveTo(hx-w*0.55,hy-h,hx-1,hy-h);k.quadraticCurveTo(hx+w*0.6,hy-h*0.9,hx+w,hy+2);k.quadraticCurveTo(hx,hy+5,hx-w,hy+2);k.fill();
-  k.fillStyle=m.c[0];k.beginPath();k.moveTo(hx-w*0.8,hy);k.quadraticCurveTo(hx-w*0.5,hy-h*0.95,hx-2,hy-h*0.96);k.quadraticCurveTo(hx+w*0.25,hy-h*0.5,hx-w*0.1,hy+1);k.fill();
-  for(let i=0;i<9;i++){const a=hash2(i,Math.round(x),5)*2-1,q=hash2(i,Math.round(y),6),px=hx+a*w*1.12,top=(1-Math.abs(a))*h;k.fillStyle=m.c[i%3];k.beginPath();k.arc(px,hy+2-top*q,0.9+1.5*hash2(i,7,Math.round(x))*(0.5+g*0.5),0,7);k.fill();}
-  k.restore();
-}
-const ez=(p,a,b)=>{const u=clamp((p-a)/(b-a),0,1);return u*u*(3-2*u);};
-/* spadens läge i ett tag: ex/ey är var bladet går ner, d hur djupt (minus är uppe i luften), v lutningen */
-function spPose(i,ph,D){
-  const s=i%2?-1:1,sz=D.sp.sz,x=coil.x,y=coil.y,hs=heapX(x)>x?1:-1,ex=x+s*(5+i*1.3),ey=y+3+(i%3-1)*2.5,v0=s*0.30,dn=17*sz;
-  let d,v,ox=0,oy=0;
-  if(ph<0.20){const u=ph/0.20;d=-30+(30+11*sz)*u*u;v=v0*(0.55+0.45*u);}
-  else if(ph<0.34){d=11*sz+(dn-11*sz)*ez(ph,0.25,0.33);v=v0+(D.fr&&ph<0.26?Math.sin(ph*420)*0.035:0);}
-  else if(ph<0.58){const u=ez(ph,0.34,0.56);d=dn-3*u;v=v0+s*0.62*u;}
-  else{const u=ez(ph,0.58,0.70);d=dn-3-(dn+13)*u;v=v0+s*0.62*(1-u)+hs*0.55*u;ox=hs*13*u;oy=-5*u;}
-  if(ph>0.72){const u=ez(ph,0.72,1),n=i+1<D.n?spPose(i+1,0,D):{ex:ex,ey:ey,d:-34,v:hs*0.2};return{ex:(ex+ox)*(1-u)+n.ex*u,ey:(ey+oy)*(1-u)+n.ey*u,d:d*(1-u)+n.d*u,v:v*(1-u)+n.v*u};}
-  return{ex:ex+ox,ey:ey+oy,d:d,v:v};
-}
-function clod(k,x,y,r,m,sd){k.save();k.translate(x,y);k.rotate(sd);k.fillStyle=m.c[1];k.beginPath();for(let i=0;i<9;i++){const a=i/9*6.283,q=r*(0.78+0.34*hash2(i,3,7));k.lineTo(Math.cos(a)*q*1.2,Math.sin(a)*q*0.85);}k.fill();k.fillStyle=m.c[0];k.beginPath();k.ellipse(-r*0.15,-r*0.22,r*0.8,r*0.46,0,0,7);k.fill();k.fillStyle=m.c[2];for(let i=0;i<4;i++)k.fillRect((hash2(i,1,2)-0.6)*r*1.3,(hash2(i,2,2)-0.75)*r,1.6,1.4);k.restore();}
-function sfxSpade(k,m){
-  if(!sfxOk())return;try{const t=ac.currentTime,R=Math.random,j=0.93+R()*0.14;
-    if(k===0){if(m.s===1){brus(t,0.15,0.20,6200*j,2600*j,0.6);ton(120*j,t+0.006,0.07,0.07,{to:70,gl:0.06});}
-      else if(m.s===2){brus(t,0.05,0.24,3600*j,1500*j,1.2);ton(330*j,t,0.07,0.10,{to:190,gl:0.05,type:'triangle'});ton(110*j,t+0.004,0.08,0.13,{to:62,gl:0.06});}
-      else{brus(t,0.09,0.23,5200*j,1700*j);ton(150*j,t+0.006,0.09,0.13,{to:70,gl:0.07});}}
-    else if(k===1){brus(t,0.13,m.s===1?0.05:0.10,520*j,1500*j,0.9,'bandpass',0,0.07);if(m===SMAT.skog&&R()<0.55){brus(t+0.03,0.018,0.20,2600*j,1800,2.2);ton(620*j,t+0.03,0.03,0.05,{type:'triangle'});}}
-    else{ton(92*j,t,0.10,m.s===1?0.07:0.12,{to:48,gl:0.08});brus(t,0.09,m.s===1?0.13:0.09,m.s===1?3800:1300*j,m.s===1?1800:480,0.7);for(let i=0;i<5;i++)brus(t+0.03+R()*0.12,0.010+R()*0.012,0.02+R()*0.035,2000+R()*3600,0,2);}
-  }catch(e){}
-}
 function drawDig(ts){
-  if(!digAnim)return;const D=digAnim,el=ts-D.t0,i=clamp(Math.floor(el/D.sm),0,D.n-1),ph=clamp((el-i*D.sm)/D.sm,0,1),x=coil.x,y=coil.y,sz=D.sp.sz,s=i%2?-1:1,m=D.m=D.m||smat();
-  if(D.fr===undefined){D.fr=m.s===2&&!S.gear.spett;D.ev={};}
-  const once=(k,f)=>{if(!D.ev[k+i]){D.ev[k+i]=1;f();}};
-  if(ph>0.18)once('a',()=>{sfxSpade(0,m);vibrate(16);});if(ph>0.36&&D.sm>260)once('b',()=>sfxSpade(1,m));if(ph>0.93)once('c',()=>{sfxSpade(2,m);vibrate(8);});
-  /* gropen växer när jorden lyfts ur, högen när den landar */
-  const pr=(i+ez(ph,0.56,0.68))/D.n,hr=pr?5+pr*15:0,g=(i+(ph>0.93?1:0))/D.n;
-  if(hr){ctx.fillStyle=m.c[1];ctx.beginPath();ctx.ellipse(x,y+2,hr*1.25+3,hr*0.8+2.4,0,0,7);ctx.fill();ctx.fillStyle='rgba(12,8,4,.93)';ctx.beginPath();ctx.ellipse(x,y+2,hr*1.25,hr*0.8,0,0,7);ctx.fill();ctx.strokeStyle=m.c[2];ctx.lineWidth=2;ctx.beginPath();ctx.ellipse(x,y+3,hr*1.25,hr*0.8,0,0.2,Math.PI-0.2);ctx.stroke();}
-  drawHeap(ctx,x,y,g,m);
-  /* jorden reser sig när skaftet fälls bakåt */
-  const bu=ez(ph,0.36,0.56)*(1-ez(ph,0.58,0.64)),q=spPose(i,ph,D),cr=(5.6+1.6*sz)*(D.n<3?1.15:1);
-  if(bu>0.01){const bx=q.ex-s*8,by=q.ey-1-5*bu;ctx.save();ctx.translate(bx,by);ctx.rotate(s*0.35*bu);ctx.scale(1,0.35+0.65*bu);clod(ctx,0,0,cr*1.25,m,i);ctx.restore();ctx.strokeStyle='rgba(10,6,3,'+0.7*bu+')';ctx.lineWidth=1.6;ctx.beginPath();ctx.moveTo(bx-10,by+5+2*bu);ctx.quadraticCurveTo(bx,by+8+3*bu,bx+10,by+5+2*bu);ctx.stroke();
-    if(m===SMAT.skog){ctx.strokeStyle='#8a6a48';ctx.lineWidth=1.1;[[-6,3],[2,5],[7,2]].forEach(r=>{ctx.beginPath();ctx.moveTo(bx+r[0],by+r[1]);ctx.quadraticCurveTo(bx+r[0]+2,by+r[1]+4,bx+r[0]*1.5,by+r[1]+7);ctx.stroke();});}}
-  /* spaden. Det som är under jord syns inte */
-  const up=Math.max(0,-q.d);ctx.fillStyle='rgba(0,0,0,'+(0.30-0.004*up)+')';ctx.beginPath();ctx.ellipse(q.ex+4+up*0.25,q.ey+3+up*0.1,9*sz+up*0.06,3,0,0,7);ctx.fill();
-  ctx.save();ctx.translate(q.ex,q.ey);ctx.rotate(q.v);if(q.d>0){ctx.beginPath();ctx.rect(-60,-140,120,141);ctx.clip();}ctx.translate(0,q.d*1.35);ctx.scale(1.35,1.35);spadeDraw(ctx,sz,skUse('spade'));
-  if(ph>=0.58&&ph<0.70)clod(ctx,0,-8*sz,cr*0.82,m,i);ctx.restore();
-  if(q.d>0){ctx.fillStyle=m.c[0];ctx.beginPath();ctx.ellipse(q.ex,q.ey+0.8,10*sz+1.5,2.6,q.v*0.4,0,7);ctx.fill();}
-  /* smulor när bladet går i */
-  const im=(ph-0.18)/0.26;if(im>0&&im<1){for(let k=0;k<(m.s===1?12:7);k++){const a=(hash2(k,i,1)-0.5)*2,vy=10+hash2(k,i,2)*(m.s===1?9:14);ctx.globalAlpha=1-im;ctx.fillStyle=m.s===2&&k%3===0?'#dfe8ee':m.c[k%3];const z=m.s===1?1.5:2.2;ctx.fillRect(q.ex+a*(6+17*im),q.ey-vy*im*2+28*im*im,z,z);}ctx.globalAlpha=1;}
-  /* klumpen flyger till högen */
-  const f=(ph-0.70)/0.23;if(f>=0&&f<1){const p0=spPose(i,0.70,D),ax=p0.ex+Math.sin(p0.v)*11,ay=p0.ey+p0.d*0-14,hx=heapX(x),hy=y+7-9*g,cx=ax+(hx-ax)*f,cy=ay+(hy-ay)*f-15*4*f*(1-f)*0.62;
-    if(m.s===1)for(let k=0;k<16;k++){const l=hash2(k,i,4);ctx.fillStyle=m.c[k%3];ctx.fillRect(cx+(l-0.5)*12-(hx-ax)*0.16*l,cy+(hash2(k,i,5)-0.5)*9+l*4,1.9,1.9);}
-    else{clod(ctx,cx,cy,cr*(1-0.12*f),m,i+f*2.2);for(let k=0;k<4;k++){const l=0.08+0.07*k;if(f>l){ctx.fillStyle=m.c[k%3];ctx.fillRect(ax+(hx-ax)*(f-l)+(hash2(k,i,6)-0.5)*5,ay+(hy-ay)*(f-l)-37*(f-l)*(1-f+l)+f*9,2,2);}}}}
-  const ld=(ph-0.93)/0.07;if(ld>0){const hx=heapX(x);for(let k=0;k<6;k++){ctx.fillStyle=m.c[k%3];ctx.globalAlpha=1-ld*0.6;ctx.fillRect(hx+(k-2.5)*(3+4*ld),y+6-5*ld*(1+(k%2)),1.8,1.8);}ctx.globalAlpha=1;}
+  if(!digAnim)return;
+  const el=ts-digAnim.t0,idx=Math.min(digAnim.n-1,Math.floor(el/digAnim.sm)),ph=clamp((el-idx*digAnim.sm)/digAnim.sm,0,1),sz=digAnim.sp.sz,x=coil.x,y=coil.y;
+  let lift;if(ph<0.45)lift=1-ph/0.45;else if(ph<0.6)lift=0;else lift=(ph-0.6)/0.4;
+  lift=lift*lift*(3-2*lift);
+  if(ph>0.5&&digAnim.cs!==idx){digAnim.cs=idx;sfxDig();vibrate(16);}
+  const prog=(idx+Math.min(1,ph/0.6))/digAnim.n,hr=5+prog*15;
+  ctx.fillStyle='rgba(12,8,4,.92)';ctx.beginPath();ctx.ellipse(x,y+2,hr*1.25,hr*0.8,0,0,7);ctx.fill();
+  ctx.strokeStyle='rgba(120,92,62,.9)';ctx.lineWidth=2.5;ctx.beginPath();ctx.ellipse(x,y+3,hr*1.25,hr*0.8,0,0.2,Math.PI-0.2);ctx.stroke();
+  ctx.save();ctx.translate(x+3,y+2-lift*36);ctx.rotate(0.3);ctx.scale(1.35,1.35);
+  ctx.fillStyle='rgba(0,0,0,.28)';ctx.beginPath();ctx.ellipse(-2,lift*26+2,8*sz,3,0,0,7);ctx.fill();
+  spadeDraw(ctx,sz,skUse('spade'));
+  if(ph>0.6&&ph<0.95){ctx.fillStyle='#5a4128';ctx.beginPath();ctx.ellipse(0,-6*sz,5*sz,3*sz,0,0,7);ctx.fill();}
+  ctx.restore();
+  if(ph>0.5){const t=(ph-0.5)*2;ctx.fillStyle='rgba(122,92,60,'+(1-t*0.7)+')';for(let i=0;i<8;i++){const dx=(i-3.5)*4.5*t+(i%2?6:-6)*t,dy=-6-t*(16+(i%3)*5)+t*t*26;ctx.fillRect(x+dx,y+dy,2.2,2.2);}}
 }
+
 /* ================= Länderna: samma lista på resesidan i butiken och i rutan på Sök ================= */
 const LFLG={se:'SE',de:'DE',rm:'IT',eg:'EG',an:'TR'};
 function ctryRow(id){
@@ -6171,7 +6132,6 @@ function drawReveal(ts){
   if(!reveal)return;
   const tp=clamp((ts-reveal.t0)/reveal.dur,0,1),r=reveal.r,p=progOf(tp,r),def=ITEMS[reveal.it.id],mov=p-reveal.lastP>0.0004;reveal.lastP=p;
   const wob=r>=2?Math.sin(tp*38)*(r>=3?2.2:1.6)*(1-p):0,jx=(1-p)*Math.sin(ts/37)*1.1+wob,x=reveal.x+jx,y=reveal.y;
-  drawHeap(ctx,reveal.x,reveal.y,1,smat());
   ctx.save();
   ctx.fillStyle='rgba(8,5,3,.94)';ctx.beginPath();ctx.ellipse(x,y+2,27,17,0,0,7);ctx.fill();
   {const pls=r&&!calm()?0.5+0.5*Math.sin(ts/[1,300,230,180][r]):0,gr=(24+32*p+4*r)*(0.88+0.2*pls),gg=ctx.createRadialGradient(x,y-8,0,x,y-8,gr),ga=(0.14+0.26*r/3)*(0.4+0.6*p)*(0.7+0.5*pls);gg.addColorStop(0,'rgba('+RCOL[r]+','+ga+')');gg.addColorStop(1,'rgba('+RCOL[r]+',0)');ctx.fillStyle=gg;ctx.fillRect(x-gr,y-8-gr,gr*2,gr*2);}
