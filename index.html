@@ -2014,7 +2014,7 @@ const gIdx=sc=>GLAB.findIndex(g=>sc<g[0]);
 const gMult=sc=>0.35+Math.pow(sc/70,1.6)*2.6;
 const GRADE_COST=150,GRADE_SEC=90,GRADE_LVL=2;
 const gradeCost=()=>hasPerk('pincett')?75:150;
-const BATH=8*60000,batHeat=()=>Math.max(0,(S.batH||0)-(Date.now()-(S.batT||0))/BATH),batPrice=()=>Math.round((230+Math.min(lvSum(),30)*15)*Math.pow(1.35,batHeat())/10)*10,VER='94';
+const BATH=8*60000,batHeat=()=>Math.max(0,(S.batH||0)-(Date.now()-(S.batT||0))/BATH),batPrice=()=>Math.round((230+Math.min(lvSum(),30)*15)*Math.pow(1.35,batHeat())/10)*10,VER='95';
 const STF={dirty:0.15,clean:0.35,lab:0.35,ident:1};
 const DET=[
   {n:_L[12],cost:0,depth:14,disc:false,meter:false,lvl:1,gb:0},
@@ -6818,7 +6818,7 @@ function kortDela(u){
 const kanT=()=>S.det>=1,kanF=()=>S.det>=2,kanD=()=>S.det>=3,tyst=()=>!!S.quiet&&kanT();
 const ABI=[null,
   [bi("Tysta järn","Silent iron"),bi("En knapp på fältet stänger av järnljudet. Men svärd och yxor blir också tysta.","A button in the field mutes iron. But swords and axes go silent too.")],
-  [bi("Form","Shape"),bi("Svep från flera håll, så ser du om fyndet är runt, avlångt eller stort innan du gräver.","Sweep from several directions to see if a find is round, long or large before you dig.")],
+  [bi("Form","Shape"),bi("Svep från flera håll, så står det i signalrutan om fyndet är runt, avlångt eller stort.","Sweep from several directions and the signal box tells you if a find is round, long or large.")],
   [bi("Dubbelsignal","Double signal"),bi("Du hör när något ligger gömt intill en spik, även när järnet är tyst.","You hear when something hides beside a nail, even with iron muted.")]];
 /* Butiken: vad man har och vad nästa detektor lägger till */
 const abHar=()=>ABI.slice(1,S.det+1).map(a=>'<p class="abi"><b>'+a[0]+'</b>'+a[1]+'</p>').join(''),abNy=()=>{const a=ABI[S.det+1];return a?'<p class="abi ny"><b>'+bi("Nytt: ","New: ")+a[0]+'</b>'+a[1]+'</p>':'';};
@@ -6843,19 +6843,12 @@ function dubOf(it){
 }
 /* Den ljusa andra tonen */
 function dubSnd(s){if(!ac||!lvl9('d'))return;try{const t=ac.currentTime+0.17,v=0.05+0.09*s;ton(930,t,0.16,v,{type:'triangle',to:1010,gl:0.08,a:0.01,h:0.08,d:dG});ton(1860,t,0.12,v*0.25,{a:0.01,d:dG});}catch(e){}}
-/* Ritas vid pinget: en svag skugga av formen, och dubbla ringar när något göms */
+/* Ritas vid pinget: dubbla ringar när något göms. Formen står i signalrutan */
 function formDraw(ts){
   if(reveal||digAnim||S.trip)return;const it=pp&&!pp.out?sigCache.it:hold.it;if(!it||it.found)return;
   const a=pp&&!pp.out?clamp(sigCache.s*1.6,0,1):clamp(1-(ts-hold.t-2200)/900,0,1);if(a<=0.02)return;
-  const x=pp&&!pp.out?it.x:hold.x,y=pp&&!pp.out?it.y:hold.y,q=formSe(it),d=dubOf(it);
+  const x=pp&&!pp.out?it.x:hold.x,y=pp&&!pp.out?it.y:hold.y,d=dubOf(it);if(!d)return;
   ctx.save();
-  /* Formen visas i en liten bubbla ovanför spolen, annars ligger den gömd under den */
-  if(q){const bx=clamp(x,26,W-26),by=y>92?y-46:y+46;ctx.globalAlpha=a*0.86;ctx.fillStyle='rgba(14,11,6,.9)';ctx.strokeStyle=q.ok?'#e2b04a':'rgba(226,176,74,.5)';ctx.lineWidth=1.3;ctx.beginPath();ctx.arc(bx,by,22,0,7);ctx.fill();ctx.stroke();
-    const k=Math.round(it.x*7+it.y*13);ctx.translate(bx,by);ctx.rotate(hash2(k,2,4)*3.1416);ctx.globalAlpha=a*(q.ok?0.95:0.6);
-    const P=()=>{ctx.beginPath();if(q.f==='r')ctx.arc(0,0,6.5,0,7);else if(q.f==='l')ctx.roundRect?ctx.roundRect(-13,-3.4,26,6.8,3.4):ctx.rect(-13,-3.4,26,6.8);else{for(let i=0;i<=8;i++){const u=i/8*6.2832,r=14+3*Math.sin(i*2.3+k);ctx[i?'lineTo':'moveTo'](Math.cos(u)*(i===8?14+3*Math.sin(k):r),Math.sin(u)*(i===8?14+3*Math.sin(k):r)*0.78);}ctx.closePath();}};
-    ctx.lineJoin='round';if(!q.ok)ctx.setLineDash([3,3]);P();ctx.fillStyle='rgba(12,9,4,.5)';ctx.fill();ctx.strokeStyle='rgba(0,0,0,.65)';ctx.lineWidth=4;ctx.stroke();ctx.strokeStyle='#ffe2a0';ctx.lineWidth=2;ctx.stroke();
-    ctx.setLineDash([]);ctx.rotate(-hash2(k,2,4)*3.1416);ctx.translate(-bx,-by);
-  }
   if(d&&!(pp&&!pp.out)){const b=0.5+0.5*Math.sin(ts/170);ctx.globalAlpha=a;[['rgba(0,0,0,.6)',4.4],['#8fe6cd',2]].forEach(z=>{ctx.strokeStyle=z[0];ctx.lineWidth=z[1];[-9,9].forEach((o,i)=>{ctx.beginPath();ctx.arc(x+o,y,16+(i?b*2:0),0,7);ctx.stroke();});});}
   ctx.restore();
 }
@@ -7502,7 +7495,7 @@ function drawReveal(ts){
   for(let i=0;i<10;i++){const a=i*0.9+p*5,rr2=10+p*22*((i%3)+1)/2,yy=y-Math.sin(Math.min(1,p*2.2)*Math.PI)*16*(0.4+(i%3)*0.3);ctx.beginPath();ctx.arc(x+Math.cos(a)*rr2,yy+Math.sin(a)*3,1.6,0,7);ctx.fill();}
   reveal.gr=reveal.gr.filter(g=>g.a>0.03);ctx.fillStyle='rgba(120,92,60,.9)';reveal.gr.forEach(g=>{g.x+=g.vx;g.y+=g.vy;g.vy+=0.07;g.a*=0.955;ctx.globalAlpha=g.a;ctx.fillRect(g.x,g.y,2,2);});ctx.globalAlpha=1;
   if(tp>0.96&&r>=2){ctx.fillStyle='rgba(255,246,220,'+(0.5*(1-(tp-0.96)/0.04))+')';ctx.fillRect(0,0,W,H);}
-  if(p>0.35){ctx.fillStyle='rgba(234,223,200,'+Math.min(1,(p-0.35)*3)+')';ctx.font='600 12px IBM Plex Sans, sans-serif';ctx.textAlign='center';if(GLINT[def.m])ctx.fillText('Det glimmar...',x,y+42);}
+  if(p>0.35){ctx.fillStyle='rgba(234,223,200,'+Math.min(1,(p-0.35)*3)+')';ctx.font='600 12px IBM Plex Sans, sans-serif';ctx.textAlign='center';if(GLINT[def.m])ctx.fillText(bi("Det glimmar...","Something glints..."),x,y+42);}
   ctx.restore();
 }
 /* ---- Dag två: startpaketet visas en gång, i en lugn stund ---- */
