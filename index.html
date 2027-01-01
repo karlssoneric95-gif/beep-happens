@@ -185,7 +185,7 @@ body.sok{padding-bottom:calc(66px + env(safe-area-inset-bottom,0px))}
 .plate{width:112px;height:112px;display:grid;place-items:center;background:var(--soil);border:1px solid var(--line);border-radius:4px;box-shadow:inset 0 0 0 5px var(--soil2),inset 0 0 0 6px var(--line)}
 .cplate{position:relative;width:min(100%,260px);aspect-ratio:1;background:var(--soil);border:1px solid var(--line);border-radius:4px;display:grid;place-items:center;overflow:hidden;justify-self:center}
 .cplate svg{width:92%;height:92%}
-.cplate.bor{width:min(100%,320px);background:radial-gradient(circle at 50% 45%,#2b2419,#15110b)}.bit{display:grid;place-items:center;width:100%;height:100%;transform:scale(.8);filter:brightness(.62) saturate(.6);transition:transform .5s cubic-bezier(.2,1.5,.4,1),filter .5s}.bit.klar{transform:scale(.96);filter:none}.bit img{pointer-events:none}.cplate canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
+.cplate.bor{width:min(100%,320px);background:radial-gradient(circle at 50% 45%,#2b2419,#15110b)}.bit{display:grid;place-items:center;width:100%;height:100%;transform:scale(.76);filter:brightness(.62) saturate(.6);transition:transform .5s cubic-bezier(.2,1.5,.4,1),filter .5s}.bit.klar{transform:scale(.96);filter:none}.bit img{pointer-events:none}.cplate canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
 .ftitle{margin:0;font:italic 500 calc(28px*var(--fs,1))/1.15 var(--f-disp)}
 .fmeta{margin:0;color:var(--dust);font-size:calc(14px*var(--fs,1))}
@@ -2008,7 +2008,7 @@ const gIdx=sc=>GLAB.findIndex(g=>sc<g[0]);
 const gMult=sc=>0.35+Math.pow(sc/70,1.6)*2.6;
 const GRADE_COST=150,GRADE_SEC=90,GRADE_LVL=2;
 const gradeCost=()=>hasPerk('pincett')?75:150;
-const BATH=8*60000,batHeat=()=>Math.max(0,(S.batH||0)-(Date.now()-(S.batT||0))/BATH),batPrice=()=>Math.round((230+Math.min(lvSum(),30)*15)*Math.pow(1.35,batHeat())/10)*10,VER='85';
+const BATH=8*60000,batHeat=()=>Math.max(0,(S.batH||0)-(Date.now()-(S.batT||0))/BATH),batPrice=()=>Math.round((230+Math.min(lvSum(),30)*15)*Math.pow(1.35,batHeat())/10)*10,VER='86';
 const STF={dirty:0.15,clean:0.35,lab:0.35,ident:1};
 const DET=[
   {n:_L[12],cost:0,depth:14,disc:false,meter:false,lvl:1,gb:0},
@@ -5700,6 +5700,19 @@ function klump(u,N){
 }
 const klImg=(u,sz)=>'<img src="'+klump(u,sz>=70?224:128).u+'" width="'+sz+'" height="'+sz+'" alt="" draggable="false" style="display:block;max-width:100%;height:auto">';
 
+/* Klumpen sprucken i bitar. Varje bit har en egen bild och egna sprickor längs kanten */
+function klBit(u,N){
+  const K=klump(u,N).c,src=K.getContext('2d').getImageData(0,0,N,N),n=kNoise(u%89+31),P=[],R=rng('bit'+u);
+  for(let j=0;j<5;j++)for(let i=0;i<5;i++){const a=(i+0.5+(R()-0.5)*0.75)/5,b=(j+0.5+(R()-0.5)*0.75)/5;if(Math.hypot(a-0.5,b-0.5)<0.47)P.push([a*N,b*N]);}
+  const id=new Int8Array(N*N).fill(-1),B=P.map(q=>({x0:N,y0:N,x1:0,y1:0,n:0,cx:q[0],cy:q[1],w:0,f:0}));const ed=new Uint8Array(N*N);
+  for(let y=0;y<N;y++)for(let x=0;x<N;x++){const i=y*N+x;if(src.data[i*4+3]<60)continue;const wx=x+(n(x/13,y/13)-0.5)*20,wy=y+(n(x/13+60,y/13)-0.5)*20;let a=1e9,b=1e9,k=0;for(let q=0;q<P.length;q++){const d=Math.hypot(wx-P[q][0],wy-P[q][1]);if(d<a){b=a;a=d;k=q;}else if(d<b)b=d;}id[i]=k;ed[i]=b-a<3.2?255:b-a<7?90:0;const c=B[k];c.n++;if(x<c.x0)c.x0=x;if(x>c.x1)c.x1=x;if(y<c.y0)c.y0=y;if(y>c.y1)c.y1=y;}
+  B.forEach((c,k)=>{if(!c.n)return;const w=c.x1-c.x0+1,h=c.y1-c.y0+1,a=document.createElement('canvas'),b=document.createElement('canvas');a.width=b.width=w;a.height=b.height=h;const ia=a.getContext('2d').createImageData(w,h),ib=b.getContext('2d').createImageData(w,h);
+    for(let y=0;y<h;y++)for(let x=0;x<w;x++){const i=(y+c.y0)*N+x+c.x0,o=(y*w+x)*4;if(id[i]!==k)continue;for(let q=0;q<4;q++)ia.data[o+q]=src.data[i*4+q];ib.data[o]=18;ib.data[o+1]=11;ib.data[o+2]=5;ib.data[o+3]=ed[i];}
+    a.getContext('2d').putImageData(ia,0,0);b.getContext('2d').putImageData(ib,0,0);c.a=a;c.b=b;});
+  return{id:id,B:B,N:N};
+}
+function crSnd(v){if(!ac||S.quiet||!sfxOk())return;try{const t=ac.currentTime,R=Math.random;if(v>=1){ton(120+R()*40,t,0.12,0.13,{to:60,gl:0.08});brus(t,0.14,0.16,1500,500);for(let k=0;k<7;k++)brus(t+0.04+R()*0.22,0.012+R()*0.016,0.05+R()*0.05,1400+R()*2600,0,2);}else brus(t,0.05+R()*0.05,0.035+0.05*v,700+R()*700,420,0.9);}catch(e){}}
+
 /* Det man anar på vägen. Metallen skymtar först, formen sist */
 const BGL={gold:['255,206,92',bi("Något gult skymtar!","Something yellow shows through!")],electrum:['255,224,140',bi("Något gult skymtar!","Something yellow shows through!")],silver:['214,226,238',bi("Något ljust glimmar till.","Something pale glints.")],bronze:['120,196,160',bi("Grön ärg syns i jorden.","Green patina shows in the soil.")],brass:['226,190,110',bi("Något gulbrunt tittar fram.","Something yellow-brown peeks out.")],iron:['190,110,70',bi("Rost färgar jorden röd.","Rust stains the soil red.")],lead:['170,178,188',bi("Något grått och tungt.","Something grey and heavy.")]};
 /* Halvborstade klumpar minns hur långt man kom, tills spelet stängs */
@@ -5708,12 +5721,15 @@ function brSnd(v){if(!ac||S.quiet||!sfxOk())return;try{const t=ac.currentTime,j=
 function startClean(u){
   const inst=S.inv.filter(i=>i.u===u)[0];if(!inst||inst.st!=='dirty'){closeSheet();return;}
   const SZ=260,M=104,C=SZ/M,it=ITEMS[inst.id],gl=BGL[it.m]||['226,214,190',bi("Något hårt tittar fram.","Something hard peeks out.")];
-  openSheet('<div class="card" role="dialog" aria-modal="true" aria-labelledby="ft"><h2 id="ft" class="ftitle">'+bi("Borsta fram fyndet","Brush off the soil")+'</h2><p class="note" id="bmsg" role="status" style="margin:0;min-height:1.5em">'+bi("Dra borsten fram och tillbaka. Lager för lager.","Move the brush back and forth. Layer by layer.")+'</p><div class="cplate bor"><div class="bit" id="bit">'+iconT(inst,240,{force:1})+'</div><canvas id="cc"></canvas></div><div class="progress" style="width:100%"><i id="cprog" style="width:0"></i></div><button class="btn wide" data-act="closesheet">'+bi("Fortsätt senare","Continue later")+'</button></div>');
-  const c=$('#cc'),x=c.getContext('2d'),K=klump(u,320).c,n=kNoise(u%97+3),D=BRS[u]||new Float32Array(M*M),G=new Float32Array(M*M);c.width=c.height=SZ*DPR;
+  openSheet('<div class="card" role="dialog" aria-modal="true" aria-labelledby="ft"><h2 id="ft" class="ftitle">'+bi("Ta fram fyndet","Uncover the find")+'</h2><p class="note" id="bmsg" role="status" style="margin:0;min-height:1.5em">'+bi("Gnugga med fingret så att klumpen spricker.","Rub with your finger to crack the clod.")+'</p><div class="cplate bor"><div class="bit" id="bit">'+iconT(inst,240,{force:1})+'</div><canvas id="cc"></canvas></div><div class="progress" style="width:100%"><i id="cprog" style="width:0"></i></div><button class="btn wide" data-act="closesheet">'+bi("Fortsätt senare","Continue later")+'</button></div>');
+  const c=$('#cc'),x=c.getContext('2d'),Q=klBit(u,320),K=document.createElement('canvas'),n=kNoise(u%97+3),old=BRS[u],D=old?old.D:new Float32Array(M*M),G=new Float32Array(M*M);c.width=c.height=SZ*DPR;
+  /* Kärnan under bitarna: mindre, mörkare och slätare jord som borsten tar */
+  K.width=K.height=320;{const k=K.getContext('2d');k.filter='brightness(.74) saturate(.85)';k.drawImage(klump(u+11,320).c,13,13,294,294);}
   /* Djupkarta: 1 är hela klumpen, under 0.45 är det bara damm kvar, 0 är rent */
   const kd=document.createElement('canvas');kd.width=kd.height=M;const kx=kd.getContext('2d');kx.drawImage(K,0,0,M,M);const ka=kx.getImageData(0,0,M,M).data;
-  let tot=0;for(let i=0;i<M*M;i++){const a=ka[i*4+3]>60?1:0,X=i%M,Y=i/M|0;if(!BRS[u])D[i]=a;G[i]=n(X*0.16,Y*0.16)*0.6+n(X*0.5+50,Y*0.5)*0.4;tot+=a;}
-  BRS[u]=D;
+  let tot=0;for(let i=0;i<M*M;i++){const a=ka[i*4+3]>60?1:0,X=i%M,Y=i/M|0;if(!old)D[i]=a;G[i]=n(X*0.16,Y*0.16)*0.6+n(X*0.5+50,Y*0.5)*0.4;tot+=a;}
+  if(old)Q.B.forEach((b,i)=>{b.w=old.w[i];if(b.w>=1)b.f=1e9;});
+  const spara=()=>{BRS[u]={D:D,w:Q.B.map(b=>b.w)};},kvar=()=>Q.B.filter(b=>b.n&&b.w<1).length,KN=Q.B.filter(b=>b.n).length;let borst=!kvar();spara();
   const mk=()=>{const q=document.createElement('canvas');q.width=q.height=M;const k=q.getContext('2d');return{q:q,k:k,d:k.createImageData(M,M)};},m1=mk(),m2=mk(),mkL=()=>{const q=document.createElement('canvas');q.width=q.height=c.width;return q;},L1=mkL(),L2=mkL(),dust=mkL();
   {const k=dust.getContext('2d');k.scale(DPR,DPR);k.filter='brightness(1.35) saturate(.8) blur(1.5px)';k.drawImage(K,0,0,SZ,SZ);k.filter='none';const R=rng('damm'+u);for(let i=0;i<900;i++){k.fillStyle=R()<0.5?'rgba(214,186,144,.35)':'rgba(92,68,44,.35)';k.fillRect(R()*SZ,R()*SZ,1+R()*1.6,1+R()*1.6);}k.globalCompositeOperation='destination-in';k.drawImage(K,0,0,SZ,SZ);}
   const br=23*(S.gear.gloves?1.3:1)*(hasPerk('lens')?1.15:1),need=0.86,P=[];
@@ -5725,11 +5741,30 @@ function startClean(u){
   /* En strykning: borststråna ligger tvärs mot rörelsen och lämnar tunna ränder */
   function stroke(px,py,dx,dy,l){
     const ux=dx/l,uy=dy/l,x0=Math.max(0,Math.floor((px-br)/C)),x1=Math.min(M-1,Math.ceil((px+br)/C)),y0=Math.max(0,Math.floor((py-br)/C)),y1=Math.min(M-1,Math.ceil((py+br)/C));let bort=0;
-    for(let j=y0;j<=y1;j++)for(let i=x0;i<=x1;i++){const k=j*M+i;if(D[k]<=0)continue;const ax=(i+0.5)*C-px,ay=(j+0.5)*C-py,al=ax*ux+ay*uy,tv=-ax*uy+ay*ux,q=(al*al)/(br*br*0.3)+(tv*tv)/(br*br);if(q>=1)continue;const s=0.45+0.9*hash2(Math.round(tv/2.2)+60,sn,4),o=D[k];D[k]=Math.max(0,o-0.135*(1-q*0.6)*s*(o>0.45?1:0.8));bort+=o-D[k];}
+    for(let j=y0;j<=y1;j++)for(let i=x0;i<=x1;i++){const k=j*M+i;if(D[k]<=0)continue;const ax=(i+0.5)*C-px,ay=(j+0.5)*C-py,al=ax*ux+ay*uy,tv=-ax*uy+ay*ux,q=(al*al)/(br*br*0.3)+(tv*tv)/(br*br);if(q>=1)continue;const s=0.45+0.9*hash2(Math.round(tv/2.2)+60,sn,4),o=D[k];D[k]=Math.max(0,o-0.08*(1-q*0.6)*s*(o>0.45?1:0.8));bort+=o-D[k];}
     if(bort>0.15){dirty=true;const nP=Math.min(4,1+bort*0.5|0);for(let i=0;i<nP&&P.length<90;i++){const s=Math.random();P.push({x:px+(Math.random()-0.5)*br*1.4,y:py+(Math.random()-0.5)*br,vx:ux*(40+90*s)+(Math.random()-0.5)*50,vy:uy*(40+90*s)-30-Math.random()*50,r:0.8+Math.random()*2.4,l:0,m:0.5+Math.random()*0.5,c:['#6b4e31','#8a6a45','#4a3521'][Math.random()*3|0]});}}
     return bort;
   }
-  function count(){let s=0;for(let i=0;i<M*M;i++)if(ka[i*4+3]>60&&D[i]<0.2)s++;prog=Math.min(1,s/tot/need);const pr=$('#cprog');if(pr)pr.style.width=Math.round(prog*100)+'%';
+  function bar(){const pr=$('#cprog');if(pr)pr.style.width=Math.floor(borst?40+prog*60:(1-Q.B.reduce((a,b)=>a+(b.n?1-Math.min(1,b.w):0),0)/KN)*40)+'%';}
+  /* Gnugga: biten under fingret spricker, vickar och lossnar till slut */
+  function gnugga(px,py,l){
+    const N=Q.N,f=N/SZ,hit={};[[0,0,1],[12,0,0.45],[-12,0,0.45],[0,12,0.45],[0,-12,0.45]].forEach(o=>{const X=Math.round((px+o[0])*f),Y=Math.round((py+o[1])*f);if(X<0||Y<0||X>=N||Y>=N)return;const k=Q.id[Y*N+X];if(k>=0&&Q.B[k].w<1)hit[k]=Math.max(hit[k]||0,o[2]);});
+    let any=0;for(const k in hit){const b=Q.B[k];any=1;b.w+=l*hit[k]/(175+b.n/N/N*2600)*(S.gear.gloves?1.3:1);if(b.w>=1)loss(b);}
+    if(any){const ts=performance.now();if(ts-t0>75){t0=ts;crSnd(clamp(l/26,0,0.9));}if(Math.random()<0.5&&P.length<90)P.push({x:px+(Math.random()-0.5)*16,y:py+(Math.random()-0.5)*16,vx:(Math.random()-0.5)*70,vy:-20-Math.random()*40,r:0.8+Math.random()*1.8,l:0,m:0.5+Math.random()*0.4,c:['#6b4e31','#8a6a45','#4a3521'][Math.random()*3|0]});bar();}
+    if(!borst&&kvar()<=2){Q.B.forEach((b,i)=>{if(b.n&&b.w<1)setTimeout(()=>{if(b.w<1)loss(b);},120+i*9);});}
+  }
+  function loss(b){
+    b.w=1;b.f=performance.now();b.vx=(b.cx/Q.N-0.5)*190+(Math.random()-0.5)*40;b.vr=(Math.random()-0.5)*5;crSnd(1);vibrate(14);const X=b.cx/Q.N*SZ,Y=b.cy/Q.N*SZ;
+    for(let i=0;i<9&&P.length<100;i++)P.push({x:X+(Math.random()-0.5)*34,y:Y+(Math.random()-0.5)*34,vx:(Math.random()-0.5)*130,vy:-50-Math.random()*70,r:1+Math.random()*2.8,l:0,m:0.6+Math.random()*0.5,c:['#6b4e31','#8a6a45','#4a3521'][i%3]});
+    spara();bar();if(!kvar()&&!borst){borst=true;setTimeout(()=>{if($('#cc')!==c)return;if(!cur)cur=[SZ*0.6,SZ*0.62,0];const m=$('#bmsg');if(m)m.textContent=bi("Nu tar borsten över. Lager för lager.","Now use the brush. Layer by layer.");},420);}
+  }
+  function bitar(){
+    const f=SZ/Q.N,now=performance.now();Q.B.forEach(b=>{if(!b.n)return;const w=(b.x1-b.x0+1)*f,h=(b.y1-b.y0+1)*f;let X=b.x0*f,Y=b.y0*f;
+      if(b.f){const t=(now-b.f)/1000;if(t>0.8||t<0)return;x.save();x.globalAlpha=1-Math.max(0,t-0.35)/0.45;x.translate(X+w/2+b.vx*t,Y+h/2-60*t+620*t*t);x.rotate(b.vr*t);x.drawImage(b.a,-w/2,-h/2,w,h);x.restore();return;}
+      if(b.w>0.5){const a=(b.w-0.5)*2.4;X+=Math.sin(now/38+b.cx)*a*(last?1:0);Y+=Math.cos(now/31+b.cy)*a*(last?1:0);}
+      x.drawImage(b.a,X,Y,w,h);if(b.w>0.08){x.globalAlpha=Math.min(1,b.w*1.5);x.drawImage(b.b,X,Y,w,h);x.globalAlpha=1;}});
+  }
+  function count(){let s=0;for(let i=0;i<M*M;i++)if(ka[i*4+3]>60&&D[i]<0.2)s++;prog=Math.min(1,s/tot/need);bar();
     const q=prog>=0.72?3:prog>=0.38?2:prog>=0.1?1:0;if(q>step){step=q;const m=$('#bmsg');if(m)m.textContent=q===1?gl[1]:q===2?bi("Formen börjar synas …","The shape is emerging …"):bi("Nästan framme!","Almost there!");if(q===1){glimt=performance.now();if(ac&&sfxOk())try{note(it.r>=2?1320:990,ac.currentTime,0.4,0.03+0.015*it.r,'sine',dG||ac.destination);}catch(e){}vibrate(it.r>=2?[20,50,30]:18);}}
     if(prog>=1&&!fin){fin=performance.now();last=null;cur=null;for(let i=0;i<60;i++){const t=Math.random()*6.28,r=60+Math.random()*50;P.push({x:SZ/2+Math.cos(t)*r,y:SZ/2+Math.sin(t)*r,vx:Math.cos(t)*(70+Math.random()*120),vy:Math.sin(t)*(70+Math.random()*120)-30,r:0.8+Math.random()*2.6,l:0,m:0.5+Math.random()*0.4,c:'#8a6a45'});}const b=$('#bit');if(b)b.classList.add('klar');setTimeout(()=>{run=false;delete BRS[u];if($('#cc')===c)afterClean(inst);},it.r>=2?1000:760);}
   }
@@ -5745,20 +5780,22 @@ function startClean(u){
     if(!run||$('#cc')!==c)return;const dt=Math.min(0.05,(ts-lt)/1000);lt=ts;if(dirty){dirty=false;paint();count();}
     x.setTransform(DPR,0,0,DPR,0,0);x.clearRect(0,0,SZ,SZ);const fa=fin?clamp(1-(performance.now()-fin)/260,0,1):1;
     if(fa>0){x.globalAlpha=fa;x.drawImage(L2,0,0,SZ,SZ);x.shadowColor='rgba(0,0,0,.55)';x.shadowBlur=5*DPR;x.shadowOffsetX=1.5*DPR;x.shadowOffsetY=2.5*DPR;x.drawImage(L1,0,0,SZ,SZ);x.shadowColor='transparent';x.globalAlpha=1;}
+    if(!borst||Q.B.some(b=>b.f&&performance.now()-b.f<800)){x.shadowColor='rgba(0,0,0,.5)';x.shadowBlur=4*DPR;x.shadowOffsetY=2*DPR;bitar();x.shadowColor='transparent';x.shadowBlur=0;x.shadowOffsetY=0;}
     if(glimt){const q=(performance.now()-glimt)/900;if(q<1){x.globalCompositeOperation='lighter';const X=SZ/2,Y=SZ/2,s=Math.sin(q*Math.PI),g=x.createRadialGradient(X,Y,0,X,Y,80);g.addColorStop(0,'rgba('+gl[0]+','+(0.14+0.08*it.r)*s+')');g.addColorStop(1,'rgba('+gl[0]+',0)');x.fillStyle=g;x.fillRect(0,0,SZ,SZ);x.globalCompositeOperation='source-over';}else glimt=0;}
     for(let i=P.length-1;i>=0;i--){const p=P[i];p.l+=dt;if(p.l>p.m){P.splice(i,1);continue;}p.vy+=420*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;x.globalAlpha=1-p.l/p.m;x.fillStyle=p.c;x.beginPath();x.arc(p.x,p.y,p.r,0,7);x.fill();}x.globalAlpha=1;
-    if(!fin)brush();requestAnimationFrame(frame);
+    if(!fin&&borst)brush();requestAnimationFrame(frame);
   }
   const pos=e=>{const r=c.getBoundingClientRect();return[(e.clientX-r.left)*SZ/r.width,(e.clientY-r.top)*SZ/r.height];};
-  c.addEventListener('pointerdown',e=>{e.preventDefault();if(fin)return;try{c.setPointerCapture(e.pointerId);}catch(z){}last=pos(e);cur=[last[0],last[1],0];sn++;});
+  c.addEventListener('pointerdown',e=>{e.preventDefault();if(fin)return;try{c.setPointerCapture(e.pointerId);}catch(z){}last=pos(e);if(borst)cur=[last[0],last[1],0];sn++;});
   c.addEventListener('pointermove',e=>{
     if(!last||fin)return;e.preventDefault();const p=pos(e),dx=p[0]-last[0],dy=p[1]-last[1],l=Math.hypot(dx,dy);if(l<2)return;
+    if(!borst){const k=Math.max(1,Math.ceil(l/6));for(let i=1;i<=k;i++)gnugga(last?last[0]+dx*i/k:p[0],last?last[1]+dy*i/k:p[1],l/k);if(last)last=p;return;}
     const k=Math.max(1,Math.ceil(l/5));let b=0;for(let i=1;i<=k;i++)b+=stroke(last[0]+dx*i/k,last[1]+dy*i/k,dx,dy,l);
     /* Skaftet pekar alltid uppåt höger, men lutar med rörelsen */
     ang+=(-0.75+clamp(dx/60,-0.35,0.35)-ang)*0.25;cur=[p[0],p[1],dx];last=p;const ts=performance.now();if(b>0.05&&ts-t0>85){t0=ts;if(Math.random()<0.4)sn++;brSnd(clamp(l/26,0,1));}
   });
   ['pointerup','pointercancel'].forEach(t=>c.addEventListener(t,()=>{last=null;}));
-  cur=[SZ*0.62,SZ*0.66,0];paint();requestAnimationFrame(frame);
+  if(borst)cur=[SZ*0.62,SZ*0.66,0];paint();bar();requestAnimationFrame(frame);
 }
 
 /* ================= Belöningar: pengar, energi, tur och batterier i växling, så att inte varje mål betalar pengar ================= */
