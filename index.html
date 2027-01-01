@@ -255,6 +255,8 @@ section.box{position:relative}.hjd{color:var(--dust)}.hjd summary{list-style:non
 .hbtn{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;margin:2px 0 4px;padding:12px 14px;border:1px solid var(--brass);border-radius:4px;background:linear-gradient(#2c2313,#221a0e);color:var(--bone);text-align:left;font:inherit}.hbtn b{display:block;font:italic 400 calc(19px*var(--fs,1)) Georgia,serif;color:var(--bone)}.hbtn small{display:block;color:var(--dust);font-size:calc(13px*var(--fs,1));overflow-wrap:anywhere}.hbtn em{display:flex;gap:5px;flex:none}.hbtn em i{width:9px;height:9px;border-radius:50%;border:1px solid var(--brass)}.hbtn em i.on{background:var(--brass)}
 .hist .hsc2{margin:14px 0 0;text-align:left}.hist .hsc2 p{margin:4px 0 0;font:400 calc(16px*var(--fs,1))/1.55 Georgia,serif;color:var(--bone)}.hist .hmk{margin-top:14px;padding:0 14px 12px;border:1px solid var(--brass);border-radius:4px;background:rgba(214,169,72,.08)}.hist .hdm{margin:10px 0 0;text-align:left;font-size:calc(14px*var(--fs,1));color:var(--dust)}.hlk{display:flex;gap:12px;align-items:center;margin-top:14px;padding:12px 14px;border:1px dashed #51422b;border-radius:4px;color:var(--dust);text-align:left}.hlk svg{width:22px;height:22px;flex:none}.hlk b{display:block;color:var(--bone);font-weight:600}.hlk small{font-size:calc(13px*var(--fs,1))}.hist .btn{margin-top:12px}
 .hist .hsc2 p+p{margin-top:10px}.hist .hsg{border-style:dashed;background:none}
+.pinb{margin:14px 0}.card>.pinb,.card>.hlk{justify-self:stretch;width:100%;max-width:none;box-sizing:border-box}.pinr{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:8px;padding:9px 0 9px 11px;margin-top:7px;border:1px solid var(--line);border-left:3px solid var(--brass);border-radius:4px}.pinr.ok{border-left-color:var(--verd);background:var(--vsoft)}.pinr b{display:block;font-weight:600;font-size:calc(14px*var(--fs,1))}.pinr small{display:block;margin-top:2px;color:var(--dust);font-size:calc(12.5px*var(--fs,1));line-height:1.35}.pinr.ok small,.pinn{color:var(--verd);font-weight:600}.pinx{grid-column:3;width:40px;height:44px;background:none;border:0;color:var(--dust);font-size:22px;line-height:1}
+@media(max-width:350px){.kslot{padding-left:3px;padding-right:3px;min-width:0}.kslot .kn{font-size:calc(13px*var(--fs,1));overflow-wrap:anywhere}.kslot small{font-size:calc(11px*var(--fs,1))}}
 </style></head><body>
 
 
@@ -1514,7 +1516,7 @@ const _L=[
 ["Kanoner, silver och guld från förlista skepp. ","Cannons, silver and gold from lost ships. "],
 [" energi. Kräver vattentät utrustning och att du är i Sverige."," energy. Needs waterproof gear, and you must be in Sweden."],
 ["Nivå 9","Level 9"],
-["\u003c/span>Byt land\u003c/button>\u003cp class=\"note\">\u003cb style=\"color:var(--bone)\">","\u003c/span>Travel\u003c/button>\u003cp class=\"note\">\u003cb style=\"color:var(--bone)\">"],
+["\u003c/span>Byt land\u003c/button>","\u003c/span>Travel\u003c/button>"],
 ["\u003cp class=\"note\">Varje byte ger ett nytt fält och kostar 5 energi.\u003c/p>","\u003cp class=\"note\">Every change gives a new field and costs 5 energy.\u003c/p>"],
 ["\u003cspan class=\"lbl\">Del av landet\u003c/span>","\u003cspan class=\"lbl\">Part of the country\u003c/span>"],
 [" Riskzon: 60 % bättre chans på sällsynta fynd, men 14 % risk att ovanliga fynd beslagtas."," Risk zone: 60% better chance of rare finds, but a 14% risk that uncommon finds are seized."],
@@ -2012,7 +2014,7 @@ const gIdx=sc=>GLAB.findIndex(g=>sc<g[0]);
 const gMult=sc=>0.35+Math.pow(sc/70,1.6)*2.6;
 const GRADE_COST=150,GRADE_SEC=90,GRADE_LVL=2;
 const gradeCost=()=>hasPerk('pincett')?75:150;
-const BATH=8*60000,batHeat=()=>Math.max(0,(S.batH||0)-(Date.now()-(S.batT||0))/BATH),batPrice=()=>Math.round((230+Math.min(lvSum(),30)*15)*Math.pow(1.35,batHeat())/10)*10,VER='90';
+const BATH=8*60000,batHeat=()=>Math.max(0,(S.batH||0)-(Date.now()-(S.batT||0))/BATH),batPrice=()=>Math.round((230+Math.min(lvSum(),30)*15)*Math.pow(1.35,batHeat())/10)*10,VER='91';
 const STF={dirty:0.15,clean:0.35,lab:0.35,ident:1};
 const DET=[
   {n:_L[12],cost:0,depth:14,disc:false,meter:false,lvl:1,gb:0},
@@ -4649,7 +4651,7 @@ function dig(){
 function finishDig(it,pre){
   S.field.holes.push({x:coil.x,y:coil.y});drawHole(coil.x,coil.y);
   if(!it){toast(pp?_L[530]:_L[531]);vibrate(20);save();updateSok();updateHud();return;}
-  it.found=true;pp=null;pingClear();
+  it.found=true;if(it.pn)pinGone(it.pn);pp=null;pingClear();
   const bull=it.acc!==undefined&&it.acc<=4;if(bull){st('pin');addXp(4);}
   if(it.h==='kst'){kstFound();updateSok();return;}
   if(it.h){openHoard(it);return;}
@@ -4658,7 +4660,7 @@ function finishDig(it,pre){
   if(def.r>=1)S.pity=0;else S.pity=(S.pity||0)+1;if(def.r>=2)S.pity2=0;else S.pity2=(S.pity2||0)+1;
   if(it.mis&&S.mis&&S.mis.a){const m=S.mis.a;inst.st='ident';inst.tr=2;S.inv.push(inst);markSeen(inst.id);st('find');S.mis.a=null;S.mis.p={u:inst.u,m:m};save();updateHud();misSheet(inst,m);return;}
   if(S.trk&&inst.id===S.trk.id)S.trk=null;
-  if(!it.trk&&!def.uq&&!def.nosell&&zoneOf().risk&&def.r>=1&&Math.random()<0.14){
+  if(!it.trk&&!it.pn&&!def.uq&&!def.nosell&&zoneOf().risk&&def.r>=1&&Math.random()<0.14){
     const ins=insured(),comp=ins?Math.round(priceOf(inst)*0.5):0;S.kr+=comp;st('find');addXp(3);
     toast(_L[532]+(comp?_L[533]+usd(comp)+'.':''));save();updateSok();updateHud();return;
   }
@@ -4794,7 +4796,7 @@ const lvOk=n=>lvSum()>=n||(S.stat&&S.stat.sell>40);
 function updateSok(){
   const L=LOC[S.loc],m=S.mis&&S.mis.a;
   {const n=$('#nightbtn');n.innerHTML=ico(S.night?'moon':'sun');n.className='icon-btn'+(S.night?' on':'');n.setAttribute('aria-label',S.night?_L[574]:_L[575]);}
-  $('#locbtn').classList.toggle('new',!S.plc||(S.dpn!==nKey()&&(S.stat&&S.stat.find||0)>=8));
+  $('#locbtn').classList.toggle('new',pinNew()||!S.plc||(S.dpn!==nKey()&&(S.stat&&S.stat.find||0)>=8));
   $('#locs').innerHTML='<b>'+L.n+'</b>'+zoneOf().n+(S.epoch?' · '+EPO[S.epoch].n:'')+(S.field.kind==='x'?_L[576]:S.field.kind==='wreck'?_L[577]:'');
   $('#terr').innerHTML=(TERR[S.loc]||[]).map(t=>'<button class="tb" data-act="terr" data-t="'+t[0]+'" aria-pressed="'+(S.terr===t[0])+'">'+t[1]+'</button>').join('')+'';
   {const c=bigSite();$('[data-act="newfield"]').innerHTML=c&&c.p<2?bi("Nästa del · 5","Next part · 5"):bi("Byt fält · 5","New field · 5");}
@@ -6699,14 +6701,78 @@ function persSet(k,v){
 }
 function persRnd(){const t=a=>a[Math.floor(Math.random()*a.length)],p=pBas(Math.floor(Math.random()*6));PVAL.forEach(q=>{if(!q[3])return;p[q[3]]=t(q[4]);q[2].forEach(z=>{p[z[0]]=t(z[1])[0];});});p.fett=Math.round((Math.random()*2-1)*10)/10;if(MO.MOD[p.m].kv)p.skagg=0;S.pers=p;save();persTab();figDraw($('#figs'),{dog:null});}
 
+/* ================= Pinnar: djupa signaler som väntar tills utrustningen når ner =================
+   S.pins=[{u,loc,terr,id,d,t,nt}]. Fyndet bestäms när signalen hörs. Räckvidden räknas med bästa spolen man äger, utan slitage och väder,
+   och när man åker tillbaka lånar fältet ut det djupet (S.lan), så att en lovad pinne alltid går att gräva upp. */
+const PINM=5,pins=()=>S.pins||(S.pins=[]);
+const pinDm=()=>COILS.reduce((m,c,i)=>S.coils[i]||i===S.coil?Math.max(m,c.dm):m,1),pinMax=()=>DET[S.det].depth*pinDm(),pinOk=d=>pinMax()>=d;
+/* Djupet: antingen räcker nästa steg, eller så krävs steget efter det. Det djupare är oftare sällsynt */
+function pinDepth(){
+  const r=Math.max(pinMax(),effDepth()),dm=pinDm(),mc=Math.max(...COILS.map(c=>c.dm)),a=DET[S.det+1],b=DET[S.det+2],D1=a?a.depth*dm:DET[S.det].depth*mc,D2=b?b.depth*dm:0;
+  if(D2>r+5&&Math.random()<0.4){const lo=Math.max(D1,r)+1;if(D2-1>lo)return{d:Math.round(rr(lo,D2-1)),far:1};}
+  return D1>r+2.5?{d:Math.floor(rr(r+2,D1)),far:0}:null;
+}
+/* Vad som krävs: nästa detektor som räcker med egen spole, och billigaste spolen som räcker med egen detektor */
+function pinNeed(d){
+  const dm=pinDm(),a=DET.filter((q,i)=>i>S.det&&q.depth*dm>=d)[0],c=COILS.filter((q,i)=>!S.coils[i]&&DET[S.det].depth*q.dm>=d).sort((x,y)=>x.cost-y.cost)[0],l=[a,c].filter(Boolean).map(q=>q.n);
+  return l.length?l.join(bi(" eller "," or ")):bi("bättre detektor och spole","a better detector and coil");
+}
+const pinWh=p=>LOC[p.loc].n+', '+lc(terrName(p.loc,p.terr));
+function pinSet(){
+  const i=djNow();if(!i||pins().length>=PINM)return;const u=Date.now();
+  i.pn=u;pins().push({u:u,loc:S.loc,terr:S.field.terr||S.terr,id:i.id,d:i.depth,t:u});save();closeSheet();goalUi();vibrate([18,40,18]);sfxLand(0);
+  toast(bi("Pinnen sitter. Den ligger överst när du byter plats.","Your stake is set. Find it at the top when you change place."));
+}
+const pinGone=u=>{S.pins=pins().filter(p=>p.u!==u);};
+function pinGo(u){
+  const p=pins().filter(q=>q.u===u)[0];if(!p||S.trip||digging||p.loc!==S.loc||!pinOk(p.d))return;
+  let it=S.field&&S.field.items.filter(i=>i.pn===u&&!i.found)[0];
+  if(!it){
+    if(S.en<5){energySheet();return;}if(!leaveOk())return;
+    st('flt');spend(5);S.terr=p.terr;S.field.site=null;newField(null,null);S.field.items=S.field.items.filter(i=>!i.dj);
+    /* Mitt på fältet, fritt från knapparna */
+    for(let k=0;k<40;k++){it=newItem(false,false,S.field.items,p.id);if(it&&it.x>50&&it.x<W-50&&it.y>95&&it.y<H-130)break;it=null;}
+    if(!it)it={x:W/2,y:H/2,id:p.id,found:false,band:false};
+    it.depth=p.d;it.dj=1;it.hd=1;it.pn=u;S.field.items.push(it);ySafe();
+  }
+  S.lan={seed:S.field.seed,dp:p.d+4};save();closeSheet();updateHud();showTab('sok');updateSok();
+  toast(bi("Din pinne står kvar. Gräv vid den gröna ringen.","Your stake is still here. Dig at the green ring."));
+}
+function pinAsk(u){
+  const p=pins().filter(q=>q.u===u)[0];if(!p)return;
+  openSheet('<div class="card" role="alertdialog" aria-modal="true" aria-labelledby="ft"><h2 id="ft" class="ftitle">'+bi("Ta bort pinnen?","Remove the stake?")+'</h2><p class="ftext">'+pinWh(p)+', '+Math.round(p.d)+' cm. '+bi("Då är fyndet borta för alltid.","The find will be gone for good.")+'</p><button class="btn pri wide" data-focus data-act="place">'+bi("Behåll","Keep it")+'</button><button class="btn wide" data-act="pinbort" data-u="'+u+'">'+bi("Ta bort","Remove")+'</button></div>');
+}
+function pinBort(u){pinGone(u);S.field.items=S.field.items.filter(i=>i.pn!==u||i.found);save();goalUi();placeSheet();}
+function pinBox(){
+  const l=pins().slice().sort((a,b)=>(pinOk(b.d)&&b.loc===S.loc)-(pinOk(a.d)&&a.loc===S.loc)||pinOk(b.d)-pinOk(a.d)||a.d-b.d);if(!l.length)return '';
+  return '<div class="pinb"><span class="lbl">'+bi("Dina pinnar · ","Your stakes · ")+l.length+bi(" av "," of ")+PINM+'</span>'+l.map(p=>{const ok=pinOk(p.d),h=p.loc===S.loc;
+    return '<div class="pinr'+(ok?' ok':'')+'"><div><b>'+Math.round(p.d)+' cm · '+pinWh(p)+'</b><small>'+(!ok?bi("Kräver ","Needs ")+pinNeed(p.d):h?bi("Nu når du den!","You can reach it now!"):bi("Nu når du den! Byt land för att gräva.","You can reach it now! Change country to dig."))+'</small></div>'+(ok&&h?'<button class="btn small pri" data-act="pingo" data-u="'+p.u+'">'+bi("Åk dit · 5","Go · 5")+'</button>':'')+'<button class="pinx" data-act="pinask" data-u="'+p.u+'" aria-label="'+bi("Ta bort pinnen, ","Remove the stake, ")+Math.round(p.d)+' cm">×</button></div>';}).join('')+'</div>';
+}
+/* Nya som går att nå: prick på platsknappen tills man har tittat */
+const pinNew=()=>pins().some(p=>!p.nt&&pinOk(p.d));
+const pinSeen=()=>pins().forEach(p=>{if(pinOk(p.d))p.nt=1;});
+function pinMsg(){const n=pins().filter(p=>!p.nt&&pinOk(p.d)).length;return n?' '+(n===1?bi("Nu når du en av dina pinnar!","You can now reach one of your stakes!"):bi("Nu når du ","You can now reach ")+n+bi(" av dina pinnar!"," of your stakes!")):'';}
+/* Butiken: så många pinnar skulle den här nå */
+function pinShop(det,ci){
+  const dm=Math.max(pinDm(),ci===undefined?0:COILS[ci].dm),n=pins().filter(p=>!pinOk(p.d)&&DET[det].depth*dm>=p.d).length;
+  return n?' <b class="pinn">'+bi("Når ","Reaches ")+n+bi(" av dina pinnar."," of your stakes.")+'</b>':'';
+}
+/* En träpinne med röd vimpel bredvid fyndet */
+function pinDraw(x,y,ts){
+  const w=Math.sin(ts/420)*1.6;ctx.lineCap='round';ctx.lineJoin='round';
+  ctx.fillStyle='rgba(0,0,0,.35)';ctx.beginPath();ctx.ellipse(x+5,y+1,8,2.6,0,0,7);ctx.fill();
+  [['#2b1c0e',5],['#c99a5b',2.8]].forEach(q=>{ctx.strokeStyle=q[0];ctx.lineWidth=q[1];ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+1,y-32);ctx.stroke();});
+  ctx.fillStyle='#d8452f';ctx.strokeStyle='#4b140c';ctx.lineWidth=1.1;ctx.beginPath();ctx.moveTo(x+1.5,y-32);ctx.quadraticCurveTo(x+9,y-34+w,x+18,y-27+w);ctx.quadraticCurveTo(x+9,y-25+w,x+1.5,y-20);ctx.closePath();ctx.fill();ctx.stroke();
+}
+
 /* ================= Djupare än du når: en svag signal som detektorn inte når. En film lånar ut en bättre detektor i just det fältet ================= */
 const DJM=3,djN=()=>S.dj&&S.dj.k===dKey()?S.dj.n:0,djLan=()=>!!(S.lan&&S.field&&S.lan.seed===S.field.seed);
-const djIt=()=>S.field&&S.field.items?S.field.items.filter(i=>i.dj&&!i.found&&i.depth>effDepth())[0]||null:null,djNow=()=>{const i=djIt();return i&&i.hd&&!S.trip?i:null;};
+const djIt=()=>S.field&&S.field.items?S.field.items.filter(i=>i.dj&&!i.found&&i.depth>effDepth())[0]||null:null,djNow=()=>{const i=djIt();return i&&i.hd&&!i.pn&&!S.trip?i:null;};
 /* Läggs in i vart tionde fält, högst tre om dagen. Det är alltid minst ett ovanligt fynd */
 function djPlace(items,base){
   S.lan=null;if(!S.home||S.trip||((S.stat&&S.stat.dig)||0)<15||djN()>=DJM||Math.random()>0.1)return;
-  const g=[...items,...[]],r=Math.random(),id=pickTier(S.loc,r<0.02?3:r<0.25?2:1);if(!id||ITEMS[id].r<1||ITEMS[id].uq)return;
-  const it=newItem(false,false,g,id);if(!it)return;it.depth=Math.round(Math.max(base*1.25,effDepth())+rr(4,9));it.dj=1;items.push(it);
+  const g=[...items,...[]],r=Math.random(),P=pinDepth();if(!P)return;const id=pickTier(S.loc,P.far?(r<0.05?3:r<0.55?2:1):r<0.02?3:r<0.25?2:1);if(!id||ITEMS[id].r<1||ITEMS[id].uq)return;
+  const it=newItem(false,false,g,id);if(!it)return;it.depth=P.d;it.dj=1;if(P.far)it.fa=1;items.push(it);
 }
 /* Spolen passerar: en dov ton och en svag ring, en gång per fält */
 let djT=0;
@@ -6724,7 +6790,8 @@ function djDraw(ts){
   const gl=ctx.createRadialGradient(i.x,i.y,0,i.x,i.y,13);gl.addColorStop(0,'rgba('+C+','+(0.55+0.4*pu).toFixed(2)+')');gl.addColorStop(1,'rgba('+C+',0)');ctx.fillStyle=gl;ctx.beginPath();ctx.arc(i.x,i.y,13,0,7);ctx.fill();
   ctx.fillStyle='rgb('+C+')';ctx.strokeStyle='rgba(0,0,0,.7)';ctx.lineWidth=1.4;ctx.beginPath();ctx.arc(i.x,i.y,4.2+pu,0,7);ctx.fill();ctx.stroke();
   /* Pil neråt: det ligger djupt */
-  if(!ok){const y=i.y-20-pu*4;ctx.lineJoin=ctx.lineCap='round';[['rgba(0,0,0,.7)',5],['rgb('+C+')',2.6]].forEach(q=>{ctx.strokeStyle=q[0];ctx.lineWidth=q[1];ctx.beginPath();ctx.moveTo(i.x,y-13);ctx.lineTo(i.x,y);ctx.moveTo(i.x-5,y-5.5);ctx.lineTo(i.x,y);ctx.lineTo(i.x+5,y-5.5);ctx.stroke();});}
+  if(!ok&&!i.pn){const y=i.y-20-pu*4;ctx.lineJoin=ctx.lineCap='round';[['rgba(0,0,0,.7)',5],['rgb('+C+')',2.6]].forEach(q=>{ctx.strokeStyle=q[0];ctx.lineWidth=q[1];ctx.beginPath();ctx.moveTo(i.x,y-13);ctx.lineTo(i.x,y);ctx.moveTo(i.x-5,y-5.5);ctx.lineTo(i.x,y);ctx.lineTo(i.x+5,y-5.5);ctx.stroke();});}
+  if(i.pn)pinDraw(i.x+17,i.y+8,ts);
   ctx.restore();
 }
 const djNx=()=>DET[S.det+1]||{n:bi("Djupspolen","The deep coil")};
@@ -6737,12 +6804,15 @@ function djPic(i){
    '<ellipse cx="150" cy="22" rx="24" ry="5" fill="#14110c" stroke="#8a8f94" stroke-width="2"/><g fill="none" stroke="#e7c46a"><circle cx="150" cy="'+y2.toFixed(0)+'" r="6" fill="#e7c46a"/><circle cx="150" cy="'+y2.toFixed(0)+'" r="13" opacity=".7"/><circle cx="150" cy="'+y2.toFixed(0)+'" r="20" opacity=".35"/></g><text x="284" y="'+(y2+5).toFixed(0)+'" text-anchor="end" fill="#e7c46a" font-size="12.5" font-weight="600">'+Math.round(i.depth)+' cm</text></svg>';
 }
 function djSheet(){
-  const i=djNow();if(!i){goalUi();return;}const nx=DET[S.det+1],kan=nx&&lvSum()>=nx.lvl&&nx.depth*COILS[S.coil].dm>=i.depth,f=adFree('d');
-  openSheet('<div class="card" role="dialog" aria-modal="true" aria-labelledby="ft"><span class="lbl">'+bi("Svag signal","Faint signal")+'</span><h2 id="ft" class="ftitle" style="margin-top:2px">'+bi("Djupare än du når","Deeper than you can reach")+'</h2>'+djPic(i)+'<p class="ftext">'+bi("Tonen är ren, så det är inget skrot. Låna en bättre detektor i det här fältet och gräv upp det.","The tone is clean, so it isn't scrap. Borrow a better detector in this field and dig it up.")+'</p><p class="note" style="margin:0">'+bi("Det är alltid minst ett ovanligt fynd. Lånet gäller tills du byter fält.","It is always at least an uncommon find. The loan lasts until you change fields.")+'</p>'+
-   '<button class="btn pri wide" data-act="djlan">'+(f?bi("Låna ","Borrow: "):bi("Titta på en film och låna ","Watch a video and borrow: "))+djNx().n+'</button>'+(kan?'<button class="btn wide" data-act="djkop">'+bi("Köp den i stället · ","Buy it instead · ")+usd(nx.cost)+'</button>':'')+'<button class="btn wide" data-focus data-act="closesheet">'+bi("Låt det ligga","Leave it")+'</button></div>');
+  const i=djNow();if(!i){goalUi();return;}const nx=DET[S.det+1],kan=nx&&lvSum()>=nx.lvl&&nx.depth*pinDm()>=i.depth,f=adFree('d'),byt=pinOk(i.depth),film=!i.fa&&!byt,full=pins().length>=PINM;
+  openSheet('<div class="card" role="dialog" aria-modal="true" aria-labelledby="ft"><span class="lbl">'+bi("Svag signal","Faint signal")+'</span><h2 id="ft" class="ftitle" style="margin-top:2px">'+bi("Djupare än du når","Deeper than you can reach")+'</h2>'+djPic(i)+'<p class="ftext">'+bi("Tonen är ren, så det är inget skrot.","The tone is clean, so it isn't scrap.")+' '+(byt?bi("Din bästa spole når ner.","Your best coil reaches it."):bi("Du når den med ","You can reach it with: ")+pinNeed(i.depth)+'.')+'</p><p class="note" style="margin:0">'+(full?bi("Alla fem pinnar är ute. Ta bort en när du byter plats om du vill märka ut den här.","All five stakes are out. Remove one where you change place if you want to mark this spot."):bi("Sätt en pinne, så väntar fyndet på dig tills du når ner. ","Set a stake and the find waits for you until you can reach it. ")+(i.fa?bi("Så här djupt ligger ofta något sällsynt.","Something rare often lies this deep."):bi("Det är alltid minst ett ovanligt fynd.","It is always at least an uncommon find.")))+'</p>'+
+   (byt?'<button class="btn pri wide" data-act="djbyt">'+bi("Byt till bästa spolen","Switch to your best coil")+'</button>':'')+
+   '<button class="btn'+(byt?'':' pri')+' wide" data-act="pinset"'+(full?' disabled':'')+'>'+bi("Sätt en pinne · ","Set a stake · ")+pins().length+bi(" av "," of ")+PINM+bi(" ute"," out")+'</button>'+
+   (film?'<button class="btn wide" data-act="djlan">'+(f?bi("Låna ","Borrow: "):bi("Titta på en film och låna ","Watch a video and borrow: "))+djNx().n+'</button>':'')+(kan&&!byt?'<button class="btn wide" data-act="djkop">'+bi("Köp den i stället · ","Buy it instead · ")+usd(nx.cost)+'</button>':'')+'<button class="btn wide" data-focus data-act="closesheet">'+bi("Låt det ligga","Leave it")+'</button></div>');
 }
+function djByt(){const i=djNow();if(!i||!pinOk(i.depth))return;const k=COILS.reduce((m,c,j)=>S.coils[j]&&c.dm>COILS[m].dm?j:m,S.coil);S.coil=k;S.lan={seed:S.field.seed,dp:i.depth+4};save();closeSheet();goalUi();toast(COILS[k].n+bi(" monterad. Svep över ringen och gräv."," fitted. Sweep over the ring and dig."));}
 function djLana(){
-  const i=djNow();if(!i)return;const sd=S.field.seed;
+  const i=djNow();if(!i||i.fa)return;const sd=S.field.seed;
   adSheet(()=>{if(!S.field||S.field.seed!==sd){closeSheet();return;}st('ads');st('lan');S.lan={seed:sd,dp:i.depth+4};save();closeSheet();sfxLand(1);goalUi();toast(bi("Du har lånat ","You have borrowed: ")+djNx().n+bi(". Svep över ringen och gräv.",". Sweep over the ring and dig."));},'d');
 }
 /* ---- Bruten streak: en film räddar den, högst en gång i veckan. Finns kvar för 20 marker också ---- */
@@ -8192,10 +8262,11 @@ function tipsHtml(){
    sRow(_L[1220],_L[1221]+SP_EN+_L[1222],lvSum()<9?chip(_L[1223],'rust'):abtn(usd(W_COST)+'','expo','data-k="wreck"',S.kr<W_COST||!S.gear.dive||S.loc!=='se',1))+'</section>';
 }
 function placeSheet(){
+  if(pinNew()){pinSeen();$('#locbtn').classList.remove('new');save();}
   if(!S.plc||S.dpn!==nKey()){S.plc=1;S.dpn=nKey();$('#locbtn').classList.remove('new');save();}
   const seg=(a,cur,act)=>'<div class="terr" style="margin-top:6px">'+a.map(o=>'<button class="tb" data-act="'+act+'" data-t="'+o[0]+'" aria-pressed="'+(cur===o[0])+'"'+(o[2]?' disabled style="opacity:.5"':'')+'>'+o[1]+'</button>').join('')+'</div>';
   const z=zoneOf(),L=lvSum();S.epochs=S.epochs||{0:1};
-  openSheet('<div class="card" role="dialog" aria-modal="true" aria-labelledby="ft"><span class="lbl">'+CONT[S.loc]+'</span><h2 id="ft" class="ftitle" style="margin-top:2px">'+LOC[S.loc].n+'</h2><button class="btn wide lbtn" data-act="country"><span>'+Object.keys(LOC).filter(id=>!soon(id)).map(id=>flagPic(LFLG[id],24)).join('')+_L[1224]+bi("Nivå ","Level ")+lvTxt(S.loc)+bi(" av 100 här."," of 100 here.")+'</b> '+bi("Det ger +","It gives +")+dec(lvC(S.loc)*0.2,1)+bi(" % chans på sällsynta fynd i landet."," % chance of rare finds in this country.")+'</p>'+dpBox()+_L[1225]+(COLD(S.loc)||S.loc==='rm'?'<p class="note"><b style="color:var(--bone)">'+SEAN[season()]+'.</b> '+seaTxt()+'</p>':'')+
+  openSheet('<div class="card" role="dialog" aria-modal="true" aria-labelledby="ft"><span class="lbl">'+CONT[S.loc]+'</span><h2 id="ft" class="ftitle" style="margin-top:2px">'+LOC[S.loc].n+'</h2><button class="btn wide lbtn" data-act="country"><span>'+Object.keys(LOC).filter(id=>!soon(id)).map(id=>flagPic(LFLG[id],24)).join('')+_L[1224]+pinBox()+'<p class="note"><b style="color:var(--bone)">'+bi("Nivå ","Level ")+lvTxt(S.loc)+bi(" av 100 här."," of 100 here.")+'</b> '+bi("Det ger +","It gives +")+dec(lvC(S.loc)*0.2,1)+bi(" % chans på sällsynta fynd i landet."," % chance of rare finds in this country.")+'</p>'+dpBox()+_L[1225]+(COLD(S.loc)||S.loc==='rm'?'<p class="note"><b style="color:var(--bone)">'+SEAN[season()]+'.</b> '+seaTxt()+'</p>':'')+
    _L[1226]+seg(ZONES[S.loc].map(o=>[o.id,o.n+(o.risk?' ⚠':'')]),z.id,'zone')+'<p class="note" style="margin:6px 0 14px">'+z.d+'.'+(z.risk?_L[1227]:'')+'</p>'+
    _L[1228]+seg(EPO.map((o,i)=>[String(i),o.n+(S.epochs[i]?'':L<o.lvl?_L[1229]+o.lvl:' · '+usd(o.cost)+''),!S.epochs[i]&&(L<o.lvl||S.kr<o.cost)]),String(S.epoch||0),'epoch')+_L[1230]+
    _L[1231]);
@@ -8289,14 +8360,14 @@ function butikAll(){
   const d=DET[S.det],nx=DET[S.det+1];
   let h=_L[1305];
   h+=_L[1306]+d.n+_L[1307]+d.depth+_L[1308]+(d.disc?_L[1309]:_L[1310])+(d.meter?_L[1311]:'')+'.</p>';
-  h+=nx?'<div class="next"><div><b>'+nx.n+_L[1312]+nx.depth+' cm'+(nx.disc&&!d.disc?_L[1313]:'')+(nx.meter&&!d.meter?_L[1314]:'')+'. '+bi("Fynden blir i snitt 6 % mer värda.","Finds are worth 6 % more on average.")+'</p></div>'+(lvSum()<nx.lvl?_L[1315]+nx.lvl+'</span>':'<button class="btn pri" data-act="buydet"'+(S.kr<nx.cost?' disabled':'')+'>'+usd(nx.cost)+'</button>')+'</div>':_L[1316];
+  h+=nx?'<div class="next"><div><b>'+nx.n+_L[1312]+nx.depth+' cm'+(nx.disc&&!d.disc?_L[1313]:'')+(nx.meter&&!d.meter?_L[1314]:'')+'. '+bi("Fynden blir i snitt 6 % mer värda.","Finds are worth 6 % more on average.")+pinShop(S.det+1)+'</p></div>'+(lvSum()<nx.lvl?_L[1315]+nx.lvl+'</span>':'<button class="btn pri" data-act="buydet"'+(S.kr<nx.cost?' disabled':'')+'>'+usd(nx.cost)+'</button>')+'</div>':_L[1316];
   h+='</section>';
   h+=_L[1317]+COILS.map((c,i)=>{
     let r;if(S.coil===i)r=_L[1318];
     else if(S.coils[i])r='<button class="btn small" data-act="usecoil" data-i="'+i+_L[1319];
     else if(lvSum()<c.lvl)r=_L[1315]+c.lvl+'</span>';
     else r='<button class="btn small pri" data-act="buycoil" data-i="'+i+'"'+(S.kr<c.cost?' disabled':'')+'>'+usd(c.cost)+'</button>';
-    return sRow(c.n,c.desc+_L[1320]+c.dm+_L[1321]+c.R+'.',r);
+    return sRow(c.n,c.desc+_L[1320]+c.dm+_L[1321]+c.R+'.'+(S.coils[i]?'':pinShop(S.det,i)),r);
   }).join('')+'</section>';
   h+=_L[1322]+SPADES.map((sp,i)=>{
     let r;if(S.spade===i&&S.spades[i])r=_L[1323];
@@ -8750,6 +8821,11 @@ function act(a,b,e){
     case 'saveq':strSave();if(!$('#sheet').hidden)closeSheet();break;
     case 'strfilm':strFilm();break;
     case 'djlan':djLana();break;
+    case 'djbyt':djByt();break;
+    case 'pinset':pinSet();break;
+    case 'pingo':pinGo(+b.dataset.u);break;
+    case 'pinask':pinAsk(+b.dataset.u);break;
+    case 'pinbort':pinBort(+b.dataset.u);break;
     case 'djkop':closeSheet();S.shop='utr';S.sub='det';showTab('butik');window.scrollTo(0,0);break;
     case 'buynoad':if(S.noad)break;S.noad=1;S.mk+=100;toast(bi("Nu får du belöningen utan att titta. +100 marker.","You now get the rewards without watching. +100 markers."));save();renderView();break;
     case 'buyvault':{const nv=VMODEL[(S.vaultK||0)+1];if(!nv||S.kr<nv.cost)break;S.kr-=nv.cost;S.vaultK=(S.vaultK||0)+1;toast(nv.n+_L[1588]);save();updateHud();renderView();break;}
@@ -8860,15 +8936,15 @@ function act(a,b,e){
     case 'sellcommon':{
       let sum=0,n=0;S.inv.slice().forEach(i=>{const it=ITEMS[i.id];if(!i.vlt&&i.st==='ident'&&it.r===0&&!it.dark&&!musOk(i)){sum+=sellInst(i);n++;}});
       toast(n?_L[1653]+n+_L[1654]+usd(sum)+'.':_L[1655]);save();updateHud();renderView();break;}
-    case 'buydet':{const nx=DET[S.det+1];if(nx&&lvSum()<nx.lvl){toast(_L[1656]+nx.lvl+'.');break;}if(nx&&S.kr>=nx.cost){S.kr-=nx.cost;S.det++;toast(_L[1657]+nx.n+'.');save();updateHud();renderView();}break;}
-    case 'buycoil':{const i=+b.dataset.i,c=COILS[i];if(lvSum()<c.lvl){toast(_L[1656]+c.lvl+'.');break;}if(!S.coils[i]&&S.kr>=c.cost){S.kr-=c.cost;S.coils[i]=1;S.coil=i;toast(c.n+_L[1658]);save();updateHud();renderView();}break;}
+    case 'buydet':{const nx=DET[S.det+1];if(nx&&lvSum()<nx.lvl){toast(_L[1656]+nx.lvl+'.');break;}if(nx&&S.kr>=nx.cost){S.kr-=nx.cost;S.det++;toast(_L[1657]+nx.n+'.'+pinMsg());save();updateHud();renderView();}break;}
+    case 'buycoil':{const i=+b.dataset.i,c=COILS[i];if(lvSum()<c.lvl){toast(_L[1656]+c.lvl+'.');break;}if(!S.coils[i]&&S.kr>=c.cost){S.kr-=c.cost;S.coils[i]=1;S.coil=i;toast(c.n+_L[1658]+pinMsg());save();updateHud();renderView();}break;}
     case 'usecoil':{const i=+b.dataset.i;if(S.coils[i]){S.coil=i;save();renderView();}break;}
     case 'buygear':if(buyGear(b.dataset.g)){toast(GEAR[b.dataset.g].n+_L[1659]);save();updateHud();renderView();}break;
     case 'buykit':{
       const k=KITS.filter(x=>x.id===b.dataset.k)[0],c=kitCost(k);
       if(k&&k.coil!==undefined&&!S.coils[k.coil]&&lvSum()<COILS[k.coil].lvl){toast(_L[1656]+COILS[k.coil].lvl+'.');break;}
       if(k&&k.g.indexOf('spade')>=0&&lvSum()<9){toast(_L[1660]);break;}
-      if(k&&c>0&&S.kr>=c){S.kr-=c;k.g.forEach(g=>{S.gear[g]=1;});if(k.coil!==undefined){S.coils[k.coil]=1;S.coil=k.coil;}toast(k.n+_L[1659]);save();updateHud();renderView();}break;}
+      if(k&&c>0&&S.kr>=c){S.kr-=c;k.g.forEach(g=>{S.gear[g]=1;});if(k.coil!==undefined){S.coils[k.coil]=1;S.coil=k.coil;}toast(k.n+_L[1659]+pinMsg());save();updateHud();renderView();}break;}
     case 'buybook':{const k=b.dataset.b,bk=BOOKS[k];if(bk&&!S.books[k]&&S.kr>=bk.cost){S.kr-=bk.cost;S.books[k]=1;toast(bk.n+_L[1659]);save();updateHud();renderView();}break;}
     case 'buybatmk':{const q=Math.max(1,Math.min(+($('#batq')||{value:1}).value||1,Math.floor(S.mk/8)));if(S.mk>=8*q){S.mk-=8*q;S.bat+=q;toast(q+(q>1?_L[1661]:_L[1662])+_L[1663]);save();updateHud();renderView();}break;}
     case 'fullen':if(S.mk>=15&&S.en<MAX){S.mk-=15;S.en=MAX;S.lastT=Date.now();toast(_L[1664]);save();updateHud();renderView();}break;
