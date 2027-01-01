@@ -225,6 +225,7 @@ body.sok{padding-bottom:calc(66px + env(safe-area-inset-bottom,0px))}
 .npd,.npn{padding:12px 0;border-bottom:1px solid #b9a67c}.npl{display:block;font:600 calc(13px*var(--fs,1))/1.3 'IBM Plex Sans',system-ui,sans-serif;color:#7a3a22;margin-bottom:4px}.card.np .npd p+p{margin-top:5px}.card.np .npn p+p{margin-top:6px}
 .card.np .btn{margin-top:12px;font-family:'IBM Plex Sans',Inter,system-ui,sans-serif}.card.np .btn:not(.pri){background:#2a2116;color:#f4ead6;border-color:#2a2116}
 /* Väskans rader */
+#view .btnrow+.row.bag,#view .btn.wide+.row.bag{margin-top:10px}.btn.smb{display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.2}.smb small{display:block;margin-top:2px;font:500 calc(11.5px*var(--fs,1))/1.2 var(--f-body);color:var(--dust)}.smb .mt1+.mt1{margin-left:7px}
 .row.bag{grid-template-columns:minmax(0,1fr) auto;padding:7px 0}.bgi{display:grid;grid-template-columns:56px minmax(0,1fr);gap:10px;align-items:center;min-width:0;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left}button.bgi{cursor:pointer}.bgi .ic,.bgi .rn,.bgi .rs,.bgi .rt{display:block}.row.bag .acts{display:flex;flex-direction:column;gap:5px;align-items:stretch}
 /* Menyer: filter, tillbakaknapp, frågetecken och nästa mål */
 .vft{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:8px 0 12px}.vft button{position:relative;display:grid;justify-items:center;align-content:center;gap:1px;min-height:58px;padding:5px 2px;border:1px solid var(--line);border-radius:6px;background:var(--soil2);color:var(--bone);font:500 calc(12px*var(--fh,1))/1.15 var(--f-body);cursor:pointer;min-width:0;overflow-wrap:anywhere}.vft b{font:600 calc(17px*var(--fh,1))/1.15 var(--f-mono);color:var(--brass)}.vft .z{opacity:.5}.vft [aria-pressed=true]{border-color:var(--verd);background:var(--vsoft)}.vft .dotb{position:absolute;right:5px;top:5px;margin:0}
@@ -2024,7 +2025,7 @@ const gIdx=sc=>GLAB.findIndex(g=>sc<g[0]);
 const gMult=sc=>0.35+Math.pow(sc/70,1.6)*2.6;
 const GRADE_COST=150,GRADE_SEC=90,GRADE_LVL=2;
 const gradeCost=()=>hasPerk('pincett')?75:150;
-const BATH=8*60000,batHeat=()=>Math.max(0,(S.batH||0)-(Date.now()-(S.batT||0))/BATH),batPrice=()=>Math.round((230+Math.min(lvSum(),30)*15)*Math.pow(1.35,batHeat())/10)*10,VER='77';
+const BATH=8*60000,batHeat=()=>Math.max(0,(S.batH||0)-(Date.now()-(S.batT||0))/BATH),batPrice=()=>Math.round((230+Math.min(lvSum(),30)*15)*Math.pow(1.35,batHeat())/10)*10,VER='78';
 const STF={dirty:0.15,clean:0.35,lab:0.35,ident:1};
 const DET=[
   {n:_L[12],cost:0,depth:14,disc:false,meter:false,lvl:1,gb:0},
@@ -4819,10 +4820,11 @@ function bagRow(inst){
   if(st==='lab')acts+=adBtn('l',inst.u);if(st==='ident'&&inst.gst)acts+=adBtn('g',inst.u);
   if(st==='lab')acts+='<button class="btn small" data-act="speed" data-u="'+inst.u+_L[599]+inst.u+'">'+labCost(inst)+'</span> mk</button>';
   if(st==='ident'&&it.trace&&!inst.gst&&!inst.vlt&&inst.tr!==2)acts+='<button class="btn small" data-act="trace" data-u="'+inst.u+'">'+(inst.tr===1?_L[600]:_L[601]+usd(TRACE_COST))+'</button>';
-  if(st==='ident'&&!inst.gst&&wanted(inst.id))acts+='<button class="btn small pri" data-act="exhibit" data-id="'+inst.id+_L[602];
+  if(st==='ident'&&!inst.gst&&wanted(inst.id)&&candFor(inst.id)===inst)acts+='<button class="btn small pri" data-act="exhibit" data-id="'+inst.id+_L[602];
   if(it.nosell&&st==='ident')acts+=_L[603];
   else if(isBlack(inst))acts+='<button class="btn small rust" data-act="sell" data-u="'+inst.u+_L[604]+inst.u+'">'+usd(priceOf(inst))+'</b></button>';
   else acts+='<button class="btn small" data-act="sell" data-u="'+inst.u+_L[605]+inst.u+'">'+usd(priceOf(inst))+'</b></button>';
+  if(st==='ident'&&SCRAP[inst.id])sub+='<br><span class="idxs">'+bi("Går att smälta: ","Can be melted: ")+matTxt(SCRAP[inst.id])+'</span>';
   const T=st==='dirty'?['<div class="bgi">','</div>','']:['<button class="bgi" data-act="inspect" data-u="'+inst.u+'" aria-label="'+bi("Granska ","Inspect ")+name+'">','</button>',' ›'];
   return '<div class="row bag">'+T[0]+'<span class="ic">'+iconT(inst,56)+'</span><span class="rt"><span class="rn">'+name+T[2]+'</span><span class="rs">'+sub+'</span></span>'+T[1]+'<div class="acts">'+acts+'</div></div>';
 }
@@ -6374,7 +6376,7 @@ function viewVaska(){
   if(f==='ny'&&skOwn('tool','tvatt')&&dirtyN())h+='<button class="btn pri wide" data-act="cleanall">'+bi("Rengör alla jordiga fynd","Clean all dirty finds")+' ('+dirtyN()+')</button>';
   if(f==='mus'&&L.length>1)h+='<button class="btn pri wide" data-act="exall">'+bi("Ställ ut alla ","Display all ")+L.length+'</button>';
   if(f==='salj'&&L.some(selCan)&&L.length>1)h+='<button class="btn wide" data-act="selon">'+bi("Välj flera att sälja eller gradera","Select several to sell or grade")+'</button>';
-  if(f==='skr'&&L.length)h+='<div class="btnrow">'+'<button class="btn pri" data-act="sellcommon">'+bi("Sälj allt · ","Sell all · ")+sum(L)+'</button>'+(scrapL().length>=3?'<button class="btn" data-act="smelt">'+bi("Smält ","Melt ")+scrapL().length+bi(" till smedjan"," for the forge")+'</button>':'')+'</div>';
+  if(f==='skr'&&L.length)h+='<div class="btnrow">'+'<button class="btn pri" data-act="sellcommon">'+bi("Sälj allt · ","Sell all · ")+sum(L)+'</button>'+(scrapL().length?'<button class="btn smb" data-act="smelt">'+bi("Smält ","Melt ")+scrapL().length+'<small>'+matTxt(scrapL().reduce((g,i)=>{const m=SCRAP[i.id];for(const k in m)g[k]=(g[k]||0)+m[k];return g;},{}))+'</small></button>':'')+'</div>';
   h+=kd;const mx=20+vMore*30;
   return h+(L.length?L.slice(0,mx).map(bagRow).join('')+(L.length>mx?'<button class="btn wide" style="margin-top:10px" data-act="vmore">'+bi("Visa fler","Show more")+' ('+(L.length-mx)+')</button>':''):'<p class="empty">'+bi("Tomt här just nu.","Nothing here right now.")+'</p>');
 }
