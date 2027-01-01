@@ -258,6 +258,7 @@ section.box{position:relative}.hjd{color:var(--dust)}.hjd summary{list-style:non
 .pinb{margin:14px 0}.card>.pinb,.card>.hlk{justify-self:stretch;width:100%;max-width:none;box-sizing:border-box}.pinr{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:8px;padding:9px 0 9px 11px;margin-top:7px;border:1px solid var(--line);border-left:3px solid var(--brass);border-radius:4px}.pinr.ok{border-left-color:var(--verd);background:var(--vsoft)}.pinr b{display:block;font-weight:600;font-size:calc(14px*var(--fs,1))}.pinr small{display:block;margin-top:2px;color:var(--dust);font-size:calc(12.5px*var(--fs,1));line-height:1.35}.pinr.ok small,.pinn{color:var(--verd);font-weight:600}.pinx{grid-column:3;width:40px;height:44px;background:none;border:0;color:var(--dust);font-size:22px;line-height:1}
 @media(max-width:350px){.kslot{padding-left:3px;padding-right:3px;min-width:0}.kslot .kn{font-size:calc(13px*var(--fs,1));overflow-wrap:anywhere}.kslot small{font-size:calc(11px*var(--fs,1))}}
 .qbtn{top:50px;height:34px;font-size:calc(12px*var(--fs,1))}.qbtn[hidden]{display:none}.qbtn.off{border-color:var(--rust);color:#ffb59c}.abi{margin:9px 0 0;padding-left:10px;border-left:2px solid var(--line);color:var(--dust);font-size:calc(13px*var(--fs,1));line-height:1.4}.abi b{display:block;color:var(--bone);font-weight:600}.abi.ny{border-left-color:var(--verd)}.abi.ny b{color:var(--verd)}
+.jkb{border-color:var(--brass)}.jkh{display:grid;grid-template-columns:minmax(0,1fr) 84px;gap:12px;align-items:start}.jkp{display:grid;justify-items:center;gap:3px;text-align:center}.jkp img{width:76px;height:76px;background:var(--soil);border:1px solid var(--line);border-radius:6px}.jkp small{font-size:calc(11.5px*var(--fs,1));line-height:1.2;color:var(--dust)}.jkbar{position:relative;height:14px;margin:14px 7px 6px 0;background:var(--soil);border:1px solid var(--line);border-radius:8px}.jkbar>i{display:block;height:100%;border-radius:7px;background:linear-gradient(90deg,#9c6a1c,var(--brass))}.jkbar>b{position:absolute;top:50%;width:16px;height:16px;margin:-8px 0 0 -8px;box-sizing:border-box;border-radius:50%;background:var(--soil2);border:2px solid var(--line)}.jkbar>b.on{border-color:var(--brass);background:var(--brass)}.jkbar>b.got{border-color:var(--verd);background:var(--verd)}.jkn{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 10px;font-size:calc(12.5px*var(--fs,1));color:var(--dust)}.jkl{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:12px 0 0;padding:0}.jkl li{padding:7px 8px;border:1px solid var(--line);border-radius:4px;font-size:calc(12.5px*var(--fs,1));line-height:1.3;color:var(--dust);overflow-wrap:anywhere}.jkl span{display:block;font-weight:600;color:var(--bone)}.jkl .on{border-color:var(--brass)}.jkl .got{border-color:var(--verd)}.jkl .got span{color:var(--verd)}.jkm{margin:14px 0 10px}.jkm>div:first-child{display:flex;justify-content:space-between;margin-bottom:5px;font-size:calc(13.5px*var(--fs,1))}.jkm small{display:block;margin-top:5px;color:var(--dust);font-size:calc(12.5px*var(--fs,1));line-height:1.35}.jkf{margin:12px 0 0;padding-top:10px;border-top:1px solid var(--line);font:400 calc(14.5px*var(--fs,1))/1.45 var(--f-disp);color:var(--dust)}.kortr{display:grid;place-items:center;width:100%;aspect-ratio:4/5;max-height:62vh;border-radius:6px;background:var(--soil);color:var(--dust);overflow:hidden}.kortr img{width:100%;height:100%;object-fit:contain;-webkit-touch-callout:default;user-select:auto;-webkit-user-select:auto}.kort>*{justify-self:stretch}#kortk{display:grid;gap:8px}#kortk a{text-decoration:none;box-sizing:border-box;display:grid;place-items:center}
 </style></head><body>
 
 
@@ -2013,7 +2014,7 @@ const gIdx=sc=>GLAB.findIndex(g=>sc<g[0]);
 const gMult=sc=>0.35+Math.pow(sc/70,1.6)*2.6;
 const GRADE_COST=150,GRADE_SEC=90,GRADE_LVL=2;
 const gradeCost=()=>hasPerk('pincett')?75:150;
-const BATH=8*60000,batHeat=()=>Math.max(0,(S.batH||0)-(Date.now()-(S.batT||0))/BATH),batPrice=()=>Math.round((230+Math.min(lvSum(),30)*15)*Math.pow(1.35,batHeat())/10)*10,VER='92';
+const BATH=8*60000,batHeat=()=>Math.max(0,(S.batH||0)-(Date.now()-(S.batT||0))/BATH),batPrice=()=>Math.round((230+Math.min(lvSum(),30)*15)*Math.pow(1.35,batHeat())/10)*10,VER='93';
 const STF={dirty:0.15,clean:0.35,lab:0.35,ident:1};
 const DET=[
   {n:_L[12],cost:0,depth:14,disc:false,meter:false,lvl:1,gb:0},
@@ -3922,7 +3923,7 @@ function openHoard(it){
   const near=coins.filter(id=>ITEMS[id].r<=1&&Math.abs(eyOf(id)-y)<=150),fine=ids.filter(id=>ITEMS[id].r===2&&['coin','ring','band','stone','arm','earring','pendant'].indexOf(ITEMS[id].t)>=0),top=coins.filter(id=>ITEMS[id].r===3),any=a=>a[rnd(a.length)],out=[];
   const n=h==='spill'?4+rnd(4):h==='pot'?8+rnd(7):5+rnd(3);
   for(let k=0;k<n;k++){let id=Math.random()<0.55||!near.length?main:any(near);if(h==='pot'&&fine.length&&Math.random()<0.06)id=any(fine);if(h==='chest')id=k===0&&top.length&&Math.random()<0.6?any(top):k<4&&fine.length?any(fine):id;out.push(id);}
-  const got=out.map(id=>{const i={u:S.uid++,id:id,c:rollCond(),st:'ident'};S.inv.push(i);markSeen(id);st('find');if(ITEMS[id].t==='coin')st('coins');if(ITEMS[id].m==='gold')st('gold');if(ITEMS[id].r===3)st('leg');return i;});
+  const got=out.map(id=>{const i={u:S.uid++,id:id,c:rollCond(),st:'ident'};S.inv.push(i);jkAdd(id);markSeen(id);st('find');if(ITEMS[id].t==='coin')st('coins');if(ITEMS[id].m==='gold')st('gold');if(ITEMS[id].r===3)st('leg');return i;});
   if(h!=='spill')markSeen(h==='pot'?'kruka':'kista');
   st('hoard');addXp(h==='chest'?120:h==='pot'?60:25);S.pity=0;const v=got.reduce((a,i)=>a+priceOf(i),0);
   save();updateHud();sfxLand(3);got.forEach((g,k)=>setTimeout(()=>{if(lvl9('f')&&ac)try{note(1200+k*70,ac.currentTime,0.25,0.03,'triangle');}catch(e){}},250+k*130));
@@ -4664,11 +4665,11 @@ function finishDig(it,pre){
     const ins=insured(),comp=ins?Math.round(priceOf(inst)*0.5):0;S.kr+=comp;st('find');addXp(3);
     toast(_L[532]+(comp?_L[533]+usd(comp)+'.':''));save();updateSok();updateHud();return;
   }
-  S.inv.push(inst);addXp(3+def.r*7);st('find');if(def.r>=1)S.nyt=1;if(def.t==='coin')st('coins');if(def.m==='iron')st('iron');if(def.r===3)st('leg');if(def.m==='gold')st('gold');if(isArm(def))st('arms');if(['ring','band','stone','arm','earring','pendant'].indexOf(def.t)>=0)st('jewel');if(S.night)st('night');
+  S.inv.push(inst);const jkp=jkAdd(inst.id);addXp(3+def.r*7);st('find');if(def.r>=1)S.nyt=1;if(def.t==='coin')st('coins');if(def.m==='iron')st('iron');if(def.r===3)st('leg');if(def.m==='gold')st('gold');if(isArm(def))st('arms');if(['ring','band','stone','arm','earring','pendant'].indexOf(def.t)>=0)st('jewel');if(S.night)st('night');
   if(!pre){beep(520);setTimeout(()=>beep(780),130);vibrate([30,40,30]);}
   const near=S.field.items.some(o=>!o.found&&Math.hypot(o.x-it.x,o.y-it.y)<95);
   if(near&&def.r>=1)setTimeout(()=>toast(_L[534]),1500);
-  if(inst.st==='ident'){const nw=markSeen(inst.id);findLabel(it.x,it.y,def,priceOf(inst),[nw?bi("Ny i samlingen","New in the collection"):'',wanted(inst.id)?bi("Passar i museet","Fits the museum"):upgFor(inst)?bi("Finare än det i museet","Finer than the one in the museum"):'',bull?bi("Mitt i prick +4 xp","Bullseye +4 xp"):''].filter(Boolean));}
+  if(inst.st==='ident'){const nw=markSeen(inst.id);findLabel(it.x,it.y,def,priceOf(inst),[nw?bi("Ny i samlingen","New in the collection"):'',wanted(inst.id)?bi("Passar i museet","Fits the museum"):upgFor(inst)?bi("Finare än det i museet","Finer than the one in the museum"):'',bull?bi("Mitt i prick +4 xp","Bullseye +4 xp"):'',jkp?bi("+1 veckans jakt","+1 weekly hunt"):''].filter(Boolean));}
   else findSheet(inst);
   save();updateSok();updateHud();
 }
@@ -6446,7 +6447,7 @@ function styCard(g,o){
 }
 const GRD={dog:' big',sig:' big',tool:' big',spade:' two',sky:' two sc',gard:' two sc',mus:' two sc',tema:' two sc'};
 function stySheet(k,id){
-  const o=styOf(k,id);if(!o)return;const own=skOwn(k,id),sk=skS(),sl=slotOf(k,o),miss=o.c-S.mk,tryOk=k==='dog'&&!own&&!(sk.tried||{})[id]&&!skTry(),nd=k==='acc'&&!hasDog();
+  const o=styOf(k,id);if(!o||(o.j&&!skOwn(k,id)))return;const own=skOwn(k,id),sk=skS(),sl=slotOf(k,o),miss=o.c-S.mk,tryOk=k==='dog'&&!own&&!(sk.tried||{})[id]&&!skTry(),nd=k==='acc'&&!hasDog();
   if(!own&&o.mat){S.husTab='smed';closeSheet();showTab('hus');forgeSheet(k,id);return;}
   if(own){if(k==='tool')return;sk.use[sl]=sk.use[sl]===id?null:id;applyLook();save();renderView();return;}
   openSheet('<div class="card" role="dialog" aria-modal="true" aria-labelledby="ft"><div class="spre'+(k==='sky'||k==='gard'||k==='mus'||k==='tema'?' sc':'')+'">'+styPic(k,o,1)+'</div><h2 id="ft" class="ftitle">'+o.n+'</h2>'+(o.b?'<p class="ftext" style="color:var(--mint)">'+o.b+'.</p>':'')+(o.t?'<p class="ftext">'+o.t+'</p>':'')+'<p class="fval"><b class="brass num">'+o.c+' mk</b>'+' <span class="num" style="color:var(--dust)">'+bi("eller ","or ")+usd(styUsd(o))+'</span>'+'</p>'+
@@ -6458,7 +6459,7 @@ function stySheet(k,id){
    (miss>0&&!APP&&!o.kr?'<button class="btn wide" data-act="tomk">'+bi("Till markerpaketen","Go to the marker packs")+'</button>':'')+
    '<button class="btn wide" data-act="closesheet">'+bi("Inte nu","Not now")+'</button></div>');
 }
-function styBuy(k,id,kr,us){const o=styOf(k,id);if(!o||o.mat||skOwn(k,id)||(us?S.kr<styUsd(o):!kr&&S.mk<o.c)||(k==='acc'&&!hasDog()))return;if(us)S.kr-=styUsd(o);else if(!kr)S.mk-=o.c;const s=skS();s.own[k+'_'+id]=1;if(k!=='tool')s.use[slotOf(k,o)]=id;applyLook();if(k==='dog')s.try=null;sfxLand(2);save();closeSheet();updateHud();renderView();toast(k==='dog'?o.n+bi(" är din! Ni ses på fältet."," is yours! See you in the field."):bi("Köpt: ","Bought: ")+o.n+'.');if(k==='dog')woof();}
+function styBuy(k,id,kr,us){const o=styOf(k,id);if(!o||o.mat||o.j||skOwn(k,id)||(us?S.kr<styUsd(o):!kr&&S.mk<o.c)||(k==='acc'&&!hasDog()))return;if(us)S.kr-=styUsd(o);else if(!kr)S.mk-=o.c;const s=skS();s.own[k+'_'+id]=1;if(k!=='tool')s.use[slotOf(k,o)]=id;applyLook();if(k==='dog')s.try=null;sfxLand(2);save();closeSheet();updateHud();renderView();toast(k==='dog'?o.n+bi(" är din! Ni ses på fältet."," is yours! See you in the field."):bi("Köpt: ","Bought: ")+o.n+'.');if(k==='dog')woof();}
 function dogTry(id){const s=skS();s.tried=s.tried||{};if(s.tried[id]||skTry())return;s.tried[id]=1;s.try={id:id,end:Date.now()+864e5};save();closeSheet();renderView();woof();toast(bi("Hunden väntar på fältet. Du har den i 24 timmar.","The dog is waiting in the field. It's yours for 24 hours."));}
 /* ---- Huset med himmel, trädgård och hund ---- */
 const hdog=(id,ac)=>{if(!id)return '';const a=dogArk(id,ac),z=DSC[id]*11.4;return '<button class="hdog" data-act="woof" data-d="'+id+'" data-ark="'+a.k+'" aria-label="'+bi("Klappa hunden","Pet the dog")+'" style="width:'+z.toFixed(1)+'%;left:'+(11-z/2).toFixed(1)+'%;bottom:'+(2.9-z*0.21).toFixed(1)+'%'+(a.url?';background-image:url('+a.url+')':'')+'"></button>';};
@@ -6700,6 +6701,118 @@ function persSet(k,v){
   if(k==='m')S.pers=pBas(+v);else S.pers=Object.assign({},pers(),{[k]:k==='skagg'||k==='lur'?+v:v});save();persTab();figDraw($('#figs'),{dog:null});
 }
 function persRnd(){const t=a=>a[Math.floor(Math.random()*a.length)],p=pBas(Math.floor(Math.random()*6));PVAL.forEach(q=>{if(!q[3])return;p[q[3]]=t(q[4]);q[2].forEach(z=>{p[z[0]]=t(z[1])[0];});});p.fett=Math.round((Math.random()*2-1)*10)/10;if(MO.MOD[p.m].kv)p.skagg=0;S.pers=p;save();persTab();figDraw($('#figs'),{dog:null});}
+
+/* ================= Veckans jakt: en pool som alla letare fyller tillsammans =================
+   Världens del räknas fram här (jkW) tills riktiga spelare kopplas in. S.jk={w,n,g:{0,1,2}}. Utseendena går bara att få här */
+STY.filter(g=>g.k==='coil')[0].l.push(
+  {id:'gotl',j:1,n:bi("Gotlandssilver","Gotland silver")},{id:'solv',j:1,n:bi("Solvagnen","Sun chariot")},{id:'hox',j:1,n:bi("Hoxne","Hoxne")},{id:'glod',j:1,n:bi("Glöden","Embers")},{id:'nebra',j:1,n:bi("Nebra","Nebra")});
+STY.filter(g=>g.k==='spade')[0].l.push(
+  {id:'berg',j:1,n:bi("Bergsmannens spade","Miner's spade")},{id:'lyd',j:1,n:bi("Myntspaden","Coin spade")},{id:'vsilv',j:1,n:bi("Silverspaden","Silver spade")});
+Object.assign(SPSK,{berg:{h:'#1f1a17',b:'#3c4046',f:1},lyd:{h:'#8a5a2b',b:'#e2b04a',m:1},vsilv:{h:'#2b2f3a',b:'#dfe6ec',d:1}});
+/* m: vad som räknas, k: så många egna som krävs, T: poolen, s: utseendet */
+const JKT=[
+  {m:i=>i.m==='silver',k:30,T:2400000,s:['coil','gotl'],n:bi("Silverveckan","Silver week"),v:bi("silverfynd","silver finds"),f:bi("1999 hittades världens största vikingatida silverskatt vid Spillings på Gotland: 67 kilo, med över 14 000 mynt.","In 1999 the world's largest Viking Age silver hoard was found at Spillings on Gotland: 67 kilos, with more than 14,000 coins.")},
+  {m:i=>i.m==='iron',k:40,T:3200000,s:['spade','berg'],n:bi("Järnveckan","Iron week"),v:bi("järnfynd","iron finds"),f:bi("I Lapphyttan utanför Norberg stod en av Europas äldsta kända masugnar. Den var i gång redan på medeltiden.","Lapphyttan near Norberg in Sweden had one of Europe's oldest known blast furnaces. It was in use as early as the Middle Ages.")},
+  {m:i=>i.m==='bronze'||i.m==='brass',k:30,T:2600000,s:['coil','solv'],n:bi("Bronsveckan","Bronze week"),v:bi("bronsfynd","bronze finds"),f:bi("Solvagnen från Trundholm i Danmark hittades 1902 när en mosse plöjdes för första gången. Den är omkring 3 400 år.","The sun chariot from Trundholm in Denmark was found in 1902 when a bog was ploughed for the first time. It is around 3,400 years old.")},
+  {m:i=>i.t==='coin',k:60,T:4600000,s:['spade','lyd'],n:bi("Myntveckan","Coin week"),v:bi("mynt","coins"),f:bi("De första mynten i vår del av världen slogs i Lydien, i dagens Turkiet, på 600-talet f.Kr.","The first coins in our part of the world were struck in Lydia, in today's Turkey, in the 7th century BC.")},
+  {m:i=>i.r>=1,k:25,T:2100000,s:['coil','hox'],n:bi("Fyndveckan","Treasure week"),v:bi("ovanliga fynd eller bättre","uncommon finds or better"),f:bi("1992 letade Eric Lawes efter en borttappad hammare i Hoxne i England. I stället hittade han omkring 15 000 romerska mynt. Hammaren finns också på British Museum.","In 1992 Eric Lawes was looking for a lost hammer at Hoxne in England. Instead he found around 15,000 Roman coins. The hammer is in the British Museum too.")},
+  {m:i=>i.m==='silver',k:30,T:2400000,s:['spade','vsilv'],n:bi("Silverjakten","The silver hunt"),v:bi("silverfynd","silver finds"),f:bi("1840 hittade arbetare en vikingaskatt vid Cuerdale i England när de lagade en flodbank. Där låg omkring 40 kilo silver.","In 1840 workmen repairing a river bank at Cuerdale in England found a Viking hoard. It held around 40 kilos of silver.")},
+  {m:i=>i.m==='iron',k:40,T:3200000,s:['coil','glod'],n:bi("Smedveckan","Blacksmith week"),v:bi("järnfynd","iron finds"),f:bi("Under järnåldern gjordes järn av rödjord och malm från myrar och sjöar. Smeden eldade med kol i en låg ugn av lera.","In the Iron Age iron was made from red earth and ore from bogs and lakes. The smith burned charcoal in a low furnace of clay.")},
+  {m:i=>i.m==='bronze'||i.m==='brass',k:30,T:2600000,s:['coil','nebra'],n:bi("Stjärnveckan","Star week"),v:bi("bronsfynd","bronze finds"),f:bi("Himmelsskivan från Nebra i Tyskland grävdes upp olagligt 1999 av två män med metalldetektor. Den är en av världens äldsta bilder av himlen.","The sky disc from Nebra in Germany was dug up illegally in 1999 by two men with metal detectors. It is one of the world's oldest images of the sky.")}];
+const JKN=JKT.length,jkNr=w=>Math.round(w/6048e5),jkT=w=>JKT[((jkNr(w)%JKN)+JKN)%JKN],JKG=[1/3,2/3,1];
+const jk=()=>{const w=wkT();if(!S.jk||S.jk.w<w-36e5)jkNy(w);return S.jk;};
+/* Ny vecka: den som var med men glömde hämta får utseendet ändå */
+function jkNy(w){
+  const o=S.jk;S.jk={w:w,n:0,g:{}};if(!o)return;const q=jkT(o.w);
+  if(o.n>=q.k&&!o.g[2]){const had=skOwn(q.s[0],q.s[1]);if(had)S.mk+=5;else skS().own[q.s[0]+'_'+q.s[1]]=1;setTimeout(()=>toast(bi("Förra veckans jakt gav dig: ","Last week's hunt gave you: ")+(had?bi("5 marker","5 markers"):styOf(q.s[0],q.s[1]).n)+'.'),2500);}
+}
+/* Världen: fylls olika fort varje vecka, mest på kvällar, och är alltid full innan söndagen är slut */
+function jkW(t,o){
+  const J=o||jk(),q=jkT(J.w),R=rng("jakt"+J.w),d=5.1+R()*1.5,x=clamp(((t||Date.now())-J.w)/864e5,0,7),h=x%1,y=Math.floor(x)+h-0.11*Math.sin(h*6.2832);
+  const p=clamp(y/d,0,1.25);return{n:Math.min(q.T,Math.floor(q.T*Math.pow(p,0.96))+J.n),f:Math.min(1,Math.pow(p,0.96)+J.n/q.T),l:Math.floor(21000+R()*16000+q.T/95*Math.min(1,p))};
+}
+function jkAdd(id){const J=jk(),q=jkT(J.w);if(!q.m(ITEMS[id]))return 0;J.n++;if(J.n===q.k)setTimeout(()=>toast(bi("Du är med i veckans jakt! Utseendet blir ditt när poolen är full.","You are in on this week's hunt! The look is yours once the pool is full.")),1600);return 1;}
+const jkOk=i=>{const J=jk(),q=jkT(J.w);return !J.g[i]&&jkW().f>=JKG[i]&&J.n>=(i===2?q.k:1);},jkDot=()=>S.home?[0,1,2].filter(jkOk).length:0;
+function jkGet(){
+  const J=jk(),q=jkT(J.w),u=[];
+  if(jkOk(0)){J.g[0]=1;S.en+=20;u.push(bi("20 energi","20 energy"));}if(jkOk(1)){J.g[1]=1;S.bat++;u.push(bi("1 batteri","1 battery"));}
+  if(jkOk(2)){J.g[2]=1;if(skOwn(q.s[0],q.s[1])){S.mk+=5;u.push(bi("5 marker","5 markers"));}else{skS().own[q.s[0]+'_'+q.s[1]]=1;skS().use[q.s[0]]=q.s[1];applyLook();u.push(styOf(q.s[0],q.s[1]).n);}}
+  if(!u.length)return;sfxLand(u.length>1||J.g[2]?3:1);save();updateHud();renderTabs();renderView();toast(bi("Veckans jakt: ","This week's hunt: ")+u.join(', ')+'.');
+}
+function jkBox(){
+  const J=jk(),q=jkT(J.w),W=jkW(),o=styOf(q.s[0],q.s[1]),own=skOwn(q.s[0],q.s[1])&&!J.g[2],full=W.f>=1,me=J.n>=q.k,pc=W.f*100,n=jkDot();
+  const G=[bi("20 energi","20 energy"),bi("1 batteri","1 battery"),own?bi("5 marker","5 markers"):o.n];
+  return '<section class="box jkb"><div class="jkh"><div><span class="lbl">'+bi("Veckans jakt · hela världen","This week's hunt · worldwide")+'</span><div class="bt">'+q.n+'</div><p class="note" style="margin:0">'+(full?bi("Poolen är full!","The pool is full!"):bi("Alla letare samlar ","All detectorists are collecting ")+q.v+bi(" tillsammans."," together."))+' '+bi("Ny jakt om ","New hunt in ")+untilTxt(true)+'.</p></div><div class="jkp"><img src="'+styImg(q.s[0],q.s[1])+'" alt=""><small>'+o.n+'</small></div></div>'+
+   '<div class="jkbar" role="img" aria-label="'+Math.floor(pc)+' %"><i style="width:'+Math.max(1.5,pc).toFixed(1)+'%"></i>'+JKG.map((g,i)=>'<b class="'+(J.g[i]?'got':W.f>=g?'on':'')+'" style="left:'+(g*100).toFixed(1)+'%"></b>').join('')+'</div><div class="jkn"><span class="num">'+fmt(W.n)+bi(" av "," of ")+fmt(q.T)+'</span><span>'+fmt(W.l)+bi(" letare med"," taking part")+'</span></div>'+
+   '<ol class="jkl">'+G.map((t,i)=>'<li class="'+(J.g[i]?'got':W.f>=JKG[i]?'on':'')+'"><span>'+['⅓','⅔',bi("Full","Full")][i]+'</span>'+t+'</li>').join('')+'</ol>'+
+   '<div class="jkm"><div><span>'+bi("Ditt bidrag","Your share")+'</span><b class="num">'+J.n+(me?'':' / '+q.k)+'</b></div><div class="progress"><i style="width:'+Math.min(100,J.n/q.k*100)+'%"></i></div><small>'+(me?(J.g[2]?bi("Utseendet är ditt.","The look is yours."):bi("Du är med. Utseendet blir ditt när poolen är full.","You're in. The look is yours once the pool is full.")):bi("Hitta ","Find ")+(q.k-J.n)+bi(" till så är utseendet ditt när poolen fylls."," more and the look is yours once the pool fills."))+'</small></div>'+
+   (n?'<button class="btn pri wide" data-act="jkget">'+bi("Hämta belöning","Claim reward")+'</button>':'')+'<p class="jkf">'+q.f+'</p></section>';
+}
+/* ---- Jaktens utseenden på spolen ---- */
+const coilSkin0=coilSkin;
+coilSkin=function(x,k,pr,ts){
+  const ring=(r,w,c)=>{x.strokeStyle=c;x.lineWidth=w;x.beginPath();x.arc(0,0,r,0,7);x.stroke();},disc=c=>{x.fillStyle=c;x.beginPath();x.arc(0,0,pr,0,7);x.fill();},R=pr+2.6,T=6.2832;
+  if(k==='gotl'){disc('#1b2026');ring(R+0.4,7,'#3b434c');ring(R+0.4,5.4,'#aeb9c3');for(let i=0;i<22;i++){const a=i/22*T;x.strokeStyle=i%2?'#f4f8fb':'#6f7b87';x.lineWidth=1.5;x.beginPath();x.moveTo(Math.cos(a)*(R-2),Math.sin(a)*(R-2));x.lineTo(Math.cos(a+0.2)*(R+2.8),Math.sin(a+0.2)*(R+2.8));x.stroke();}}
+  else if(k==='solv'){disc('#3a1f0c');ring(R+0.4,7,'#5b3312');ring(R+0.4,5.4,'#d08a3e');const o=ts/5200;for(let i=0;i<12;i++){const a=i/12*T+o;x.strokeStyle='#ffe0a0';x.lineWidth=0.9;x.beginPath();x.arc(Math.cos(a)*(R+0.4),Math.sin(a)*(R+0.4),1.7,0,5);x.stroke();}x.strokeStyle='rgba(255,206,120,.55)';x.lineWidth=0.8;for(let i=0;i<12;i++){const a=i/12*T+o;x.beginPath();x.moveTo(Math.cos(a)*pr*0.45,Math.sin(a)*pr*0.45);x.lineTo(Math.cos(a)*pr*0.8,Math.sin(a)*pr*0.8);x.stroke();}}
+  else if(k==='hox'){disc('#2a1508');ring(R+0.4,7.2,'#6b4410');ring(R+0.4,5.6,'#e8b84c');ring(R+2.4,0.8,'#fff0b8');ring(R-1.7,0.8,'#9c6a1c');['#b3202c','#1f6fb0','#1f9a5c'].forEach((c,j)=>{for(let i=0;i<4;i++){const a=(i*3+j)/12*T;x.fillStyle='#4a2c08';x.beginPath();x.arc(Math.cos(a)*(R+0.4),Math.sin(a)*(R+0.4),2.2,0,7);x.fill();x.fillStyle=c;x.beginPath();x.arc(Math.cos(a)*(R+0.4),Math.sin(a)*(R+0.4),1.6,0,7);x.fill();x.fillStyle='rgba(255,255,255,.8)';x.beginPath();x.arc(Math.cos(a)*(R+0.4)-0.5,Math.sin(a)*(R+0.4)-0.5,0.5,0,7);x.fill();}});}
+  else if(k==='glod'){disc('#140a06');ring(R+0.4,7,'#1d1512');for(let i=0;i<30;i++){const a=i/30*T,g=0.5+0.5*Math.sin(ts/420+hash2(i,3,2)*9);x.strokeStyle='hsl('+(12+26*g)+',95%,'+(26+34*g)+'%)';x.lineWidth=2+2.6*hash2(i,1,2);x.beginPath();x.arc(0,0,R+0.4,a,a+T/30*0.8);x.stroke();}x.globalAlpha=0.25+0.12*Math.sin(ts/500);ring(R+3.4,2.6,'#ff7a30');x.globalAlpha=1;}
+  else if(k==='nebra'){disc('#12322f');ring(R+0.4,7.2,'#1d4a44');ring(R+0.4,5.6,'#2f7a6d');for(let i=0;i<14;i++){const a=i/14*T+0.1;x.fillStyle='#f2c85a';x.beginPath();x.arc(Math.cos(a)*(R+0.4),Math.sin(a)*(R+0.4),0.7+0.7*hash2(i,2,7),0,7);x.fill();}x.fillStyle='#f2c85a';x.beginPath();x.arc(-pr*0.34,0,pr*0.24,0,7);x.fill();x.beginPath();x.arc(pr*0.34,0,pr*0.27,0,7);x.fill();x.fillStyle='#12322f';x.beginPath();x.arc(pr*0.45,-pr*0.06,pr*0.24,0,7);x.fill();}
+  else coilSkin0(x,k,pr,ts);
+};
+
+/* ================= Fyndkortet: en bild i format 4:5 att dela eller spara ================= */
+const KW=1080,KH=1350;let kortB=null,kortU='';
+function kRader(x,t,w){const o=[];String(t).split(' ').forEach(d=>{const l=o.length-1;if(l>=0&&x.measureText(o[l]+' '+d).width<=w)o[l]+=' '+d;else o.push(d);});return o;}
+/* Kortets text: det märkliga om man har öppnat det, annars vem eller vad det är */
+function kortTxt(i){
+  const e=EN?1:0,y=hTyp(i);if(y==='p'){const k=HID[i.id],q=HPE[k],o=hLv(i)>2?(HOD[k]?k==='k12'?bi("Han sköts i en löpgrav i Norge 1718. Länge misstänkte många att skottet kom från hans egna led. 2022 drog finska forskare slutsatsen att det troligen var en järnkula från fästningen, omkring 200 meter bort.","He was shot in a trench in Norway in 1718. Many long suspected that the shot came from his own ranks. In 2022 Finnish scientists concluded that it was probably an iron ball from the fortress, about 200 metres away."):HOD[k][e]:q[6][e]):'';return{h:q[0][e]===ITEMS[i.id].n?'':q[0][e]+', '+hYr(q[1]),t:o||q[3][e]+' '+q[4][e]};}
+  const f=y&&hFak(i.id);return{h:'',t:f?f[e]:ITEMS[i.id].f||''};
+}
+/* Fyndet i 3D om det går, annars den färdiga bilden */
+function kortFynd(i,cb){
+  let k=0,done=0;const slut=c=>{if(!done){done=1;cb(c);}},reserv=()=>{const im=new Image();im.onload=()=>slut(im);im.onerror=()=>slut(null);const d=document.createElement('div');d.innerHTML=iconT(i,240).replace(/ data-g3="[^"]*"/,'');const s=d.querySelector('img');if(s)im.src=s.src;else slut(null);};
+  const go=()=>{if(done)return;if(k++>70)return reserv();try{const v=g3V(i),r=gl3()&&gDraw(i,{px:900,rx:v[0],ry:v[1],rz:v[3]||0,zf:1,z:v[2],again:()=>setTimeout(go,50)});if(r===true){const c=mkCv(900);c.getContext('2d').drawImage(G3.c,0,0);return slut(c);}if(r===false)return reserv();}catch(e){reserv();}};go();setTimeout(reserv,6000);
+}
+function kortRita(i,im){
+  const c=document.createElement('canvas');c.width=KW;c.height=KH;const x=c.getContext('2d'),it=ITEMS[i.id],R=RAR[it.r],css=getComputedStyle(document.documentElement),D=css.getPropertyValue('--f-disp')||'serif',B=css.getPropertyValue('--f-body')||'sans-serif',rc=({0:'#b9a98a',1:'#7fd0b8',2:'#e2b04a',3:'#ff9d6a'})[it.r]||'#e2b04a',seed=i.u%997;
+  /* Jordlager i skymning med en varm sol bakom fyndet */
+  let g=x.createLinearGradient(0,0,0,KH);g.addColorStop(0,'#2b1d12');g.addColorStop(0.42,'#3a2614');g.addColorStop(0.72,'#1d130b');g.addColorStop(1,'#120c07');x.fillStyle=g;x.fillRect(0,0,KW,KH);
+  for(let l=0;l<7;l++){const y0=120+l*112;x.fillStyle=l%2?'rgba(120,82,44,.10)':'rgba(10,6,3,.16)';x.beginPath();x.moveTo(0,y0);for(let a=0;a<=KW;a+=40)x.lineTo(a,y0+18*Math.sin(a/170+l*1.9+seed)+9*Math.sin(a/61+l));x.lineTo(KW,y0+96);x.lineTo(0,y0+96);x.fill();}
+  const Rn=rng('kort'+i.u);for(let k=0;k<150;k++){x.fillStyle='rgba('+(150+Rn()*70|0)+','+(115+Rn()*50|0)+','+(75+Rn()*40|0)+','+(0.08+Rn()*0.2).toFixed(2)+')';x.beginPath();x.ellipse(Rn()*KW,Rn()*880,1.5+Rn()*6,1+Rn()*4,Rn()*3,0,7);x.fill();}
+  g=x.createRadialGradient(KW/2,440,40,KW/2,440,520);g.addColorStop(0,'rgba(255,205,120,.62)');g.addColorStop(0.45,'rgba(226,150,62,.26)');g.addColorStop(1,'rgba(226,150,62,0)');x.fillStyle=g;x.fillRect(0,0,KW,980);
+  if(im){x.save();x.shadowColor='rgba(0,0,0,.6)';x.shadowBlur=46;x.shadowOffsetY=30;const s=720;x.drawImage(im,(KW-s)/2,84,s,s);x.restore();}
+  /* Textrutan */
+  g=x.createLinearGradient(0,760,0,KH);g.addColorStop(0,'rgba(15,10,6,0)');g.addColorStop(0.16,'rgba(15,10,6,.86)');g.addColorStop(1,'rgba(12,8,5,.97)');x.fillStyle=g;x.fillRect(0,760,KW,KH-760);
+  x.textBaseline='alphabetic';x.textAlign='left';
+  x.font='600 30px '+B;const rt=R.n.toUpperCase(),rw=x.measureText(rt).width+44;x.fillStyle='rgba(15,10,6,.72)';x.strokeStyle=rc;x.lineWidth=2.5;x.beginPath();x.rect(60,60,rw,58);x.fill();x.stroke();x.fillStyle=rc;x.fillText(rt,82,100);
+  if(i.g!==undefined){x.textAlign='right';x.fillStyle='rgba(15,10,6,.72)';x.strokeStyle='#e2b04a';x.fillRect(KW-60-190,60,190,122);x.strokeRect(KW-60-190,60,190,122);x.textAlign='center';x.fillStyle='#ffe2a0';x.font='700 62px '+B;x.fillText(i.g,KW-155,122);x.font='500 24px '+B;x.fillStyle='#cdbb98';x.fillText(bi("av 70","of 70"),KW-155,160);x.textAlign='left';}
+  let sz=84;x.font='italic 500 '+sz+'px '+D;let L=kRader(x,it.n,KW-120);while((L.length>2||L.some(r=>x.measureText(r).width>KW-120))&&sz>44){sz-=4;x.font='italic 500 '+sz+'px '+D;L=kRader(x,it.n,KW-120);}
+  const q=kortTxt(i);let y=L.length>1?868:900;x.fillStyle='#f6ecd6';L.forEach((r,k)=>x.fillText(r,60,y+k*sz*1.02));y+=(L.length-1)*sz*1.02+50;
+  x.font='500 32px '+B;x.fillStyle='#d9b45c';const un=[i.y?String(i.y):it.era,q.h].filter(Boolean).join(' · ');kRader(x,un,KW-120).slice(0,2).forEach(r=>{x.fillText(r,60,y);y+=42;});
+  /* Så många hela meningar som får plats, och aldrig en fråga sist */
+  x.font='400 37px '+D;y+=14;const pl=Math.max(1,Math.floor((1222-y)/50)),M=String(q.t).replace(/\n/g,' ').match(/[^.!?]+[.!?]+(\s|$)/g)||[q.t];let T=[],u='';for(const m of M){const r=kRader(x,(u+m).trim(),KW-120);if(r.length>pl)break;u+=m;T=r;}
+  while(/\?\s*$/.test(u)){u=u.replace(/[^.!?]+\?\s*$/,'');T=u.trim()?kRader(x,u.trim(),KW-120):[];if(!u.trim())break;}
+  x.fillStyle='#e6dabf';T.forEach(r=>{x.fillText(r,60,y+18);y+=50;});
+  x.strokeStyle='rgba(226,176,74,.4)';x.lineWidth=2;x.beginPath();x.moveTo(60,1248);x.lineTo(KW-60,1248);x.stroke();
+  x.font='500 28px '+B;x.fillStyle='#cdbb98';let by=bi("Hittat av ","Found by ")+(i.by||S.tag||bi("en skattletare","a treasure hunter"))+(i.at?' · '+new Date(i.at).toLocaleDateString(LOCALE,{day:'numeric',month:'short',year:'numeric'}):'');while(x.measureText(by).width>560&&by.length>10)by=by.slice(0,-2);x.fillText(by,60,1302);
+  x.textAlign='right';x.font='italic 500 44px '+D;x.fillStyle='#f6ecd6';x.fillText('Beep Happens',KW-60,1296);x.font='500 22px '+B;x.fillStyle='#b5a688';x.fillText(bi("ett spel om metalldetektor","a metal detecting game"),KW-60,1326);
+  return c;
+}
+function kortSheet(u){
+  const i=S.inv.filter(z=>z.u===u)[0];if(!i||i.st!=='ident')return;kortB=null;
+  openSheet('<div class="card kort" role="dialog" aria-modal="true" aria-labelledby="ft"><h2 id="ft" class="ftitle">'+bi("Ditt fyndkort","Your find card")+'</h2><div class="kortr" id="kortr"><span>'+bi("Ritar kortet …","Drawing the card …")+'</span></div><div id="kortk"></div><button class="btn wide" data-focus data-act="inspect" data-u="'+u+'">'+bi("Tillbaka","Back")+'</button></div>');view3d=null;
+  const fn=()=>kortFynd(i,im=>{
+    const r=$('#kortr');if(!r)return;const c=kortRita(i,im);c.toBlob(b=>{
+      const r2=$('#kortr');if(!b||!r2)return;kortB=b;if(kortU)URL.revokeObjectURL(kortU);kortU=URL.createObjectURL(b);const im2=new Image();im2.src=kortU;im2.alt=ITEMS[i.id].n;r2.replaceChildren(im2);
+      const f=kortFil(u);$('#kortk').innerHTML=(f?'<button class="btn pri wide" data-act="kortdela" data-u="'+u+'">'+bi("Dela","Share")+'</button>':'<a class="btn pri wide" download="beep-happens-'+i.id+'.jpg" href="'+kortU+'">'+bi("Spara bilden","Save the picture")+'</a>')+'<p class="note" style="margin:0;text-align:center">'+bi("Du kan också hålla fingret på bilden för att spara den.","You can also press and hold the picture to save it.")+'</p>';st('kort');save();
+    },'image/jpeg',0.9);});
+  setTimeout(()=>{const F=document.fonts;if(F&&F.load)Promise.race([Promise.all([F.load("italic 500 60px Newsreader"),F.load("600 30px 'IBM Plex Sans'")]),new Promise(z=>setTimeout(z,1200))]).then(fn,fn);else fn();},60);
+}
+function kortFil(u){try{const i=S.inv.filter(z=>z.u===u)[0],f=new File([kortB],'beep-happens-'+i.id+'.jpg',{type:'image/jpeg'});return navigator.canShare&&navigator.canShare({files:[f]})?f:null;}catch(e){return null;}}
+function kortDela(u){
+  const f=kortFil(u),i=S.inv.filter(z=>z.u===u)[0];if(!f||!i)return;
+  navigator.share({files:[f],title:'Beep Happens',text:bi("Jag hittade ","I found: ")+(EN?ITEMS[i.id].n:lc(ITEMS[i.id].n))+bi(" i Beep Happens! "," in Beep Happens! ")+'https://karlssoneric95-gif.github.io/beep-happens/'}).then(()=>{st('delat');save();}).catch(e=>{if(e&&e.name==='AbortError')return;const k=$('#kortk');if(k)k.innerHTML='<a class="btn pri wide" download="beep-happens.jpg" href="'+kortU+'">'+bi("Spara bilden","Save the picture")+'</a>';});
+}
 
 /* ================= Detektorernas förmågor: tysta järn (Sökare 500), form (Sökare 700), dubbelsignal (Djupsökare XT) ================= */
 const kanT=()=>S.det>=1,kanF=()=>S.det>=2,kanD=()=>S.det>=3,tyst=()=>!!S.quiet&&kanT();
@@ -6976,7 +7089,7 @@ function shopSec(ids){
   const all=butikAll(),cut=all.indexOf('<p class="note fine">'),P={};all.slice(0,cut<0?all.length:cut).split(/(?=<section class="box")/).forEach(x=>{const m=x.match(/^<section class="box"[^>]*data-s="([a-z]+)"/);if(m)P[m[1]]=x;});
   return ids.map(k=>{const p=P[k]||'';let lock=0;const rows=p.split(/(?=<div class="row two">)/),keep=rows.filter((r,i)=>{if(!i||!LVRE2.test(r))return true;lock++;return lock<=1;});return lock>1?keep.join('').replace(/<\/section>\s*$/,'')+'<p class="note" style="margin:8px 0 0">'+(lock-1)+bi(" till låses upp på högre nivå."," more unlock at a higher level.")+'</p></section>':p;}).join('');
 }
-const styBox=(ks,kort)=>STY.filter(g=>ks.indexOf(g.k)>=0).map(g=>'<section class="box"><span class="lbl">'+g.n+'</span>'+(g.d&&!kort?'<p class="note" style="margin:4px 0 0">'+g.d+'</p>':'')+'<div class="sgrid'+(GRD[g.k]||'')+'">'+g.l.map(o=>styCard(g,o)).join('')+'</div></section>').join('');
+const styBox=(ks,kort)=>STY.filter(g=>ks.indexOf(g.k)>=0).map(g=>'<section class="box"><span class="lbl">'+g.n+'</span>'+(g.d&&!kort?'<p class="note" style="margin:4px 0 0">'+g.d+'</p>':'')+'<div class="sgrid'+(GRD[g.k]||'')+'">'+g.l.filter(o=>!o.j||skOwn(g.k,o.id)).map(o=>styCard(g,o)).join('')+'</div></section>').join('');
 const mkLine=()=>'<p class="mkl">'+bi("Du har ","You have ")+'<b>'+S.mk+bi(" marker"," markers")+'</b>'+bi(" och "," and ")+'<b>'+usd(S.kr)+'</b></p>';
 const USUB={det:bi("Detektor","Detector"),spade:bi("Spade","Spade"),hund:bi("Hund","Dog"),sig:bi("Hjälm, medalj och bälte","Helmet, medal and belt"),bok:bi("Böcker","Books"),mer:bi("Övrigt","More gear")};
 function viewButik(){
@@ -8017,7 +8130,7 @@ Object.assign(HPE,{
   com:[["Commodus","Commodus"],"161–192 e.Kr.",31,["Marcus Aurelius son. Kejsaren som ville vara gladiator.","Son of Marcus Aurelius. The emperor who wanted to be a gladiator."],["Han lämnade styret till andra och slogs på arenan, där ingen vågade vinna. Han klädde sig i lejonskinn och sa att han var Hercules.","He left the ruling to others and fought in the arena, where nobody dared to win. He dressed in a lion skin and said he was Hercules."],["På nyårsafton 192 ströps han av sin egen brottningstränare.","On New Year's Eve 192 he was strangled by his own wrestling coach."],["Han döpte om alla tolv månaderna efter sig själv, och Rom med. Filmen Gladiator handlar om honom, men slutet är påhittat.","He renamed all twelve months after himself, and Rome too. The film Gladiator is about him, but the ending is made up."]],
   sev:[["Septimius Severus","Septimius Severus"],"145–211 e.Kr.",65,["Född i Libyen. Den förste kejsaren från Afrika.","Born in Libya. The first emperor from Africa."],["Han vann ett inbördeskrig mot fyra andra och styrde med armén i ryggen. Soldaterna fick mer i lön, och silvret i mynten blev sämre.","He won a civil war against his rivals and ruled with the army behind him. The soldiers got more pay, and the silver in the coins got worse."],["Han dog i York i England den 4 februari 211.","He died in York in England on 4 February 211."],["Hans sista råd till sönerna: håll sams, gör soldaterna rika och strunta i alla andra. Den ene sonen mördade den andre samma år.","His last advice to his sons: get along, make the soldiers rich and ignore everyone else. One son murdered the other that same year."]],
   jdo:[["Julia Domna","Julia Domna"],"omkring 160–217 e.Kr.",0,["Från Emesa i Syrien. Gift med Septimius Severus.","From Emesa in Syria. Married to Septimius Severus."],["Hon samlade filosofer och läkare omkring sig och följde med i fält. När hennes son Caracalla krigade skötte hon kejsarens brev.","She gathered philosophers and doctors around her and followed the army. When her son Caracalla was at war she handled the emperor's letters."],["Hon dog år 217, kort efter att Caracalla mördats.","She died in AD 217, shortly after Caracalla was murdered."],["Hon kallade sönerna till ett möte för att försona dem. Caracallas män dödade Geta i hennes armar, och hon förbjöds att gråta.","She called her sons to a meeting to make peace between them. Caracalla's men killed Geta in her arms, and she was forbidden to weep."],'o'],
-  car:[["Caracalla","Caracalla"],"188–217 e.Kr.",29,["Kejsaren som mördade sin bror och lät hugga bort hans namn.","The emperor who murdered his brother and had his name cut away."],["År 212 gav han nästan alla fria i riket medborgarskap, mest för att fler skulle betala skatt. Han hittade också på myntet antoninian, som gällde som två denarer men bara innehöll silver för en och en halv.","In 212 he gave citizenship to almost everyone free in the empire, mostly so that more people would pay tax. He also invented the antoninianus, which counted as two denarii but held silver for only one and a half."],["Han dödades av en av sina egna vakter vid en väg i Turkiet den 8 april 217, när han hade stannat för att kissa.","He was killed by one of his own guards beside a road in Turkey on 8 April 217, when he had stopped to relieve himself."],["Caracalla var ett öknamn efter en lång gallisk kappa som han alltid bar. Hans badhus i Rom är så stort att man ger opera i ruinen.","Caracalla was a nickname from a long Gallic cloak he always wore. His baths in Rome are so large that operas are staged in the ruins."]],
+  gal:[["Gallienus","Gallienus"],"omkring 218–268 e.Kr.",0,["Kejsare när det romerska riket höll på att falla isär.","Emperor when the Roman Empire was falling apart."],["Han styrde med sin far Valerianus från 253. Medan han var kejsare bröt sig Gallien och Palmyra loss, och farsoten härjade. Han byggde upp ett snabbt kavalleri och lät yrkesofficerare leda armén i stället för senatorer.","He ruled with his father Valerian from 253. While he was emperor Gaul and Palmyra broke away, and plague raged. He built up a fast cavalry and let career officers lead the army instead of senators."],["Han mördades av sina egna officerare utanför Milano år 268.","He was murdered by his own officers outside Milan in 268."],["Hans far är den ende romerske kejsare som togs till fånga av en fiende, perserkungen Shapur, år 260. Mynten berättar resten: sorten infördes av Caracalla år 215 med omkring hälften silver. Under Gallienus var det nästan bara koppar med en tunn hinna av silver.","His father is the only Roman emperor captured by an enemy, the Persian king Shapur, in 260. The coins tell the rest: the type was introduced by Caracalla in 215 with about half silver. Under Gallienus it was almost only copper with a thin skin of silver."]],
   gor:[["Gordianus III","Gordian III"],"225–244 e.Kr.",19,["Kejsare som trettonåring, yngst av alla som styrt Rom ensamma.","Emperor at thirteen, the youngest ever to rule Rome alone."],["Andra skötte arbetet, framför allt hans svärfar Timesitheus. Tillsammans drev de tillbaka perserna, tills svärfadern dog.","Others did the work, above all his father-in-law Timesitheus. Together they drove the Persians back, until the father-in-law died."],["Han dog i Irak år 244, nitton år gammal.","He died in Iraq in 244, nineteen years old."],["Romarna skyllde på hans efterträdare Filip. Perserna lät hugga in i en klippa att de hade dödat honom i strid. Någon ljuger.","The Romans blamed his successor Philip. The Persians carved in a cliff that they had killed him in battle. Someone is lying."]],
   fil:[["Filip Araben","Philip the Arab"],"omkring 204–249 e.Kr.",0,["Född i södra Syrien. Kejsare när Rom fyllde tusen år.","Born in southern Syria. Emperor when Rome turned a thousand years old."],["Han köpte fred med perserna och ordnade festen år 248 med lejon, elefanter och flodhästar. Djuren finns på mynten.","He bought peace with the Persians and held the celebration in 248 with lions, elephants and hippos. The animals are on the coins."],["Han förlorade mot sin egen general Decius vid Verona år 249 och dödades.","He lost to his own general Decius at Verona in 249 and was killed."],["Kristna författare påstod senare att han i hemlighet var den förste kristne kejsaren. Ingen vet.","Christian writers later claimed that he was secretly the first Christian emperor. Nobody knows."]],
   cgo:[["Claudius Gothicus","Claudius Gothicus"],"omkring 214–270 e.Kr.",0,["Kejsare i knappt två år, när riket höll på att falla isär.","Emperor for barely two years, when the empire was falling apart."],["Han slog goterna vid Naissus så hårt att de höll sig borta länge. Därav namnet.","He beat the Goths at Naissus so hard that they stayed away for a long time. Hence the name."],["Han dog av pesten år 270. Det var ovanligt, för nästan alla andra på den tiden mördades.","He died of the plague in 270. That was unusual, because almost everyone else at the time was murdered."],["Det sades att han kunde slå ut tänderna på en häst med knytnäven. Altarmynten efter hans död förfalskades så flitigt att kopiorna är fler än originalen.","It was said that he could knock out a horse's teeth with his fist. The altar coins made after his death were forged so eagerly that there are more copies than originals."]],
@@ -8082,9 +8195,9 @@ Object.assign(HPE,{
   mla:[["Magnus Ladulås","Magnus Ladulås"],"omkring 1240–1290",50,["Birger jarls son. Han tog kronan från sin bror Valdemar 1275.","Son of Birger Jarl. He took the crown from his brother Valdemar in 1275."],["Omkring 1280 bestämde han att den som ställde upp med häst och rustning slapp skatt. Så började den svenska adeln.","Around 1280 he decided that anyone who served with horse and armour paid no tax. That was the beginning of the Swedish nobility."],["Han dog på Visingsö den 18 december 1290. Män bar kistan på axlarna till Stockholm.","He died on Visingsö on 18 December 1290. Men carried the coffin on their shoulders to Stockholm."],["Han förbjöd stormän att äta gratis hos bönderna när de reste. Enligt sägnen fick han namnet för att bönderna nu kunde låsa ladan. 2011 öppnades hans grav i Riddarholmskyrkan. Det var inte han som låg där.","He forbade great lords to eat free at the farmers' expense when they travelled. Legend says he got his name because farmers could now lock their barns. In 2011 his tomb in Riddarholm Church was opened. It was not him lying there."]],
   spa:[["Silverflottan","The silver fleet"],bi("1500- till 1700-talen","16th to 18th centuries"),0,["Spanska mynt av silver och guld från Amerika. De gällde över hela världen.","Spanish coins of silver and gold from America. They were good all over the world."],["Berget Potosí i Bolivia var fullt av silver. Hundratusentals tvingades arbeta där, och många dog. Två gånger om året seglade skatterna över Atlanten i konvoj.","The mountain of Potosí in Bolivia was full of silver. Hundreds of thousands were forced to work there, and many died. Twice a year the treasure sailed across the Atlantic in convoy."],["De spanska kolonierna blev fria på 1820-talet. I USA gick mynten att betala med ända till 1857.","The Spanish colonies became free in the 1820s. In the United States the coins could be used until 1857."],["Man delade dem i åtta bitar som en tårta för att få växel. Papegojan på Skattkammarön skriker just det: pieces of eight.","They were cut into eight pieces like a cake to make change. The parrot in Treasure Island screams exactly that: pieces of eight."],'t']
 });
-{const M={cae:'caes',man:'legion',bru:'eidmar',aug:'aug nemaus',agr:'agrippa',tib:'tib',cla:'clquad',nero:'neron',oth:'otho',ves:'vesp',tit:'colos',dom:'domit',nva:'nerva',tra:'traj',had:'hadr',fau:'faust',mar:'marc',com:'comm',sev:'sever',jdo:'jdomna',car:'anton',gor:'gord',fil:'philarb',cgo:'clgot',aul:'aurel',dio:'follis',mxe:'maxent',kon:'solidus vrbs cpolis nummus',mgn:'magnent',jul:'tjurj',vle:'valens',rpg:'denar as sest aureus dupond quadr quinar',rep:'repub victor serrat aesgr',vfa:'siliqua tremis',
+{const M={cae:'caes',man:'legion',bru:'eidmar',aug:'aug nemaus',agr:'agrippa',tib:'tib',cla:'clquad',nero:'neron',oth:'otho',ves:'vesp',tit:'colos',dom:'domit',nva:'nerva',tra:'traj',had:'hadr',fau:'faust',mar:'marc',com:'comm',sev:'sever',jdo:'jdomna',gal:'anton',gor:'gord',fil:'philarb',cgo:'clgot',aul:'aurel',dio:'follis',mxe:'maxent',kon:'vrbs cpolis nummus',mgn:'magnent',jul:'tjurj',vle:'valens',rpg:'denar as sest aureus dupond quadr quinar',rep:'repub victor serrat aesgr',vfa:'siliqua tremis',
  kel:'regenb',bar:'pfmed brakde',hel:'hallerh',fri:'meissgr',gul:'gulden',tal:'reichst thaler',rak:'rechenp',gwi:'polker',fre:'frdor frtal',fw4:'pr1pf silbgr',lud:'bykr',wi1:'pf1 mark1 gold20',wi2:'mark5 gold10 rpf2 rpf5 halvm mark3 jarn5',inf:'notgeld alu50 mark200 rent1',hin:'rm5',bry:'rpf4',zin:'rpf10',ddr:'ddr1',brd:'dm1 brd1 brd50',eur:'eurocent',
- pto:'ptol ptols ptsil ptgold',kle:'kleo',ale:'alex',sal:'ayy',hak:'fatd fatimid',bay:'mamluk',jus:'byzf egbyz',alk:'hyper',ayt:'lyd',kro:'croes',efs:'efes',fok:'foka',ath:'owl',alx:'alexd alext hbronze',dar:'siglos daric',att:'perg',sel:'selev',prv:'provm',kay:'seljuk',meh:'akce',sul:'altin',mur:'osmpara',
+ pto:'ptol ptols ptsil ptgold',kle:'kleo',ale:'alex',sal:'ayy',hak:'fatd fatimid',bay:'mamluk',jus:'solidus byzf egbyz',alk:'hyper',ayt:'lyd',kro:'croes',efs:'efes',fok:'foka',ath:'owl',alx:'alexd alext hbronze',dar:'siglos daric',att:'perg',sel:'selev',prv:'provm',kay:'seljuk',meh:'akce',sul:'altin',mur:'osmpara',
  dir:'dirham',ols:'skot sigtuna',eth:'ethelred',ott:'ottoadel',bir:'brtk',mla:'medpenn',spa:'piece8 escudo',joh:'jo1',f1:'ore2'};
  Object.keys(M).forEach(k=>M[k].split(' ').forEach(id=>{if(ITEMS[id])HID[id]=k;}));}
 /* Sägner från Egypten och Anatolien */
@@ -8624,7 +8737,7 @@ function viewMal(){
   const mp=muPct(),mk0=muStage(mp),mn=MST[mk0+1];
   let h=_L[1548]+(mn?_L[1549]+(EN?mn.n.replace(/^[VTCNW]/,x=>x.toLowerCase()):lc(mn.n)):_L[1550])+_L[1551]+MST[mk0].n+'</span></span><span class="idxv" style="font-size:calc(17px*var(--fs,1))">'+(mn?exN(exOf(),SLOTS)+'/'+Math.ceil(mn.p/100*SLOTS.length):goldN()+'/'+setsOn().length)+'</span></button>'+malTop(tab);
   if(tab==='dag'){
-    h+='<div class="box" style="margin-top:0"><span class="lbl">Streak</span><div class="bt">'+sn+(sn===1?_L[1552]:_L[1553])+_L[1554]+S.streak.best+'.</p>'+strBox()+'</div>';
+    h+=jkBox()+'<div class="box" style="margin-top:0"><span class="lbl">Streak</span><div class="bt">'+sn+(sn===1?_L[1552]:_L[1553])+_L[1554]+S.streak.best+'.</p>'+strBox()+'</div>';
     h+=_L[1555]+untilTxt(false)+'</span></div>'+questRows(S.q.d,S.q.dc);
     h+='<p class="note" style="margin-top:10px">'+bi("Klarar du alla tre får du $250 och 1 marker extra.","Finish all three for an extra $250 and 1 marker.")+'</p>';
     h+=_L[1556]+untilTxt(true)+'</span></div>'+questRows(S.q.w,S.q.wc)+'<div class="sechead"><span class="lbl">'+bi("Uppdrag åt andra","Jobs for others")+'</span></div>'+misHtml();
@@ -8638,7 +8751,7 @@ function checkAch(){
   let nw=null;ACH.forEach(a=>{if(achDone(a)&&!S.achSeen[a.id]){S.achSeen[a.id]=1;nw=a;}});
   if(nw){toast(_L[543]+nw.n+_L[1558]);save();if(S.tab!=='mal')renderTabs();else renderView();}
 }
-const claimable=()=>ACH.filter(a=>achDone(a)&&!(S.ach&&S.ach[a.id])).length+questClaimable();
+const claimable=()=>ACH.filter(a=>achDone(a)&&!(S.ach&&S.ach[a.id])).length+questClaimable()+jkDot();
 function viewAch(){
   if(!S.ach)S.ach={};
   const done=ACH.filter(a=>S.ach[a.id]).length;
@@ -8687,7 +8800,7 @@ function inspectSheet(u){
    '<h2 id="ft" class="ftitle">'+name+'</h2><p class="fmeta">'+(known?it.era+' · ':'')+COND[inst.c].n+_L[1574]+inst.u+'</p>'+(inst.at?_L[1575]+esc(inst.by||_L[1576])+'</b>, '+new Date(inst.at).toLocaleDateString(LOCALE,{day:'numeric',month:'long',year:'numeric'})+(inst.pl?', '+(p=>LOC[p[0]].n+(terrName(p[0],p[1])?', '+lc(terrName(p[0],p[1])):''))(inst.pl.split('/')):'')+'</p>':'')+
    _L[1577]+(gl3()?'<div id="g3s">'+iconT(inst,240).replace(/ data-g3="[^"]*"/,'')+'</div><div id="g3c"></div>':'<div class="c3" id="c3">'+stack(inst)+'</div><div id="glint" style="position:absolute;inset:0;pointer-events:none"></div>')+'</div>'+
    _L[1578]+
-   '<ul class="tr-list">'+traitLines(inst).map(l=>'<li>'+l+'</li>').join('')+'</ul>'+(known?hBtn(inst)+hallHtml(inst)+yrHtml(inst):'')+gt+(known&&it.r>=1&&!it.nosell?chartOf(inst):'')+
+   '<ul class="tr-list">'+traitLines(inst).map(l=>'<li>'+l+'</li>').join('')+'</ul>'+(known?hBtn(inst)+'<button class="btn wide kbt" data-act="kort" data-u="'+u+'">'+bi("Gör ett fyndkort att dela","Make a find card to share")+'</button>'+hallHtml(inst)+yrHtml(inst):'')+gt+(known&&it.r>=1&&!it.nosell?chartOf(inst):'')+
    (known&&CF[inst.id]?_L[1579]+CF[inst.id].d+'</p>':'')+
    (known?(it.saga?'<div class="saga"><span class="lbl">'+bi("Historien","The story")+'</span><p>'+it.saga+'</p></div>':'')+'<p class="ftext">'+it.f+'</p>':'')+acts+'</div></div>');
   bindStage(u);
@@ -8872,6 +8985,9 @@ function act(a,b,e){
     case 'saveq':strSave();if(!$('#sheet').hidden)closeSheet();break;
     case 'strfilm':strFilm();break;
     case 'djlan':djLana();break;
+    case 'jkget':jkGet();break;
+    case 'kort':kortSheet(+b.dataset.u);break;
+    case 'kortdela':kortDela(+b.dataset.u);break;
     case 'djbyt':djByt();break;
     case 'pinset':pinSet();break;
     case 'pingo':pinGo(+b.dataset.u);break;
