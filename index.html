@@ -2014,7 +2014,7 @@ const gIdx=sc=>GLAB.findIndex(g=>sc<g[0]);
 const gMult=sc=>0.35+Math.pow(sc/70,1.6)*2.6;
 const GRADE_COST=150,GRADE_SEC=90,GRADE_LVL=2;
 const gradeCost=()=>hasPerk('pincett')?75:150;
-const BATH=8*60000,batHeat=()=>Math.max(0,(S.batH||0)-(Date.now()-(S.batT||0))/BATH),batPrice=()=>Math.round((230+Math.min(lvSum(),30)*15)*Math.pow(1.35,batHeat())/10)*10,VER='93';
+const BATH=8*60000,batHeat=()=>Math.max(0,(S.batH||0)-(Date.now()-(S.batT||0))/BATH),batPrice=()=>Math.round((230+Math.min(lvSum(),30)*15)*Math.pow(1.35,batHeat())/10)*10,VER='94';
 const STF={dirty:0.15,clean:0.35,lab:0.35,ident:1};
 const DET=[
   {n:_L[12],cost:0,depth:14,disc:false,meter:false,lvl:1,gb:0},
@@ -6794,8 +6794,8 @@ function kortRita(i,im){
   while(/\?\s*$/.test(u)){u=u.replace(/[^.!?]+\?\s*$/,'');T=u.trim()?kRader(x,u.trim(),KW-120):[];if(!u.trim())break;}
   x.fillStyle='#e6dabf';T.forEach(r=>{x.fillText(r,60,y+18);y+=50;});
   x.strokeStyle='rgba(226,176,74,.4)';x.lineWidth=2;x.beginPath();x.moveTo(60,1248);x.lineTo(KW-60,1248);x.stroke();
-  x.font='500 28px '+B;x.fillStyle='#cdbb98';let by=bi("Hittat av ","Found by ")+(i.by||S.tag||bi("en skattletare","a treasure hunter"))+(i.at?' · '+new Date(i.at).toLocaleDateString(LOCALE,{day:'numeric',month:'short',year:'numeric'}):'');while(x.measureText(by).width>560&&by.length>10)by=by.slice(0,-2);x.fillText(by,60,1302);
-  x.textAlign='right';x.font='italic 500 44px '+D;x.fillStyle='#f6ecd6';x.fillText('Beep Happens',KW-60,1296);x.font='500 22px '+B;x.fillStyle='#b5a688';x.fillText(bi("ett spel om metalldetektor","a metal detecting game"),KW-60,1326);
+  x.font='500 28px '+B;x.fillStyle='#cdbb98';let by=bi("Hittat av ","Found by ")+(i.by||S.tag||bi("en skattletare","a treasure hunter"))+(i.at?' · '+new Date(i.at).toLocaleDateString(LOCALE,{day:'numeric',month:'short',year:'numeric'}):'');while(x.measureText(by).width>560&&by.length>10)by=by.slice(0,-2);x.fillText(by,60,1303);
+  x.textAlign='right';x.font='italic 500 44px '+D;x.fillStyle='#f6ecd6';x.fillText('Beep Happens',KW-60,1304);
   return c;
 }
 function kortSheet(u){
